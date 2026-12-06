@@ -41,13 +41,14 @@ export default function GatewayView({
               <p className="font-mono text-xs font-semibold tracking-wide text-teal dark:text-teal-dark">
                 {SITE_INFO.fullName} · AFIT Kaduna, B.Sc. Computer Science (2025)
               </p>
-              <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.04] tracking-tight">
-                Choose the portfolio you want to inspect.
+              <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[1.05] tracking-tight">
+                I understand how software works, and how to explain it clearly.
               </h1>
             </div>
             <p className="max-w-md text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/80">
-              {SITE_INFO.supportingLine} Pick a track below for your team or brief, and switch
-              between both anytime from the top bar.
+              I work across two disciplines: Python, FastAPI, PostgreSQL, and React engineering, and
+              technical & research writing built from the code out. Choose a track below, or switch
+              anytime from the top bar.
             </p>
           </div>
         </Reveal>
@@ -133,7 +134,7 @@ export default function GatewayView({
 
                   <button
                     type="button"
-                    onClick={() => onSelectPortfolio('writing', '/resume')}
+                    onClick={() => onSelectPortfolio('writing', '/writer/resume')}
                     className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg px-4 py-3 text-xs font-semibold text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
                   >
                     <FileText className="h-3.5 w-3.5 text-teal dark:text-teal-dark" aria-hidden="true" />
@@ -154,7 +155,7 @@ export default function GatewayView({
                 className="relative h-44 sm:h-48 w-full overflow-hidden border-b border-rule/80 dark:border-dark-border text-left"
               >
                 <ProjectArtwork
-                  slug="ajoflow"
+                  slug="cotally"
                   className="h-full w-full transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </button>
@@ -167,17 +168,17 @@ export default function GatewayView({
                       <span>Python · FastAPI · React · TypeScript</span>
                     </span>
                     <span className="font-mono text-slate-copy dark:text-dark-text/70">
-                      7 builds · 2 live sites
+                      4 built · 5 live deployments
                     </span>
                   </div>
 
                   <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight">
-                    Junior Full-Stack & Backend Engineering
+                    Junior Backend & Full-Stack Engineering
                   </h2>
 
                   <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/80">
-                    For engineering recruiters and founders inspecting shipped APIs, database
-                    integrity patterns, automated tests, and production client builds.
+                    For engineering teams evaluating Python/FastAPI APIs, PostgreSQL transaction
+                    safety, automated tests, and shipped client websites.
                   </p>
 
                   <ul className="mt-5 space-y-2.5 text-sm text-ink/90 dark:text-dark-text/85">
@@ -186,21 +187,21 @@ export default function GatewayView({
                         className="mt-0.5 h-4 w-4 shrink-0 text-copper dark:text-copper-dark"
                         aria-hidden="true"
                       />
-                      <span>97 endpoints & 86 automated tests built in AjoFlow (FastAPI)</span>
+                      <span>97 endpoints & 86 automated tests built in CoTally (FastAPI)</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2
                         className="mt-0.5 h-4 w-4 shrink-0 text-copper dark:text-copper-dark"
                         aria-hidden="true"
                       />
-                      <span>Role-isolated portals for HMS, Stockwell IMS & Event Ticketing</span>
+                      <span>Role-isolated portals for Amaliya HMS, Stockwell & Vibely Tickets</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2
                         className="mt-0.5 h-4 w-4 shrink-0 text-copper dark:text-copper-dark"
                         aria-hidden="true"
                       />
-                      <span>Interactive live previews of waste360.ng & masatreat.ng</span>
+                      <span>Live Vercel apps & previews of waste360.ng and masatreat.ng</span>
                     </li>
                   </ul>
                 </div>
@@ -220,7 +221,7 @@ export default function GatewayView({
 
                   <button
                     type="button"
-                    onClick={() => onSelectPortfolio('developer', '/resume')}
+                    onClick={() => onSelectPortfolio('developer', '/dev/resume')}
                     className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg px-4 py-3 text-xs font-semibold text-ink dark:text-dark-text hover:border-copper dark:hover:border-copper-dark transition-colors whitespace-nowrap"
                   >
                     <FileText

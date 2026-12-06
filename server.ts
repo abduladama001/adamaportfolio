@@ -6,7 +6,7 @@ import express from 'express';
 
 dotenv.config();
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 const ROOT_DIR = process.cwd();
 const DATA_DIR = path.resolve(ROOT_DIR, 'data');
@@ -17,6 +17,7 @@ interface ContactPayload {
   email: string;
   organisation: string;
   enquiryType: string;
+  portfolioMode: 'writing' | 'developer';
   deadline: string;
   description: string;
 }
@@ -29,6 +30,7 @@ interface StoredInquiry extends ContactPayload {
 
 const ALLOWED_ENQUIRY_TYPES = new Set([
   'Hiring for a role',
+  'Full-stack or backend build',
   'Technical documentation',
   'Technology content',
   'Academic research support',
@@ -92,12 +94,15 @@ async function persistInquiry(entry: StoredInquiry): Promise<void> {
 async function dispatchEmailIfConfigured(entry: StoredInquiry): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const recipient = (process.env.CONTACT_RECIPIENT_EMAIL || 'nervynoise2026@gmail.com').trim();
+  const sender = (process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>').trim();
   if (!apiKey || !isValidEmail(recipient)) {
     return false;
   }
 
+  const modeLabel = entry.portfolioMode === 'developer' ? 'Developer' : 'Writing';
   const plainBody = [
     `Reference: ${entry.id}`,
+    `Portfolio Track: ${modeLabel}`,
     `Received: ${entry.receivedAt}`,
     `Name: ${entry.name}`,
     `Reply-To Email: ${entry.email}`,
@@ -118,14 +123,17 @@ async function dispatchEmailIfConfigured(entry: StoredInquiry): Promise<boolean>
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: 'Portfolio Contact <onboarding@resend.dev>',
+      from: sender,
       to: [recipient],
       reply_to: entry.email,
-      subject: `Portfolio enquiry: ${entry.enquiryType} (${entry.name})`,
+      subject: `[${modeLabel}] Portfolio enquiry: ${entry.enquiryType} (${entry.name})`,
       text: plainBody,
     }),
   });
 
+  if (!response.ok) {
+    console.error(`Resend email delivery failed with status ${response.status}`);
+  }
   return response.ok;
 }
 
@@ -160,6 +168,7 @@ async function startServer() {
     const organisation = sanitizeText(body.organisation, 140);
     const rawType = sanitizeText(body.enquiryType, 80);
     const enquiryType = ALLOWED_ENQUIRY_TYPES.has(rawType) ? rawType : 'Other';
+    const portfolioMode = body.portfolioMode === 'developer' ? 'developer' : 'writing';
     const deadline = sanitizeText(body.deadline, 120);
     const description = sanitizeText(body.description, 4000);
 
@@ -186,6 +195,7 @@ async function startServer() {
       email,
       organisation,
       enquiryType,
+      portfolioMode,
       deadline,
       description,
       deliveryMode: 'saved',

@@ -31,6 +31,7 @@ interface ParsedRoute {
   routeId: RouteId;
   slug?: string;
   anchor?: string;
+  explicitMode?: PortfolioMode;
 }
 
 const THEME_STORAGE_KEY = 'abdul_adama_theme';
@@ -44,35 +45,43 @@ function parseHashRoute(rawHash: string): ParsedRoute {
     return {routeId: 'gateway', anchor};
   }
   if (normalized === '/writer' || normalized === '/home') {
-    return {routeId: 'home', anchor};
+    return {routeId: 'home', anchor, explicitMode: 'writing'};
+  }
+  if (normalized === '/writer/resume') {
+    return {routeId: 'resume', anchor, explicitMode: 'writing'};
   }
   if (normalized === '/work') {
-    return {routeId: 'work', anchor};
+    return {routeId: 'work', anchor, explicitMode: 'writing'};
   }
   if (normalized.startsWith('/work/')) {
-    const slug = normalized.replace('/work/', '').replace(/\/+$/, '');
-    if (slug) return {routeId: 'case-study', slug, anchor};
+    const rawSlug = normalized.replace('/work/', '').replace(/\/+$/, '');
+    const slug = rawSlug === 'ajoflow' ? 'cotally' : rawSlug;
+    if (slug) return {routeId: 'case-study', slug, anchor, explicitMode: 'writing'};
   }
-  if (normalized === '/samples') return {routeId: 'samples', anchor};
-  if (normalized === '/writing') return {routeId: 'writing', anchor};
-  if (normalized === '/services') return {routeId: 'services', anchor};
+  if (normalized === '/samples') return {routeId: 'samples', anchor, explicitMode: 'writing'};
+  if (normalized === '/writing') return {routeId: 'writing', anchor, explicitMode: 'writing'};
+  if (normalized === '/services') return {routeId: 'services', anchor, explicitMode: 'writing'};
   if (normalized === '/skills') return {routeId: 'skills', anchor};
   if (normalized === '/about') return {routeId: 'about', anchor};
   if (normalized === '/resume') return {routeId: 'resume', anchor};
   if (normalized === '/contact') return {routeId: 'contact', anchor};
 
   if (normalized === '/dev' || normalized === '/dev/') {
-    return {routeId: 'dev-home', anchor};
+    return {routeId: 'dev-home', anchor, explicitMode: 'developer'};
+  }
+  if (normalized === '/dev/resume') {
+    return {routeId: 'resume', anchor, explicitMode: 'developer'};
   }
   if (normalized === '/dev/work') {
-    return {routeId: 'dev-work', anchor};
+    return {routeId: 'dev-work', anchor, explicitMode: 'developer'};
   }
   if (normalized.startsWith('/dev/work/')) {
-    const slug = normalized.replace('/dev/work/', '').replace(/\/+$/, '');
-    if (slug) return {routeId: 'dev-case-study', slug, anchor};
+    const rawSlug = normalized.replace('/dev/work/', '').replace(/\/+$/, '');
+    const slug = rawSlug === 'ajoflow' ? 'cotally' : rawSlug;
+    if (slug) return {routeId: 'dev-case-study', slug, anchor, explicitMode: 'developer'};
   }
   if (normalized === '/dev/clients') {
-    return {routeId: 'dev-clients', anchor};
+    return {routeId: 'dev-clients', anchor, explicitMode: 'developer'};
   }
 
   return {routeId: 'not-found'};
@@ -85,33 +94,14 @@ function getInitialTheme(): 'light' | 'dark' {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function isDevSpecificRoute(routeId: RouteId): boolean {
-  return (
-    routeId === 'dev-home' ||
-    routeId === 'dev-work' ||
-    routeId === 'dev-case-study' ||
-    routeId === 'dev-clients'
-  );
-}
-
-function isWritingSpecificRoute(routeId: RouteId): boolean {
-  return (
-    routeId === 'home' ||
-    routeId === 'work' ||
-    routeId === 'case-study' ||
-    routeId === 'samples' ||
-    routeId === 'writing' ||
-    routeId === 'services'
-  );
-}
-
 export default function App() {
   const [parsed, setParsed] = useState<ParsedRoute>(() =>
     parseHashRoute(window.location.hash)
   );
-  const [mode, setMode] = useState<PortfolioMode>(() =>
-    isDevSpecificRoute(parseHashRoute(window.location.hash).routeId) ? 'developer' : 'writing'
-  );
+  const [mode, setMode] = useState<PortfolioMode>(() => {
+    const initial = parseHashRoute(window.location.hash);
+    return initial.explicitMode ?? 'writing';
+  });
   const [theme, setTheme] = useState<'light' | 'dark'>(() => getInitialTheme());
   const [activeEssay, setActiveEssay] = useState<EditorialEssay | null>(null);
   const [preselectedEnquiry, setPreselectedEnquiry] = useState<string | null>(null);
@@ -124,6 +114,14 @@ export default function App() {
       root.classList.remove('dark');
     }
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+
+    let metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!metaTheme) {
+      metaTheme = document.createElement('meta');
+      metaTheme.name = 'theme-color';
+      document.head.appendChild(metaTheme);
+    }
+    metaTheme.content = theme === 'dark' ? '#090d16' : '#f8fafc';
   }, [theme]);
 
   useEffect(() => {
@@ -160,8 +158,7 @@ export default function App() {
     const onPopState = () => {
       const next = parseHashRoute(window.location.hash);
       setParsed(next);
-      if (isDevSpecificRoute(next.routeId)) setMode('developer');
-      else if (isWritingSpecificRoute(next.routeId)) setMode('writing');
+      if (next.explicitMode) setMode(next.explicitMode);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -175,17 +172,15 @@ export default function App() {
         return;
       }
     }
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    window.scrollTo({top: 0, behavior: 'auto'});
   }, [parsed]);
 
   const navigate = (path: string) => {
     const nextHash = `#${path.startsWith('/') ? path : `/${path}`}`;
     const nextParsed = parseHashRoute(nextHash);
     setParsed(nextParsed);
-    if (isDevSpecificRoute(nextParsed.routeId)) {
-      setMode('developer');
-    } else if (isWritingSpecificRoute(nextParsed.routeId)) {
-      setMode('writing');
+    if (nextParsed.explicitMode) {
+      setMode(nextParsed.explicitMode);
     }
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
@@ -229,7 +224,7 @@ export default function App() {
         return;
       }
       if (parsed.routeId === 'case-study') {
-        if (parsed.slug === 'ajoflow' || parsed.slug === 'edutrace') {
+        if (parsed.slug === 'cotally' || parsed.slug === 'edutrace') {
           navigate(`/dev/work/${parsed.slug}`);
           return;
         }
@@ -250,7 +245,7 @@ export default function App() {
       return;
     }
     if (parsed.routeId === 'dev-case-study') {
-      if (parsed.slug === 'ajoflow' || parsed.slug === 'edutrace') {
+      if (parsed.slug === 'cotally' || parsed.slug === 'edutrace') {
         navigate(`/work/${parsed.slug}`);
         return;
       }
@@ -275,6 +270,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper dark:bg-dark-bg text-ink dark:text-dark-text transition-colors">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 rounded-full bg-teal px-4 py-2 text-xs font-semibold text-white shadow-lg"
+      >
+        Skip to main content
+      </a>
       <ScrollProgressBar />
       <Header
         currentRoute={parsed.routeId}
@@ -285,7 +286,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {parsed.routeId === 'gateway' && (
           <GatewayView
             onSelectPortfolio={handleSelectPortfolio}

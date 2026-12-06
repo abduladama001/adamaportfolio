@@ -188,11 +188,15 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
                           <p className="text-xs font-semibold text-teal dark:text-teal-dark">
                             {sample.category}
                           </p>
-                          {sample.selfInitiated && (
-                            <p className="mt-1 text-xs text-slate-copy dark:text-dark-text/65">
-                              Self-initiated sample
-                            </p>
-                          )}
+                          <p className="mt-1 font-mono text-[11px] text-slate-copy dark:text-dark-text/65">
+                            Origin:{' '}
+                            {sample.selfInitiated
+                              ? 'Portfolio Demonstration'
+                              : sample.filterGroup === 'Academic Writing' ||
+                                  sample.filterGroup === 'Proposals & Project Writing'
+                                ? 'Research Sample'
+                                : 'Project Documentation'}
+                          </p>
                         </div>
 
                         <div className="border-t border-rule dark:border-dark-border pt-4 space-y-3 text-sm">
@@ -249,7 +253,13 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
                           {sample.contextNote}
                         </p>
 
-                        <div className="mt-6 space-y-4 text-base sm:text-[17px] leading-[1.82] text-ink/90 dark:text-dark-text/90">
+                        <div
+                          className={`mt-6 space-y-4 leading-[1.82] text-ink/90 dark:text-dark-text/90 ${
+                            sample.filterGroup === 'Editorial & Content'
+                              ? 'font-serif text-lg sm:text-[19px]'
+                              : 'text-base sm:text-[17px]'
+                          }`}
+                        >
                           {sample.excerpt.map((para, pIdx) => (
                             <p key={pIdx}>{para}</p>
                           ))}

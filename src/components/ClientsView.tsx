@@ -34,7 +34,7 @@ export default function ClientsView({onNavigate}: ClientsViewProps) {
                 <div className="lg:col-span-5 space-y-5">
                   <div>
                     <p className="font-mono text-xs font-semibold text-teal dark:text-teal-dark">
-                      {site.sector} · {site.hostLabel}
+                      {site.sector} · {site.status} · {site.hostLabel}
                     </p>
                     <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">
                       {site.name}

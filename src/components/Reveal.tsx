@@ -22,9 +22,9 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{opacity: 0, y: yOffset, scale: 0.985}}
-      whileInView={{opacity: 1, y: 0, scale: 1}}
-      viewport={{once: false, amount: 0.12}}
+      initial={{opacity: 0, y: yOffset}}
+      whileInView={{opacity: 1, y: 0}}
+      viewport={{once: true, amount: 0.12}}
       transition={{
         duration: 0.45,
         delay,

@@ -89,9 +89,9 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
               </h1>
 
               <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-slate-copy dark:text-dark-text/85">
-                I’m Abdul Adama, a Computer Science graduate who builds software and writes about
-                how things work. I write Master’s project documentation, research proposals, API
-                guides, and essays people understand on the first read.
+                I’m Abdul Adama, a Computer Science graduate who builds backend software and writes
+                about how systems work. Technical documentation, Master’s research proposals, and
+                essays people grasp on the first read.
               </p>
 
               <p className="mt-3 font-display text-base sm:text-lg font-medium text-ink/75 dark:text-dark-text/75">
@@ -199,24 +199,24 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 border-y border-rule dark:border-dark-border divide-y md:divide-y-0 md:divide-x divide-rule dark:divide-dark-border">
             {CAPABILITIES.map((cap, i) => {
               const Icon = cap.icon;
               return (
                 <Reveal key={cap.title} delay={i * 0.08} className="h-full">
-                  <div className="group flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-7 shadow-xs hover:-translate-y-1 hover:border-teal/40 dark:hover:border-teal-dark/50 hover:shadow-xl hover:shadow-teal/5 transition-all duration-300">
+                  <div className="group flex h-full flex-col justify-between py-8 md:px-8 first:md:pl-0 last:md:pr-0">
                     <div>
                       <div className="flex items-center justify-between">
                         <div
-                          className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${cap.accentClass}`}
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg ${cap.accentClass}`}
                         >
-                          <Icon className="h-6 w-6" aria-hidden="true" />
+                          <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <span className="font-mono text-xs font-medium text-slate-copy/70 dark:text-dark-text/50 tabular-nums">
                           0{i + 1}
                         </span>
                       </div>
-                      <h3 className="mt-6 font-display text-2xl font-semibold leading-snug">
+                      <h3 className="mt-5 font-display text-2xl font-semibold leading-snug">
                         {cap.title}
                       </h3>
                       <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/75">
@@ -224,7 +224,7 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
                       </p>
                     </div>
 
-                    <div className="mt-7 pt-5 border-t border-rule/80 dark:border-dark-border">
+                    <div className="mt-6 pt-4">
                       <button
                         type="button"
                         onClick={() => onNavigate(cap.path)}
@@ -428,53 +428,110 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {teaserEssays.map((essay, idx) => (
-              <Reveal key={essay.id} delay={idx * 0.08} className="h-full">
-                <article className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-dark-surface p-6 sm:p-7 hover:-translate-y-1 hover:border-teal-dark/60 transition-all duration-300">
-                  <div>
-                    <div className="flex items-center justify-between text-xs lowercase text-teal-dark">
-                      <span className="inline-flex items-center gap-1.5 font-medium">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        {essay.category}
-                      </span>
-                      <span className="font-mono text-dark-text/60">{essay.readTime}</span>
+          {teaserEssays.length > 0 && (
+            <div className="mt-12 space-y-6">
+              {/* Featured Lead Essay */}
+              <Reveal>
+                <article className="group rounded-2xl border border-white/15 bg-dark-surface p-7 sm:p-10 hover:border-teal-dark/60 transition-colors">
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+                    <div className="lg:col-span-8">
+                      <div className="flex flex-wrap items-center gap-3 text-xs lowercase text-teal-dark">
+                        <span className="inline-flex items-center gap-1.5 font-medium">
+                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                          featured · {teaserEssays[0].category}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-dark-text/60">
+                          {teaserEssays[0].publishedDate}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-dark-text/60">{teaserEssays[0].readTime}</span>
+                      </div>
+                      <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold lowercase leading-[1.12] text-white">
+                        <button
+                          type="button"
+                          onClick={() => onSelectEssay(teaserEssays[0])}
+                          className="text-left hover:text-teal-dark transition-colors"
+                        >
+                          {teaserEssays[0].title}
+                        </button>
+                      </h3>
+                      <p className="mt-3 text-base lowercase leading-relaxed text-dark-text/80">
+                        {teaserEssays[0].summary}
+                      </p>
                     </div>
-                    <h3 className="mt-3 font-display text-2xl font-semibold lowercase leading-snug text-white">
+                    <div className="lg:col-span-4 flex flex-wrap items-center lg:justify-end gap-3 text-xs lowercase">
                       <button
                         type="button"
-                        onClick={() => onSelectEssay(essay)}
-                        className="text-left hover:text-teal-dark transition-colors"
+                        onClick={() => onSelectEssay(teaserEssays[0])}
+                        className="rounded-full bg-teal-dark px-5 py-2.5 font-semibold text-dark-bg hover:bg-white transition-colors"
                       >
-                        {essay.title}
+                        read excerpt
                       </button>
-                    </h3>
-                    <p className="mt-2.5 text-sm lowercase leading-relaxed text-dark-text/75">
-                      {essay.summary}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs lowercase">
-                    <button
-                      type="button"
-                      onClick={() => onSelectEssay(essay)}
-                      className="rounded-full bg-white/10 px-4 py-1.5 font-semibold text-white hover:bg-teal-dark hover:text-dark-bg transition-colors"
-                    >
-                      read excerpt
-                    </button>
-                    <a
-                      href={essay.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-dark-text/70 hover:text-white transition-colors"
-                    >
-                      <span>substack</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                      <a
+                        href={teaserEssays[0].externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2.5 text-dark-text/80 hover:border-white hover:text-white transition-colors"
+                      >
+                        <span>substack</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </article>
               </Reveal>
-            ))}
-          </div>
+
+              {/* Two Companion Essays */}
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {teaserEssays.slice(1).map((essay, idx) => (
+                  <Reveal key={essay.id} delay={idx * 0.08} className="h-full">
+                    <article className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-dark-surface p-6 sm:p-7 hover:-translate-y-1 hover:border-teal-dark/60 transition-all duration-300">
+                      <div>
+                        <div className="flex items-center justify-between text-xs lowercase text-teal-dark">
+                          <span className="inline-flex items-center gap-1.5 font-medium">
+                            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                            {essay.category}
+                          </span>
+                          <span className="font-mono text-dark-text/60">{essay.readTime}</span>
+                        </div>
+                        <h3 className="mt-3 font-serif text-2xl sm:text-[26px] font-semibold lowercase leading-snug text-white">
+                          <button
+                            type="button"
+                            onClick={() => onSelectEssay(essay)}
+                            className="text-left hover:text-teal-dark transition-colors"
+                          >
+                            {essay.title}
+                          </button>
+                        </h3>
+                        <p className="mt-2.5 text-sm lowercase leading-relaxed text-dark-text/75">
+                          {essay.summary}
+                        </p>
+                      </div>
+                      <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs lowercase">
+                        <button
+                          type="button"
+                          onClick={() => onSelectEssay(essay)}
+                          className="rounded-full bg-white/10 px-4 py-1.5 font-semibold text-white hover:bg-teal-dark hover:text-dark-bg transition-colors"
+                        >
+                          read excerpt
+                        </button>
+                        <a
+                          href={essay.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-dark-text/70 hover:text-white transition-colors"
+                        >
+                          <span>substack</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          )}
 
           <Reveal delay={0.15}>
             <div className="mt-10">

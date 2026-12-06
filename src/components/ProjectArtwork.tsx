@@ -3,26 +3,61 @@ interface ProjectArtworkProps {
   className?: string;
 }
 
+const LIVE_SCREENSHOTS: Record<string, {src: string; domain: string}> = {
+  cotally: {
+    src: '/src/assets/screenshots/cotally.png',
+    domain: 'cotallyapp.vercel.app',
+  },
+  'event-ticketing': {
+    src: '/src/assets/screenshots/vibely.png',
+    domain: 'vibelytickets.vercel.app',
+  },
+  'hospital-management': {
+    src: '/src/assets/screenshots/amaliya.png',
+    domain: 'amaliyahospital.vercel.app',
+  },
+  waste360: {
+    src: '/src/assets/screenshots/waste360.png',
+    domain: 'waste360.ng',
+  },
+  masatreat: {
+    src: '/src/assets/screenshots/masatreat.png',
+    domain: 'masatreat.ng',
+  },
+};
+
 export default function ProjectArtwork({slug, className = ''}: ProjectArtworkProps) {
+  const screenshot = LIVE_SCREENSHOTS[slug];
+
   return (
     <div
       className={`relative flex h-full w-full flex-col overflow-hidden bg-paper-deep/75 dark:bg-dark-bg ${className}`}
       aria-hidden="true"
     >
       {/* Clean minimalist window chrome */}
-      <div className="flex items-center justify-between border-b border-rule/80 dark:border-dark-border px-4 py-2.5 bg-white/60 dark:bg-dark-surface/70">
+      <div className="flex items-center justify-between border-b border-rule/80 dark:border-dark-border px-4 py-2.5 bg-white/60 dark:bg-dark-surface/70 shrink-0">
         <div className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-rule dark:bg-dark-border" />
           <span className="h-2 w-2 rounded-full bg-rule dark:bg-dark-border" />
           <span className="h-2 w-2 rounded-full bg-rule dark:bg-dark-border" />
         </div>
         <span className="font-mono text-[10px] tracking-tight text-slate-copy/70 dark:text-dark-text/50">
-          {slug}
+          {screenshot ? screenshot.domain : slug}
         </span>
       </div>
 
-      <div className="flex-1 p-3">
-        {slug === 'ajoflow' && (
+      {screenshot ? (
+        <div className="relative flex-1 overflow-hidden bg-white dark:bg-dark-surface">
+          <img
+            src={screenshot.src}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+      ) : (
+        <div className="flex-1 p-3">
+          {slug === 'cotally' && (
           <svg viewBox="0 0 320 172" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
             <circle
               cx="84"
@@ -547,7 +582,8 @@ export default function ProjectArtwork({slug, className = ''}: ProjectArtworkPro
             />
           </svg>
         )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

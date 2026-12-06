@@ -119,11 +119,11 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
         </div>
       </section>
 
-      {/* Essay Cards Grid */}
+      {/* Essay Archive with Featured Lead Essay when unfiltered */}
       <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
-            <p className="font-display text-2xl font-semibold lowercase">
+            <p className="font-serif text-2xl font-semibold lowercase">
               no essays match that filter.
             </p>
             <button
@@ -138,59 +138,129 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((essay, idx) => (
-              <Reveal key={essay.id} delay={(idx % 3) * 0.06} className="h-full">
-                <article className="group flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-7 shadow-xs hover:-translate-y-1 hover:border-teal/45 dark:hover:border-teal-dark/50 hover:shadow-xl hover:shadow-teal/5 transition-all duration-300">
-                  <div>
-                    <div className="flex items-center justify-between text-xs lowercase">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        {essay.category}
-                      </span>
-                      <span className="font-mono text-slate-copy dark:text-dark-text/60 tabular-nums">
-                        {essay.readTime}
-                      </span>
+          <div className="space-y-8">
+            {category === 'All' && !query.trim() && (
+              <Reveal>
+                <article className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-7 sm:p-10 shadow-xs">
+                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+                    <div className="lg:col-span-8">
+                      <div className="flex flex-wrap items-center gap-3 text-xs lowercase">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
+                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                          featured essay · {filtered[0].category}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-slate-copy dark:text-dark-text/60">
+                          {filtered[0].publishedDate}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-slate-copy dark:text-dark-text/60 tabular-nums">
+                          {filtered[0].readTime}
+                        </span>
+                      </div>
+
+                      <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold lowercase leading-[1.12] tracking-tight">
+                        <button
+                          type="button"
+                          onClick={() => onSelectEssay(filtered[0])}
+                          className="text-left hover:text-teal dark:hover:text-teal-dark transition-colors"
+                        >
+                          {filtered[0].title}
+                        </button>
+                      </h2>
+
+                      <p className="mt-3 text-base lowercase leading-relaxed text-slate-copy dark:text-dark-text/80">
+                        {filtered[0].summary}
+                      </p>
+
+                      {filtered[0].excerpt[0] && (
+                        <p className="mt-4 border-t border-rule/80 dark:border-dark-border pt-4 font-serif text-lg lowercase leading-relaxed text-ink/85 dark:text-dark-text/85">
+                          “{filtered[0].excerpt[0]}”
+                        </p>
+                      )}
                     </div>
 
-                    <h2 className="mt-3 font-display text-2xl font-bold lowercase leading-snug">
+                    <div className="lg:col-span-4 flex flex-col gap-3 border-t lg:border-t-0 lg:border-l border-rule dark:border-dark-border pt-5 lg:pt-0 lg:pl-8">
                       <button
                         type="button"
-                        onClick={() => onSelectEssay(essay)}
-                        className="text-left hover:text-teal dark:hover:text-teal-dark transition-colors"
+                        onClick={() => onSelectEssay(filtered[0])}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-6 py-2.5 text-sm font-semibold lowercase text-white dark:text-dark-bg dark:hover:text-white transition-colors"
                       >
-                        {essay.title}
+                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                        <span>read opening excerpt</span>
                       </button>
-                    </h2>
 
-                    <p className="mt-2.5 text-sm lowercase leading-relaxed text-slate-copy dark:text-dark-text/80">
-                      {essay.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-rule/80 dark:border-dark-border pt-4 text-xs lowercase">
-                    <button
-                      type="button"
-                      onClick={() => onSelectEssay(essay)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-2 font-semibold text-ink dark:text-dark-text group-hover:bg-teal group-hover:text-white dark:group-hover:bg-teal-dark dark:group-hover:text-dark-bg transition-colors"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>read excerpt</span>
-                    </button>
-
-                    <a
-                      href={essay.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-slate-copy dark:text-dark-text/75 hover:text-teal dark:hover:text-teal-dark transition-colors"
-                    >
-                      <span>substack</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                      <a
+                        href={filtered[0].externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rule dark:border-dark-border px-6 py-2.5 text-xs font-semibold lowercase text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
+                      >
+                        <span>read full essay on substack</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </article>
               </Reveal>
-            ))}
+            )}
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {(category === 'All' && !query.trim() ? filtered.slice(1) : filtered).map(
+                (essay, idx) => (
+                  <Reveal key={essay.id} delay={(idx % 3) * 0.06} className="h-full">
+                    <article className="group flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-7 shadow-xs hover:-translate-y-1 hover:border-teal/45 dark:hover:border-teal-dark/50 hover:shadow-xl hover:shadow-teal/5 transition-all duration-300">
+                      <div>
+                        <div className="flex items-center justify-between text-xs lowercase">
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
+                            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                            {essay.category}
+                          </span>
+                          <span className="font-mono text-slate-copy dark:text-dark-text/60 tabular-nums">
+                            {essay.readTime}
+                          </span>
+                        </div>
+
+                        <h2 className="mt-3 font-serif text-2xl sm:text-[26px] font-semibold lowercase leading-snug">
+                          <button
+                            type="button"
+                            onClick={() => onSelectEssay(essay)}
+                            className="text-left hover:text-teal dark:hover:text-teal-dark transition-colors"
+                          >
+                            {essay.title}
+                          </button>
+                        </h2>
+
+                        <p className="mt-2.5 text-sm lowercase leading-relaxed text-slate-copy dark:text-dark-text/80">
+                          {essay.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between border-t border-rule/80 dark:border-dark-border pt-4 text-xs lowercase">
+                        <button
+                          type="button"
+                          onClick={() => onSelectEssay(essay)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-2 font-semibold text-ink dark:text-dark-text group-hover:bg-teal group-hover:text-white dark:group-hover:bg-teal-dark dark:group-hover:text-dark-bg transition-colors"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>read excerpt</span>
+                        </button>
+
+                        <a
+                          href={essay.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-slate-copy dark:text-dark-text/75 hover:text-teal dark:hover:text-teal-dark transition-colors"
+                        >
+                          <span>substack</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  </Reveal>
+                )
+              )}
+            </div>
           </div>
         )}
       </section>

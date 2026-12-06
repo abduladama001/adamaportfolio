@@ -104,7 +104,7 @@ export default function AboutView({onNavigate}: AboutViewProps) {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <blockquote className="my-8 rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-8 font-display text-2xl sm:text-3xl font-medium leading-snug text-ink dark:text-dark-text shadow-xs">
+              <blockquote className="my-8 border-y border-rule dark:border-dark-border py-7 font-serif italic text-2xl sm:text-3xl font-medium leading-snug text-ink dark:text-dark-text">
                 “Whether I’m documenting an API, reviewing a research proposal or writing an essay,
                 I approach the work with the same commitment to clarity and substance.”
               </blockquote>
@@ -129,19 +129,26 @@ export default function AboutView({onNavigate}: AboutViewProps) {
                 </h2>
               </Reveal>
 
-              <div className="mt-6 grid grid-cols-1 gap-4">
+              <div className="mt-6 border-t border-rule dark:border-dark-border divide-y divide-rule dark:divide-dark-border">
                 {EXPERIENCE_ENTRIES.map((exp, idx) => (
                   <Reveal key={exp.id} delay={idx * 0.06}>
-                    <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 shadow-xs">
-                      <p className="text-xs font-semibold text-teal dark:text-teal-dark">
-                        {exp.organisation} · {exp.period}
-                      </p>
-                      <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold">
-                        {exp.role}
-                      </h3>
-                      <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/75">
-                        {exp.highlights.join(' ')}
-                      </p>
+                    <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6">
+                      <div className="sm:col-span-4">
+                        <p className="font-mono text-xs font-semibold text-teal dark:text-teal-dark">
+                          {exp.period}
+                        </p>
+                        <p className="mt-1 text-sm font-medium text-ink dark:text-dark-text">
+                          {exp.organisation}
+                        </p>
+                      </div>
+                      <div className="sm:col-span-8">
+                        <h3 className="font-display text-xl sm:text-2xl font-semibold">
+                          {exp.role}
+                        </h3>
+                        <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/75">
+                          {exp.highlights.join(' ')}
+                        </p>
+                      </div>
                     </div>
                   </Reveal>
                 ))}

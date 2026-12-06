@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {ArrowRight, Menu, Moon, PenTool, Sun, Terminal, X} from 'lucide-react';
 import {PortfolioMode, RouteId, SITE_INFO} from '../data/portfolioData';
 
@@ -21,6 +21,7 @@ const GATEWAY_NAV: {id: RouteId; path: string; label: string}[] = [
 const WRITING_NAV: {id: RouteId; path: string; label: string}[] = [
   {id: 'home', path: '/writer', label: 'Home'},
   {id: 'work', path: '/work', label: 'Work'},
+  {id: 'samples', path: '/samples', label: 'Samples'},
   {id: 'writing', path: '/writing', label: 'Writing'},
   {id: 'services', path: '/services', label: 'Services'},
   {id: 'about', path: '/about', label: 'About'},
@@ -56,6 +57,15 @@ export default function Header({
   onToggleTheme,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const isGateway = currentRoute === 'gateway';
 
@@ -108,7 +118,7 @@ export default function Header({
         </a>
 
         {/* Zone 2: Mode-aware navigation links */}
-        <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Primary navigation">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-5" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = isNavItemActive(item.id);
             return (

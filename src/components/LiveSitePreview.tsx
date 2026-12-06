@@ -24,7 +24,6 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
-  const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const timerRef = useRef<number | null>(null);
 
   const safeUrl = isSafeHttpsUrl(url) ? url : '';
@@ -54,15 +53,6 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
     setLoaded(false);
     setStatusMessage('Loading live site preview...');
 
-    const started = performance.now();
-    fetch(safeUrl, {mode: 'no-cors', cache: 'no-store'})
-      .then(() => {
-        setLatencyMs(Math.round(performance.now() - started));
-      })
-      .catch(() => {
-        setLatencyMs(null);
-      });
-
     timerRef.current = window.setTimeout(() => {
       setStatusMessage(
         'If the embedded frame stays blank, the host blocks third-party framing. Use Open live site to view directly.'
@@ -79,11 +69,6 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
           <span className="truncate font-mono text-xs text-ink dark:text-dark-text">
             {hostLabel}
           </span>
-          {latencyMs !== null && (
-            <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-slate-copy dark:text-dark-text/60">
-              {latencyMs} ms
-            </span>
-          )}
         </div>
 
         {/* Desktop / Phone Viewport Switch */}

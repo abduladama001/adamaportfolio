@@ -3,7 +3,7 @@
 
 @theme {
   --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-serif: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 

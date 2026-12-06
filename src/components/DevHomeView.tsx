@@ -84,14 +84,14 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
               </div>
 
               <h1 className="mt-5 max-w-2xl font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[64px]">
-                Junior full-stack developer building{' '}
-                <span className="text-teal dark:text-teal-dark">practical</span> software.
+                Junior backend & full-stack{' '}
+                <span className="text-teal dark:text-teal-dark">engineer</span>.
               </h1>
 
               <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-slate-copy dark:text-dark-text/85">
-                I’m {SITE_INFO.fullName}, a Computer Science graduate building APIs, database-backed
-                systems, and web applications with Python, FastAPI, PostgreSQL, React, TypeScript,
-                and Node.js.
+                I’m {SITE_INFO.fullName}, a Computer Science graduate building transaction-safe APIs,
+                database-backed systems, and web applications in Python, FastAPI, PostgreSQL, React,
+                and TypeScript.
               </p>
 
               <p className="mt-3 font-display text-base sm:text-lg font-medium text-ink/75 dark:text-dark-text/75">
@@ -142,7 +142,7 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
             <Reveal delay={0.12} yOffset={24} className="w-full">
               <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface shadow-xl shadow-ink/5 dark:shadow-black/30">
                 <div className="h-[240px] sm:h-[270px] w-full overflow-hidden border-b border-rule dark:border-dark-border">
-                  <ProjectArtwork slug="ajoflow" className="h-full w-full" />
+                  <ProjectArtwork slug="cotally" className="h-full w-full" />
                 </div>
 
                 <div className="p-6 space-y-4">
@@ -158,8 +158,8 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                       Backend integrity & clear interfaces
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
-                      7 documented software systems & product plans plus 2 shipped client web
-                      builds in production.
+                      4 built systems, 1 working prototype, 2 architecture plans, and 2 deployed
+                      client builds.
                     </p>
                   </div>
 
@@ -190,14 +190,11 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
           </div>
         </div>
 
-        {/* 4-column Animated KPI Strip below Hero Split */}
+        {/* Hairline-divided KPI Stat Bar */}
         <Reveal delay={0.16} className="mt-12">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface divide-y lg:divide-y-0 divide-x divide-rule dark:divide-dark-border shadow-xs">
             {DEV_KPI_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-5 sm:p-6 shadow-xs"
-              >
+              <div key={stat.label} className="p-5 sm:p-6">
                 <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-teal dark:text-teal-dark">
                   <AnimatedCounter target={stat.value} />
                 </p>
@@ -237,10 +234,10 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                  Selected engineering work
+                  Shipped Software Systems (Built)
                 </p>
                 <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold leading-[1.04] tracking-tight">
-                  Systems built around real constraints.
+                  Working codebases built around real constraints.
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -307,10 +304,36 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-rule/80 dark:border-dark-border pt-4">
-                      <span className="font-mono text-xs text-slate-copy dark:text-dark-text/65 truncate">
-                        {project.stack.slice(0, 4).join(' · ')}
-                      </span>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule/80 dark:border-dark-border pt-4">
+                      <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-teal dark:text-teal-dark hover:underline"
+                          >
+                            <span>Live app</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-slate-copy dark:text-dark-text/75 hover:text-teal dark:hover:text-teal-dark transition-colors"
+                          >
+                            <span>Repo</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {!project.liveUrl && !project.repoUrl && (
+                          <span className="text-slate-copy dark:text-dark-text/65 truncate">
+                            {project.stack.slice(0, 3).join(' · ')}
+                          </span>
+                        )}
+                      </div>
                       <button
                         type="button"
                         onClick={() => onNavigate(`/dev/work/${project.slug}`)}
@@ -326,9 +349,26 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
             ))}
           </div>
 
-          {/* Remaining 3 Product, UI & Planning builds */}
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {productAndPlanProjects.map((project, idx) => (
+          {/* Prototypes & Planned Architecture Section */}
+          <div className="mt-14 pt-10 border-t border-rule dark:border-dark-border">
+            <Reveal>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-copper dark:text-copper-dark">
+                    Prototypes & Architecture Plans
+                  </p>
+                  <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold">
+                    Product design & system specifications.
+                  </h3>
+                </div>
+                <p className="font-mono text-xs text-slate-copy dark:text-dark-text/70">
+                  1 working prototype · 2 planned architectures
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {productAndPlanProjects.map((project, idx) => (
               <Reveal key={project.slug} delay={idx * 0.08} className="h-full">
                 <article className="group flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 shadow-xs hover:-translate-y-1 hover:border-teal/40 dark:hover:border-teal-dark/50 transition-all duration-300">
                   <div>
@@ -370,6 +410,7 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                 </article>
               </Reveal>
             ))}
+            </div>
           </div>
         </div>
       </section>
@@ -416,7 +457,7 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-semibold text-teal dark:text-teal-dark">
-                          {site.sector}
+                          {site.sector} · {site.status}
                         </span>
                         <span className="font-mono text-slate-copy dark:text-dark-text/65">
                           {site.hostLabel}
@@ -483,23 +524,23 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
             </div>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 border-y border-rule dark:border-dark-border divide-y md:divide-y-0 md:divide-x divide-rule dark:divide-dark-border">
             {ENGINEERING_HABITS.map((habit, idx) => {
               const Icon = habit.icon;
               return (
                 <Reveal key={habit.title} delay={idx * 0.08} className="h-full">
-                  <div className="flex h-full flex-col rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-7 shadow-xs">
+                  <div className="flex h-full flex-col py-8 md:px-8 first:md:pl-0 last:md:pr-0">
                     <div className="flex items-center justify-between">
                       <div
-                        className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${habit.accentClass}`}
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-lg ${habit.accentClass}`}
                       >
-                        <Icon className="h-6 w-6" aria-hidden="true" />
+                        <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <span className="font-mono text-xs font-medium text-slate-copy/70 dark:text-dark-text/50 tabular-nums">
                         0{idx + 1}
                       </span>
                     </div>
-                    <h3 className="mt-6 font-display text-2xl font-semibold leading-snug">
+                    <h3 className="mt-5 font-display text-2xl font-semibold leading-snug">
                       {habit.title}
                     </h3>
                     <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/75">

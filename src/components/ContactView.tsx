@@ -118,6 +118,7 @@ export default function ContactView({
           email: email.trim(),
           organisation: organisation.trim(),
           enquiryType,
+          portfolioMode: isDeveloper ? 'developer' : 'writing',
           deadline: deadline.trim(),
           description: description.trim(),
         }),
@@ -498,7 +499,7 @@ export default function ContactView({
                     </button>
 
                     <span className="text-xs text-slate-copy/75 dark:text-dark-text/55">
-                      Direct server submission · No mail app needed
+                      Briefs saved directly · Replies within 24 hours
                     </span>
                   </div>
                 </form>

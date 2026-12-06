@@ -83,6 +83,36 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
               <p className="mt-5 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-copy dark:text-dark-text/85">
                 {project.oneLiner}
               </p>
+
+              {(project.liveUrl || project.repoUrl) && (
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-5 py-2 text-xs font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-sm shadow-teal/20 transition-all whitespace-nowrap"
+                    >
+                      <span>Open live app</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-5 py-2 text-xs font-semibold text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
+                    >
+                      <span>View source on GitHub</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-5">
@@ -92,37 +122,55 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
             </div>
           </div>
 
-          {/* 4-cell Metadata Strip */}
-          <div className="mt-10 grid grid-cols-1 gap-6 rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
+          {/* Hairline-Divided Specification Strip */}
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface divide-y sm:divide-y-0 sm:divide-x divide-rule dark:divide-dark-border">
+            <div className="p-5 sm:p-6">
               <p className="font-mono text-xs text-teal dark:text-teal-dark">Role</p>
               <p className="mt-1 text-sm font-semibold">{project.role}</p>
             </div>
-            <div>
+            <div className="p-5 sm:p-6">
               <p className="font-mono text-xs text-teal dark:text-teal-dark">Stack</p>
               <p className="mt-1 text-sm font-medium">{project.stack.join(' · ')}</p>
             </div>
-            <div>
+            <div className="p-5 sm:p-6">
               <p className="font-mono text-xs text-teal dark:text-teal-dark">Build status</p>
-              <p className="mt-1 text-sm font-semibold">{project.status}</p>
+              <p className="mt-1 text-sm font-semibold">
+                {project.status}
+                {project.liveUrl ? ' · Live' : ''}
+              </p>
             </div>
-            <div>
-              <p className="font-mono text-xs text-teal dark:text-teal-dark">Repository</p>
-              {project.repoUrl ? (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-teal dark:text-teal-dark hover:underline"
-                >
-                  <span>View on GitHub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <p className="mt-1 text-sm text-slate-copy dark:text-dark-text/70">
-                  Private / local repository
-                </p>
-              )}
+            <div className="p-5 sm:p-6">
+              <p className="font-mono text-xs text-teal dark:text-teal-dark">Links</p>
+              <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-teal dark:text-teal-dark hover:underline"
+                  >
+                    <span>Live deployment</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                {project.repoUrl ? (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-teal dark:text-teal-dark hover:underline"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  !project.liveUrl && (
+                    <p className="text-sm text-slate-copy dark:text-dark-text/70">
+                      Private / available on request
+                    </p>
+                  )
+                )}
+              </div>
             </div>
           </div>
         </Reveal>
@@ -306,20 +354,42 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
               </Reveal>
             )}
 
-            {/* Results & Retrospective */}
+            {/* Results & Architecture Breakdown */}
             <Reveal>
               <div
                 id="results"
-                className="scroll-mt-24 border-t border-rule dark:border-dark-border pt-8 max-w-prose space-y-6"
+                className="scroll-mt-24 border-t border-rule dark:border-dark-border pt-8 space-y-6"
               >
-                <div>
+                <div className="max-w-prose">
                   <h2 className="font-display text-3xl font-bold">Results & verification</h2>
                   <p className="mt-3 text-base sm:text-[17px] leading-[1.8] text-slate-copy dark:text-dark-text/80">
                     {project.results}
                   </p>
                 </div>
 
-                <div id="retrospective" className="scroll-mt-24 pt-2">
+                {project.architectureDetails && project.architectureDetails.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface">
+                    {project.architectureDetails.map((item, idx) => (
+                      <div
+                        key={item.heading}
+                        className={`p-5 sm:p-6 border-rule dark:border-dark-border ${
+                          idx > 0 ? 'border-t sm:border-t-0' : ''
+                        } ${idx % 2 === 1 ? 'sm:border-l' : ''} ${
+                          idx >= 2 ? 'sm:border-t' : ''
+                        }`}
+                      >
+                        <h3 className="font-mono text-xs font-semibold text-teal dark:text-teal-dark">
+                          {item.heading}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
+                          {item.summary}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div id="retrospective" className="scroll-mt-24 max-w-prose pt-2">
                   <h3 className="font-display text-2xl font-semibold">
                     What I would do differently
                   </h3>
@@ -352,6 +422,17 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
                       aria-hidden="true"
                     />
                   </button>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rule dark:border-dark-border px-5 py-2.5 text-sm font-semibold text-teal dark:text-teal-dark hover:border-teal dark:hover:border-teal-dark transition-colors"
+                    >
+                      <span>Open live app</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}

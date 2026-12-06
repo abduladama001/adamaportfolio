@@ -70,39 +70,37 @@ export default function ServicesView({onNavigate, onStartProject}: ServicesViewP
             </div>
           </Reveal>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STARTER_PACKAGES.map((pkg, idx) => (
-              <Reveal key={pkg.id} delay={idx * 0.06} className="h-full">
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 shadow-xs hover:border-teal/40 dark:hover:border-teal-dark/50 transition-colors">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-copper dark:text-copper-dark">
-                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{pkg.turnaround}</span>
-                    </div>
-                    <h3 className="mt-2.5 font-display text-xl font-bold leading-snug">
-                      {pkg.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
-                      {pkg.scopeSummary}
-                    </p>
-                    <p className="mt-3 text-xs font-medium text-slate-copy/75 dark:text-dark-text/65">
-                      Best for: {pkg.bestFor}
-                    </p>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface divide-y sm:divide-y-0 sm:divide-x divide-rule dark:divide-dark-border shadow-xs">
+            {STARTER_PACKAGES.map((pkg) => (
+              <div key={pkg.id} className="flex h-full flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-copper dark:text-copper-dark">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{pkg.turnaround}</span>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onStartProject(pkg.enquiryValue)}
-                    className="group mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-2 text-xs font-semibold text-teal dark:text-teal-dark hover:bg-teal hover:text-white dark:hover:bg-teal-dark dark:hover:text-dark-bg transition-colors"
-                  >
-                    <span>Select scope</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3 className="mt-2.5 font-display text-xl font-bold leading-snug">
+                    {pkg.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
+                    {pkg.scopeSummary}
+                  </p>
+                  <p className="mt-3 text-xs font-medium text-slate-copy/75 dark:text-dark-text/65">
+                    Best for: {pkg.bestFor}
+                  </p>
                 </div>
-              </Reveal>
+
+                <button
+                  type="button"
+                  onClick={() => onStartProject(pkg.enquiryValue)}
+                  className="group mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-2 text-xs font-semibold text-teal dark:text-teal-dark hover:bg-teal hover:text-white dark:hover:bg-teal-dark dark:hover:text-dark-bg transition-colors"
+                >
+                  <span>Select scope</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             ))}
           </div>
 
@@ -198,11 +196,15 @@ export default function ServicesView({onNavigate, onStartProject}: ServicesViewP
                       </div>
                     </div>
 
-                    {service.note && (
-                      <p className="mt-5 rounded-xl border border-rule/70 dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg/50 p-4 text-xs leading-relaxed text-slate-copy dark:text-dark-text/75">
-                        {service.note}
+                    <div className="mt-5 border-t border-rule/80 dark:border-dark-border pt-4 space-y-2 text-xs leading-relaxed text-slate-copy dark:text-dark-text/75">
+                      <p>
+                        <strong className="font-semibold text-ink dark:text-dark-text">
+                          Scope & revisions:
+                        </strong>{' '}
+                        Includes structured outline sign-off plus two feedback rounds.
                       </p>
-                    )}
+                      {service.note && <p>{service.note}</p>}
+                    </div>
                   </div>
 
                   <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-rule/80 dark:border-dark-border pt-5">
