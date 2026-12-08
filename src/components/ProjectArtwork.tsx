@@ -1,3 +1,10 @@
+import amaliyaShot from '../assets/screenshots/amaliya.png';
+import cotallyShot from '../assets/screenshots/cotally.png';
+import masatreatShot from '../assets/screenshots/masatreat.png';
+import smartGateShot from '../assets/screenshots/smart-gate.png';
+import vibelyShot from '../assets/screenshots/vibely.png';
+import waste360Shot from '../assets/screenshots/waste360.png';
+
 interface ProjectArtworkProps {
   slug: string;
   className?: string;
@@ -5,23 +12,27 @@ interface ProjectArtworkProps {
 
 const LIVE_SCREENSHOTS: Record<string, {src: string; domain: string}> = {
   cotally: {
-    src: '/src/assets/screenshots/cotally.png',
+    src: cotallyShot,
     domain: 'cotallyapp.vercel.app',
   },
   'event-ticketing': {
-    src: '/src/assets/screenshots/vibely.png',
+    src: vibelyShot,
     domain: 'vibelytickets.vercel.app',
   },
   'hospital-management': {
-    src: '/src/assets/screenshots/amaliya.png',
+    src: amaliyaShot,
     domain: 'amaliyahospital.vercel.app',
   },
+  'smart-gate': {
+    src: smartGateShot,
+    domain: 'nitda.smartgate.peermate.site',
+  },
   waste360: {
-    src: '/src/assets/screenshots/waste360.png',
+    src: waste360Shot,
     domain: 'waste360.ng',
   },
   masatreat: {
-    src: '/src/assets/screenshots/masatreat.png',
+    src: masatreatShot,
     domain: 'masatreat.ng',
   },
 };
@@ -51,7 +62,6 @@ export default function ProjectArtwork({slug, className = ''}: ProjectArtworkPro
           <img
             src={screenshot.src}
             alt=""
-            loading="lazy"
             className="h-full w-full object-cover object-top"
           />
         </div>

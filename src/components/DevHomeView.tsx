@@ -158,7 +158,7 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                       Backend integrity & clear interfaces
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
-                      4 built systems, 1 working prototype, 2 architecture plans, and 2 deployed
+                      5 built systems, 1 working prototype, 1 architecture plan, and 2 deployed
                       client builds.
                     </p>
                   </div>
@@ -349,20 +349,20 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
             ))}
           </div>
 
-          {/* Prototypes & Planned Architecture Section */}
+          {/* Additional Builds, Prototypes & Architecture Section */}
           <div className="mt-14 pt-10 border-t border-rule dark:border-dark-border">
             <Reveal>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-copper dark:text-copper-dark">
-                    Prototypes & Architecture Plans
+                    Additional Builds, Prototypes & Plans
                   </p>
                   <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold">
-                    Product design & system specifications.
+                    Full-stack systems, prototypes & architecture.
                   </h3>
                 </div>
                 <p className="font-mono text-xs text-slate-copy dark:text-dark-text/70">
-                  1 working prototype · 2 planned architectures
+                  1 full-stack build · 1 working prototype · 1 architecture plan
                 </p>
               </div>
             </Reveal>
@@ -370,42 +370,81 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
             <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
               {productAndPlanProjects.map((project, idx) => (
               <Reveal key={project.slug} delay={idx * 0.08} className="h-full">
-                <article className="group flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 shadow-xs hover:-translate-y-1 hover:border-teal/40 dark:hover:border-teal-dark/50 transition-all duration-300">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-copy dark:text-dark-text/70">
-                      <span className="font-semibold text-teal dark:text-teal-dark">
-                        {project.group} · {project.status}
-                      </span>
-                      <span className="font-mono tabular-nums">{project.number}</span>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface shadow-xs hover:-translate-y-1 hover:border-teal/40 dark:hover:border-teal-dark/50 transition-all duration-300">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`/dev/work/${project.slug}`)}
+                    aria-label={`Inspect ${project.title} engineering case study`}
+                    className="relative aspect-[16/9] w-full overflow-hidden border-b border-rule/80 dark:border-dark-border text-left"
+                  >
+                    <ProjectArtwork
+                      slug={project.slug}
+                      className="h-full w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </button>
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-copy dark:text-dark-text/70">
+                        <span className="font-semibold text-teal dark:text-teal-dark">
+                          {project.group} · {project.status}
+                        </span>
+                        <span className="font-mono tabular-nums">{project.number}</span>
+                      </div>
+                      <h3 className="mt-2 font-display text-2xl font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(`/dev/work/${project.slug}`)}
+                          className="text-left hover:text-teal dark:hover:text-teal-dark transition-colors"
+                        >
+                          {project.title}
+                        </button>
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
+                        {project.oneLiner}
+                      </p>
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-semibold">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule/80 dark:border-dark-border pt-4">
+                      <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-teal dark:text-teal-dark hover:underline"
+                          >
+                            <span>Live app</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-slate-copy dark:text-dark-text/75 hover:text-teal dark:hover:text-teal-dark transition-colors"
+                          >
+                            <span>Repo</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {!project.liveUrl && !project.repoUrl && (
+                          <span className="text-slate-copy dark:text-dark-text/65 truncate">
+                            {project.metricBadge}
+                          </span>
+                        )}
+                      </div>
                       <button
                         type="button"
                         onClick={() => onNavigate(`/dev/work/${project.slug}`)}
-                        className="text-left hover:text-teal dark:hover:text-teal-dark transition-colors"
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-teal dark:text-teal-dark hover:underline"
                       >
-                        {project.title}
+                        <span>Open</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
                       </button>
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
-                      {project.oneLiner}
-                    </p>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-rule/80 dark:border-dark-border pt-4">
-                    <span className="font-mono text-xs text-slate-copy dark:text-dark-text/65 truncate">
-                      {project.metricBadge}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/dev/work/${project.slug}`)}
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-teal dark:text-teal-dark hover:underline"
-                    >
-                      <span>Open</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </button>
+                    </div>
                   </div>
                 </article>
               </Reveal>

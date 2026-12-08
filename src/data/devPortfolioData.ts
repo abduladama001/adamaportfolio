@@ -157,8 +157,142 @@ class PayoutApprovalService:
     },
   },
   {
-    slug: 'stockwell',
+    slug: 'event-ticketing',
     number: '02',
+    title: 'Vibely Tickets',
+    group: 'Backend & API',
+    role: 'Backend & Full-Stack Developer',
+    status: 'Built',
+    stack: ['FastAPI', 'SQLAlchemy', 'Jinja2', 'PostgreSQL'],
+    metricBadge: '16 tests · 30 routes · 4 roles',
+    oneLiner:
+      'Two-step event reservation and ticketing platform with QR validation, PDF passes, and atomic audit trails that block duplicate door check-ins.',
+    repoUrl: 'https://github.com/abduladama001/vibely_tickets',
+    liveUrl: 'https://vibelytickets.vercel.app/',
+    problem:
+      'Informal event ticket sales make payment reconciliation slow and gate verification unreliable, creating queues and leaving organisers vulnerable to reused screenshots.',
+    decisions: [
+      {
+        title: 'Reserve first, activate on payment',
+        detail:
+          'Checkout runs in two steps: reservation holds seats under a pending order, and only confirmed payment activates issued tickets. Failed or expired checkouts release inventory automatically.',
+      },
+      {
+        title: 'Viewing a ticket never admits anyone',
+        detail:
+          'Scanning a QR code opens a read-only pass page for attendees, whereas admission uses a separate inspector-only check-in route that rejects used, refunded, unpaid, or cancelled tickets and marks entry once.',
+      },
+      {
+        title: 'Transactional audit logging',
+        detail:
+          'Purchases, refunds, event changes, and door scans write audit records inside the same database transaction as the mutation, so rolled-back requests leave zero phantom audit rows.',
+      },
+      {
+        title: 'Unified payment adapter layer',
+        detail:
+          'Mock gateway, Paystack, Stripe, and Flutterwave adapters share a single interface for clean provider switching before live deployment.',
+      },
+    ],
+    results:
+      '16 automated tests pass covering the transactional reservation and admission core across 30 routes and 4 roles (customer, organiser, inspector, administrator), complete with PDF tickets, seat maps, email receipts, and revenue analytics.',
+    retrospective:
+      'Before processing live funds, I would replace return-URL payment confirmation callbacks with each provider’s signed webhook so orders settle reliably even if a buyer closes their browser early.',
+    codeSnippet: {
+      label: 'Vibely Tickets · Single-use inspector check-in guard',
+      language: 'python',
+      code: `@router.post("/inspector/check-in/{ticket_code}")
+def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
+    ticket = db.query(Ticket).filter_by(code=ticket_code).with_for_update().first()
+    if not ticket or ticket.status != TicketStatus.ACTIVE:
+        raise HTTPException(status_code=409, detail="Ticket invalid or already used.")
+    ticket.status = TicketStatus.CHECKED_IN
+    ticket.checked_in_at = datetime.now(timezone.utc)
+    write_audit_row(db, actor=inspector.id, action="CHECK_IN", target=ticket.id)
+    db.commit()`,
+    },
+  },
+  {
+    slug: 'hospital-management',
+    number: '03',
+    title: 'Amaliya Hospital HMS',
+    group: 'Full-Stack',
+    role: 'Full-Stack Developer',
+    status: 'Built',
+    stack: ['FastAPI', 'Jinja2', 'SQLAlchemy', 'PostgreSQL'],
+    metricBadge: '7 staff modules · Isolated auth',
+    oneLiner:
+      'Clinical hospital operations suite separating patient self-service from staff consoles with isolated sessions, pharmacy inventory, and linked billing.',
+    repoUrl: 'https://github.com/abduladama001/Amaliya_Hospital',
+    liveUrl: 'https://amaliyahospital.vercel.app/',
+    problem:
+      'Medical software holds sensitive clinical and billing records, requiring strict role isolation so patients never reach administrative workflows even within the same browser session.',
+    decisions: [
+      {
+        title: 'Separate portals and separate session keys',
+        detail:
+          'Patients and clinical staff authenticate on distinct login routes using isolated session keys, preventing cross-portal privilege confusion.',
+      },
+      {
+        title: 'Zero hardcoded default admin passwords',
+        detail:
+          'On initial startup the application generates a random bootstrap admin password, logs it once, and enforces an immediate password change before dashboard access is unlocked.',
+      },
+      {
+        title: 'Role-matched clinical modules',
+        detail:
+          'Admins configure doctors, wards, and medication catalogues; clinical staff manage patients, appointments, admissions, dispensing, and invoices; patients view their own appointments and bills read-only.',
+      },
+      {
+        title: 'Pharmacy dispensing linked to invoicing',
+        detail:
+          'Dispensing medication atomically decrements shelf stock, flags reorder thresholds, and appends line items directly to the patient’s active invoice.',
+      },
+    ],
+    results:
+      'Covers 7 operational staff modules (patients, doctors, appointments, records, wards/beds, pharmacy, billing) and runs on SQLite locally or PostgreSQL in deployment, tested locally against PostgreSQL.',
+    retrospective:
+      'Next steps would add automated regression tests focused on cross-portal authorisation boundaries alongside online invoice card settlement.',
+  },
+  {
+    slug: 'smart-gate',
+    number: '04',
+    title: 'Smart Gate',
+    group: 'Product & UI',
+    role: 'Researcher & Full-Stack Contributor',
+    status: 'Built',
+    stack: ['Web App', 'Product Design', 'Requirements Analysis', 'QR Access'],
+    metricBadge: 'NITDA Gate Portal · Live Demo',
+    oneLiner:
+      'Zero-hardware QR vehicle access and audit-logging web portal built for institutional NITDA parking gates using only staff smartphones.',
+    repoUrl: 'https://github.com/dayosalam/smart-gate',
+    liveUrl: 'https://nitda.smartgate.peermate.site/',
+    problem:
+      'Government and institutional parking facilities need auditable vehicle verification (covering regular staff, visitors, and borrowed vehicles) without procuring costly barrier or RFID hardware.',
+    decisions: [
+      {
+        title: 'Smartphone camera as the verification scanner',
+        detail:
+          'Aligned with hardware constraints by designing gate check-ins around encrypted QR credentials scanned directly from staff smartphones.',
+      },
+      {
+        title: 'Dedicated visitor & borrowed-vehicle path',
+        detail:
+          'Separated recurring approved vehicles from temporary visitor and borrowed-car overrides so security guards handle exceptions cleanly without skipping audit logs.',
+      },
+      {
+        title: 'Offline fallback and gate audit visibility',
+        detail:
+          'Mapped live gate telemetry alongside structured exception logs and manual fallback verification rules when local mobile connectivity drops.',
+      },
+    ],
+    results:
+      'Shipped the NITDA Smart Gate verification web portal alongside the end-to-end research plan, baseline gate workflow analysis, functional requirements specification, and security audit framework.',
+    retrospective:
+      'First field validation should stress-test smartphone QR scanning under harsh midday glare and poor evening lighting at an actual campus gate.',
+  },
+  {
+    slug: 'stockwell',
+    number: '05',
     title: 'Stockwell IMS',
     group: 'Full-Stack',
     role: 'Full-Stack Developer',
@@ -217,105 +351,8 @@ class PayoutApprovalService:
     },
   },
   {
-    slug: 'event-ticketing',
-    number: '03',
-    title: 'Vibely Tickets',
-    group: 'Backend & API',
-    role: 'Backend & Full-Stack Developer',
-    status: 'Built',
-    stack: ['FastAPI', 'SQLAlchemy', 'Jinja2', 'PostgreSQL'],
-    metricBadge: '16 tests · 30 routes · 4 roles',
-    oneLiner:
-      'Two-step event reservation and ticketing platform with QR validation, PDF passes, and atomic audit trails that block duplicate door check-ins.',
-    repoUrl: 'https://github.com/abduladama001/vibely_tickets',
-    liveUrl: 'https://vibelytickets.vercel.app/',
-    problem:
-      'Informal event ticket sales make payment reconciliation slow and gate verification unreliable, creating queues and leaving organisers vulnerable to reused screenshots.',
-    decisions: [
-      {
-        title: 'Reserve first, activate on payment',
-        detail:
-          'Checkout runs in two steps: reservation holds seats under a pending order, and only confirmed payment activates issued tickets. Failed or expired checkouts release inventory automatically.',
-      },
-      {
-        title: 'Viewing a ticket never admits anyone',
-        detail:
-          'Scanning a QR code opens a read-only pass page for attendees, whereas admission uses a separate inspector-only check-in route that rejects used, refunded, unpaid, or cancelled tickets and marks entry once.',
-      },
-      {
-        title: 'Transactional audit logging',
-        detail:
-          'Purchases, refunds, event changes, and door scans write audit records inside the same database transaction as the mutation, so rolled-back requests leave zero phantom audit rows.',
-      },
-      {
-        title: 'Unified payment adapter layer',
-        detail:
-          'Mock gateway, Paystack, Stripe, and Flutterwave adapters share a single interface for clean provider switching before live deployment.',
-      },
-    ],
-    results:
-      '16 automated tests pass covering the transactional reservation and admission core across 30 routes and 4 roles (customer, organiser, inspector, administrator), complete with PDF tickets, seat maps, email receipts, and revenue analytics.',
-    retrospective:
-      'Before processing live funds, I would replace return-URL payment confirmation callbacks with each provider’s signed webhook so orders settle reliably even if a buyer closes their browser early.',
-    codeSnippet: {
-      label: 'Vibely Tickets · Single-use inspector check-in guard',
-      language: 'python',
-      code: `@router.post("/inspector/check-in/{ticket_code}")
-def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
-    ticket = db.query(Ticket).filter_by(code=ticket_code).with_for_update().first()
-    if not ticket or ticket.status != TicketStatus.ACTIVE:
-        raise HTTPException(status_code=409, detail="Ticket invalid or already used.")
-    ticket.status = TicketStatus.CHECKED_IN
-    ticket.checked_in_at = datetime.now(timezone.utc)
-    write_audit_row(db, actor=inspector.id, action="CHECK_IN", target=ticket.id)
-    db.commit()`,
-    },
-  },
-  {
-    slug: 'hospital-management',
-    number: '04',
-    title: 'Amaliya Hospital HMS',
-    group: 'Full-Stack',
-    role: 'Full-Stack Developer',
-    status: 'Built',
-    stack: ['FastAPI', 'Jinja2', 'SQLAlchemy', 'PostgreSQL'],
-    metricBadge: '7 staff modules · Isolated auth',
-    oneLiner:
-      'Clinical hospital operations suite separating patient self-service from staff consoles with isolated sessions, pharmacy inventory, and linked billing.',
-    repoUrl: 'https://github.com/abduladama001/Amaliya_Hospital',
-    liveUrl: 'https://amaliyahospital.vercel.app/',
-    problem:
-      'Medical software holds sensitive clinical and billing records, requiring strict role isolation so patients never reach administrative workflows even within the same browser session.',
-    decisions: [
-      {
-        title: 'Separate portals and separate session keys',
-        detail:
-          'Patients and clinical staff authenticate on distinct login routes using isolated session keys, preventing cross-portal privilege confusion.',
-      },
-      {
-        title: 'Zero hardcoded default admin passwords',
-        detail:
-          'On initial startup the application generates a random bootstrap admin password, logs it once, and enforces an immediate password change before dashboard access is unlocked.',
-      },
-      {
-        title: 'Role-matched clinical modules',
-        detail:
-          'Admins configure doctors, wards, and medication catalogues; clinical staff manage patients, appointments, admissions, dispensing, and invoices; patients view their own appointments and bills read-only.',
-      },
-      {
-        title: 'Pharmacy dispensing linked to invoicing',
-        detail:
-          'Dispensing medication atomically decrements shelf stock, flags reorder thresholds, and appends line items directly to the patient’s active invoice.',
-      },
-    ],
-    results:
-      'Covers 7 operational staff modules (patients, doctors, appointments, records, wards/beds, pharmacy, billing) and runs on SQLite locally or PostgreSQL in deployment, tested locally against PostgreSQL.',
-    retrospective:
-      'Next steps would add automated regression tests focused on cross-portal authorisation boundaries alongside online invoice card settlement.',
-  },
-  {
     slug: 'myway',
-    number: '05',
+    number: '06',
     title: 'MYWAY',
     group: 'Product & UI',
     role: 'Product Designer & Full-Stack Builder',
@@ -324,6 +361,7 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
     metricBadge: '42 screens · 38 API paths · 28 tests',
     oneLiner:
       'Seat-booked shared commute platform designed for Abuja’s Gwarinpa-to-Wuse corridor, engineered from product brief to working rider prototype.',
+    repoUrl: 'https://github.com/wailee2/myway',
     problem:
       'Dedicated ride-hailing trips are expensive for daily commuters, while informal roadside sharing compromises predictability and safety. Commuters travelling identical corridors pay separately for empty seats.',
     decisions: [
@@ -389,41 +427,6 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
     },
   },
   {
-    slug: 'smart-gate',
-    number: '06',
-    title: 'Smart Gate',
-    group: 'Product & UI',
-    role: 'Researcher & Product Designer',
-    status: 'Planned',
-    stack: ['Product Design', 'Requirements Analysis', 'Research'],
-    metricBadge: 'NITDA Innovation Challenge Plan',
-    oneLiner:
-      'Zero-hardware QR vehicle access and audit-logging architecture plan designed for institutional parking gates using only gate staff smartphones.',
-    problem:
-      'Government and institutional parking facilities need auditable vehicle verification (covering regular staff, visitors, and borrowed vehicles) without procuring costly barrier or RFID hardware.',
-    decisions: [
-      {
-        title: 'Smartphone camera as the verification scanner',
-        detail:
-          'Aligned with hardware constraints by designing gate check-ins around encrypted QR credentials scanned directly from staff smartphones.',
-      },
-      {
-        title: 'Dedicated visitor & borrowed-vehicle path',
-        detail:
-          'Separated recurring approved vehicles from temporary visitor and borrowed-car overrides so security guards handle exceptions cleanly without skipping audit logs.',
-      },
-      {
-        title: 'Offline fallback and gate audit visibility',
-        detail:
-          'Mapped live gate telemetry alongside structured exception logs and manual fallback verification rules when local mobile connectivity drops.',
-      },
-    ],
-    results:
-      'Completed end-to-end research plan, baseline gate workflow analysis, functional requirements specification, and security audit framework.',
-    retrospective:
-      'First field validation should stress-test smartphone QR scanning under harsh midday glare and poor evening lighting at an actual campus gate.',
-  },
-  {
     slug: 'edutrace',
     number: '07',
     title: 'EduTrace',
@@ -434,6 +437,7 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
     metricBadge: '27 Figma screens · Diagnostic loop',
     oneLiner:
       'Learning diagnostic platform for Nigerian students that traces wrong quiz answers back to the prerequisite concept causing the gap.',
+    repoUrl: 'https://github.com/abduladama001/EduTrace',
     problem:
       'Students struggling in STEM subjects usually get told which question they missed, not which foundational rule two topics earlier caused the error.',
     decisions: [

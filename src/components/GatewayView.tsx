@@ -168,7 +168,7 @@ export default function GatewayView({
                       <span>Python · FastAPI · React · TypeScript</span>
                     </span>
                     <span className="font-mono text-slate-copy dark:text-dark-text/70">
-                      4 built · 5 live deployments
+                      5 built · 6 live deployments
                     </span>
                   </div>
 

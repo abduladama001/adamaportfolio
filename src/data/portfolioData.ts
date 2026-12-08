@@ -1,3 +1,10 @@
+import caseCotallyImg from '../assets/images/case_ajoflow_product_1796295277864.jpg';
+import caseNitdaImg from '../assets/images/case_nitda_planning_1796295277234.jpg';
+import caseScriptSenseImg from '../assets/images/case_scriptsense_dev_1796295277833.jpg';
+import heroWriterImg from '../assets/images/hero_writer_editorial_1796276210804.jpg';
+import nervyNoiseImg from '../assets/images/nervy_noise_still_life_1796276210787.jpg';
+import sampleMastersImg from '../assets/images/sample_masters_research_1796295277911.jpg';
+
 export type RouteId =
   | 'gateway'
   | 'home'
@@ -173,9 +180,9 @@ export const SITE_INFO = {
   substackUrl: 'https://abdrahmansuleiman.substack.com',
   githubUrl: 'https://github.com/abduladama001',
   linkedinUrl: '',
-  heroImage: '/src/assets/images/hero_writer_editorial_1796276210804.jpg',
-  deskImage: '/src/assets/images/nervy_noise_still_life_1796276210787.jpg',
-  researchImage: '/src/assets/images/sample_masters_research_1796295277911.jpg',
+  heroImage: heroWriterImg,
+  deskImage: nervyNoiseImg,
+  researchImage: sampleMastersImg,
 };
 
 export const CURRENT_DESK_NOTE = {
@@ -211,7 +218,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     featured: true,
     skills: ['Documentation', 'Technical Writing', 'Python', 'React'],
     tools: ['Python', 'FastAPI', 'React', 'Markdown', 'Git'],
-    image: '/src/assets/images/case_scriptsense_dev_1796295277833.jpg',
+    image: caseScriptSenseImg,
     imageAlt: 'Laptop displaying code and documentation side by side for ScriptSense',
     overview:
       'ScriptSense is a software tool designed to organise academic script submissions, assignment tracking, and structured review workflows. Alongside contributing bug fixes and assignment-management logic, I overhauled the project documentation so new contributors and evaluators could get the application running without guesswork.',
@@ -258,14 +265,14 @@ uvicorn app.main:app --reload --port 8000`,
     featured: true,
     skills: ['Proposals', 'Academic Research', 'Data Analysis', 'Technical Writing'],
     tools: ['Requirements Mapping', 'Survey Design', 'Excel', 'Python', 'OCR Pipelines'],
-    image: '/src/assets/images/case_nitda_planning_1796295277234.jpg',
+    image: caseNitdaImg,
     imageAlt: 'Structured planning documents, access workflow diagrams, and analytical notes',
     overview:
       'During my placement with the National Information Technology Development Agency (NITDA), I worked on a smart vehicle access and gate audit proposal aimed at improving security verification without heavy barrier or RFID hardware procurement.',
     problem:
       'Physical gate logs made verification slow for staff, temporary visitors, and borrowed vehicles, while leadership needed hard baseline metrics and realistic hardware constraints before approving implementation work.',
     contribution:
-      'I authored structured problem definitions, designed staff baseline survey instruments, mapped gate operational flows, and compiled technical requirements and risk mitigation briefs for internal review.',
+      'I authored structured problem definitions, designed staff baseline survey instruments, mapped gate operational flows, and compiled technical requirements and risk mitigation briefs that later informed the live NITDA Smart Gate portal.',
     approach:
       'By separating recurring staff approvals from temporary visitor overrides and smartphone QR scanning constraints, the proposal framed decisions clearly for both IT evaluators and administrative leadership.',
     deliverables: [
@@ -275,7 +282,7 @@ uvicorn app.main:app --reload --port 8000`,
       'Audit trail and offline-fallback specification matrix',
     ],
     outcome:
-      'Provided decision-makers with a self-contained requirements and pilot roadmap ready for institutional gate evaluation.',
+      'Provided decision-makers with a self-contained requirements and pilot roadmap that progressed into the live NITDA Smart Gate web portal (nitda.smartgate.peermate.site).',
     lessons:
       'Technical proposals succeed when non-technical stakeholders immediately see how operational bottlenecks shrink alongside clear hardware cost savings.',
     relatedSlugs: ['scriptsense', 'cotally'],
@@ -293,7 +300,7 @@ uvicorn app.main:app --reload --port 8000`,
     featured: true,
     skills: ['Documentation', 'Technical Writing', 'Python', 'Backend Architecture'],
     tools: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'Docker'],
-    image: '/src/assets/images/case_ajoflow_product_1796295277864.jpg',
+    image: caseCotallyImg,
     imageAlt: 'Product architecture diagram and financial ledger workflow for CoTally',
     overview:
       'CoTally digitises traditional Ajo/Esusu rotating-savings groups using an auditable ledger where the platform tracks contributions without taking custody of user funds. Alongside backend architecture, I documented every money rule, retry safeguard, and local Docker stack.',
@@ -338,7 +345,7 @@ uvicorn app.main:app --reload --port 8000`,
     featured: true,
     skills: ['UX Writing', 'Product Design', 'Content', 'Information Architecture'],
     tools: ['Figma', 'Interface Copywriting', 'User Flow Mapping'],
-    image: '/src/assets/images/sample_masters_research_1796295277911.jpg',
+    image: sampleMastersImg,
     imageAlt: 'Learning flow structure and study concept notebooks for EduTrace',
     overview:
       'EduTrace helps students diagnose wrong quiz answers by tracing errors backward through a STEM prerequisite dependency graph rather than just marking questions wrong.',
@@ -373,7 +380,7 @@ uvicorn app.main:app --reload --port 8000`,
     featured: false,
     skills: ['Content', 'Technical Writing', 'Editing', 'Research'],
     tools: ['Editorial Briefs', 'Google Docs', 'Style Guides', 'Fact Checking'],
-    image: '/src/assets/images/nervy_noise_still_life_1796276210787.jpg',
+    image: nervyNoiseImg,
     imageAlt: 'Editorial notebooks and clean workspace setup',
     overview:
       'Across engagements with SableBoxx Creatives, I write client-ready articles, structured research briefs, and clear technical copy under tight parallel deadlines.',
@@ -407,7 +414,7 @@ uvicorn app.main:app --reload --port 8000`,
     featured: false,
     skills: ['Content', 'Editorial Writing', 'Cultural Analysis'],
     tools: ['Substack', 'Long-form Editing', 'Research'],
-    image: '/src/assets/images/nervy_noise_still_life_1796276210787.jpg',
+    image: nervyNoiseImg,
     imageAlt: 'Handwritten essay notebooks and coffee on a desk',
     overview:
       'Nervy Noise is my independent writing home on Substack covering Nigerian society, film, football, software habits, and quiet cultural observations.',
