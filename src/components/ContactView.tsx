@@ -171,7 +171,7 @@ export default function ContactView({
 
   const socialLinks = [
     {label: 'GitHub (abduladama001)', url: SITE_INFO.githubUrl},
-    {label: 'Substack (Nervy Noise)', url: SITE_INFO.substackUrl},
+    {label: 'Substack', url: SITE_INFO.substackUrl},
     ...(SITE_INFO.linkedinUrl ? [{label: 'LinkedIn', url: SITE_INFO.linkedinUrl}] : []),
   ];
 
@@ -209,9 +209,11 @@ export default function ContactView({
                   >
                     {primaryEmail}
                   </a>
-                  <p className="mt-1 text-xs text-slate-copy dark:text-dark-text/65 break-all">
-                    Alternate: {secondaryEmail}
-                  </p>
+                  {secondaryEmail && secondaryEmail !== primaryEmail && (
+                    <p className="mt-1 text-xs text-slate-copy dark:text-dark-text/65 break-all">
+                      Alternate: {secondaryEmail}
+                    </p>
+                  )}
                   <div className="mt-3">
                     <button
                       type="button"

@@ -40,7 +40,7 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold lowercase text-teal dark:text-teal-dark">
                 <Feather className="h-3.5 w-3.5 text-copper dark:text-copper-dark" aria-hidden="true" />
-                <span>nervy noise · independent writing</span>
+                <span>substack · independent writing</span>
               </div>
               <h1 className="mt-4 font-display text-5xl sm:text-6xl font-bold lowercase leading-[1.02] tracking-tight">
                 essays on culture, ideas, technology and how people live.
@@ -70,7 +70,7 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
                 <EditorialImage
                   src={SITE_INFO.deskImage}
                   alt="Handwritten notebooks and essay drafts on a studio desk"
-                  fallbackTitle="nervy noise."
+                  fallbackTitle="independent essays."
                   fallbackSubtitle="essays & independent publishing"
                   className="h-full w-full object-cover"
                 />

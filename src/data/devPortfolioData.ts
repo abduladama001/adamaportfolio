@@ -9,6 +9,7 @@ export interface DevProject {
   metricBadge: string;
   oneLiner: string;
   repoUrl?: string;
+  repoPrivate?: boolean;
   liveUrl?: string;
   problem: string;
   decisions: {
@@ -86,7 +87,7 @@ export const DEV_PROJECTS: DevProject[] = [
     metricBadge: '97 API endpoints · 86 backend tests',
     oneLiner:
       'Ajo/Esusu group savings management platform built with an append-only auditable ledger so groups verify payments without the app holding funds.',
-    repoUrl: 'https://github.com/abduladama001/cotally',
+    repoPrivate: true,
     liveUrl: 'https://cotallyapp.vercel.app/#/landing',
     problem:
       'Rotating-savings groups are often run from notebooks and chat threads. That makes it hard to verify who has paid, whose payout round is next, and who has defaulted, leaving disputes difficult to settle fairly.',
@@ -264,7 +265,7 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
     metricBadge: 'NITDA Gate Portal · Live Demo',
     oneLiner:
       'Zero-hardware QR vehicle access and audit-logging web portal built for institutional NITDA parking gates using only staff smartphones.',
-    repoUrl: 'https://github.com/dayosalam/smart-gate',
+    repoPrivate: true,
     liveUrl: 'https://nitda.smartgate.peermate.site/',
     problem:
       'Government and institutional parking facilities need auditable vehicle verification (covering regular staff, visitors, and borrowed vehicles) without procuring costly barrier or RFID hardware.',
@@ -437,7 +438,7 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
     metricBadge: '27 Figma screens · Diagnostic loop',
     oneLiner:
       'Learning diagnostic platform for Nigerian students that traces wrong quiz answers back to the prerequisite concept causing the gap.',
-    repoUrl: 'https://github.com/abduladama001/EduTrace',
+    repoPrivate: true,
     problem:
       'Students struggling in STEM subjects usually get told which question they missed, not which foundational rule two topics earlier caused the error.',
     decisions: [

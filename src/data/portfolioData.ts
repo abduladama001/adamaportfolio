@@ -175,9 +175,9 @@ export const SITE_INFO = {
   supportingLine: 'Developer who writes. Writer who ships.',
   location: 'Nigeria · Available remotely',
   availability: 'Available for full-time, contract and freelance opportunities',
-  email: 'nervynoise2026@gmail.com',
+  email: 'shabduladama@gmail.com',
   devEmail: 'shabduladama@gmail.com',
-  substackUrl: 'https://abdrahmansuleiman.substack.com',
+  substackUrl: 'https://substack.com/@abdulrahmansuleiman',
   githubUrl: 'https://github.com/abduladama001',
   linkedinUrl: '',
   heroImage: heroWriterImg,
@@ -438,48 +438,37 @@ uvicorn app.main:app --reload --port 8000`,
 
 export const WRITING_SAMPLES: WritingSample[] = [
   {
-    id: 'sample-api-quickstart',
-    number: '01',
-    title: 'FastAPI Idempotency & Payout Guard Guide',
-    category: 'Technical Documentation',
-    filterGroup: 'Technical Documentation',
-    readTime: '3 min read',
-    selfInitiated: false,
-    intendedAudience: 'Backend contributors integrating payment-verification endpoints',
-    writingObjective: 'Prevent duplicate financial ledger writes during network retries',
-    contextNote:
-      'Excerpt adapted from developer documentation detailing how to safely submit contribution confirmations with idempotency keys.',
-    excerpt: [
-      'Every state-changing endpoint under /api/v1/contributions requires a client-generated Idempotency-Key header formatted as a deterministic string (recommended max length 64 characters). When the server receives a duplicate key for the same authenticated user and group, it returns the stored HTTP status and payload without creating a second ledger entry.',
-      'Balances are never updated through SQL UPDATE arithmetic on a user column. Instead, reversals append a counter-entry linked to the original transaction UUID so external audits can reconstruct any account balance chronologically.',
-    ],
-    codeBlock: {
-      label: 'POST /api/v1/contributions · Request example',
-      language: 'bash',
-      code: `curl -X POST https://api.example.org/v1/contributions \\
-  -H "Authorization: Bearer <token>" \\
-  -H "Idempotency-Key: cycle3-member14-attempt1" \\
-  -H "Content-Type: application/json" \\
-  -d '{"group_id": "grp_891a", "amount_kobo": 2500000}'`,
-    },
-    relatedCaseStudySlug: 'cotally',
-  },
-  {
     id: 'sample-cs-research-proposal',
-    number: '02',
+    number: '01',
     title: 'Diagnostic Prerequisite Tracing in Secondary STEM E-Learning',
     category: 'Academic Research',
     filterGroup: 'Proposals & Project Writing',
-    readTime: '4 min read',
+    readTime: '3 min read',
     selfInitiated: true,
     intendedAudience: 'Postgraduate admissions panels and academic supervisors',
-    writingObjective: 'Establish a tight problem statement and testable research objectives',
+    writingObjective:
+      'Move from a background gap to a tight problem statement, testable questions and a measurable method',
     contextNote:
-      'Structured MSc proposal excerpt demonstrating how background gap identification connects directly to measurable methodology goals.',
+      'Structured MSc proposal excerpt. Each section hands the reader to the next, so the methodology answers the questions and the questions answer the problem.',
     excerpt: [
-      'Digital assessment platforms widely deployed across West African secondary schools operate largely as summative scoreboards: they notify learners when an item is incorrect without diagnosing which foundational concept triggered the error. In hierarchical STEM topics such as algebraic substitution or chemical stoichiometry, unresolved misconceptions compound rapidly across subsequent modules.',
-      'This study investigates a lightweight directed acyclic graph (DAG) prerequisite tracer capable of mapping missed quiz responses backward to foundational dependencies. Specifically, the research evaluates (1) diagnostic precision compared against teacher-led error coding, and (2) post-intervention score gains following targeted micro-remediation.',
+      '**Background.** Digital assessment platforms used in many West African secondary schools work mainly as scoreboards. They tell a learner that an answer is wrong. They rarely say which earlier idea caused the mistake. In subjects that build on themselves, such as algebraic substitution or chemical stoichiometry, a misunderstanding left unresolved in one topic carries into every topic that depends on it.',
+      '**Problem statement.** A learner who misses a question on solving linear equations may have a gap in equations, or in fraction arithmetic two levels below. Current platforms treat both cases the same way and send the learner back to the same lesson. Teachers can find the real cause, but with large classes they cannot do it for every learner on every quiz. The open question is whether a lightweight automated tracer can approximate that teacher judgement closely enough to be useful in a Nigerian classroom.',
+      '**Research questions.** RQ1: How closely do the root causes identified by a prerequisite tracer match those identified by teachers coding the same errors? RQ2: Do learners who receive targeted micro-remediation based on the tracer improve more on a follow-up test than learners who repeat the original lesson?',
+      '**Proposed method.** Subject teachers and I will map the prerequisite concepts for one topic area into a directed acyclic graph (DAG), so that each concept points to the ideas it depends on. Missed quiz items are tagged to concepts, and the tracer walks backward through the graph to the deepest concept the learner also missed. Two teachers will independently code a sample of the same errors, and I will measure agreement between the tracer and the teachers, and between the teachers themselves. For RQ2, two intact classes will sit a pre-test, receive either tracer-based remediation or the standard review, and sit a post-test.',
+      '**Limitations.** Two intact classes cannot support broad claims. I treat this as a feasibility study and will report effect sizes with their uncertainty, not a single class gain as proof.',
+      '**Expected contribution.** A reusable method, not just a product: a documented prerequisite graph, an error-coding guide that teachers can apply, and evidence on whether automated tracing is accurate enough to justify use in low-bandwidth schools.',
     ],
+    codeBlock: {
+      label: 'Question · Method · Measure alignment',
+      language: 'text',
+      code: `RQ1  Tracer diagnosis versus teacher diagnosis
+     Method:   Independent error coding by two teachers
+     Measure:  Agreement with the tracer, and agreement between teachers
+
+RQ2  Effect of targeted micro-remediation
+     Method:   Pre-test, intervention, post-test in two intact classes
+     Measure:  Score change by group, reported with effect size`,
+    },
     citations: [
       'Corbett, A. T., & Anderson, J. R. (1994). Knowledge tracing: Modeling the acquisition of procedural knowledge.',
       'UNESCO (2023). Technology in education: Sub-Saharan Africa diagnostic assessment insights.',
@@ -488,25 +477,172 @@ export const WRITING_SAMPLES: WritingSample[] = [
   },
   {
     id: 'sample-literature-review',
-    number: '03',
+    number: '02',
     title: 'Thematic Literature Synthesis: Lightweight Access Control at Institutional Gates',
     category: 'Academic',
     filterGroup: 'Academic Writing',
-    readTime: '3 min read',
+    readTime: '2 min read',
     selfInitiated: false,
     intendedAudience: 'IT infrastructure committees and research evaluators',
-    writingObjective: 'Compare hardware-heavy RFID gates against smartphone-verified QR audits',
+    writingObjective:
+      'Compare paper logbooks, RFID barriers and smartphone-verified QR passes on one set of criteria',
     contextNote:
-      'Sample structural synthesis contrasting cost, latency, and audit completeness across existing institutional gate studies.',
+      'Structural synthesis excerpt. Sources are grouped by theme instead of listed one by one, and the review ends by naming the gap the project addresses. Citations are omitted here for length.',
     excerpt: [
-      'Prior literature on campus vehicle security splits sharply between hardware-intensive RFID boom barriers and manual paper logbooks. While UHF RFID installations reduce average queue dwell time under optimal conditions, capital procurement, loop-sensor civil works, and recurring tag issuance impose prohibitive overhead on multi-tenant facilities.',
-      'Recent operational pilots demonstrate that cryptographically signed QR passes verified via existing security guard smartphones capture 94% of the audit benefits of automated booms while preserving low-cost manual override workflows for unscheduled visitors.',
+      '**Capital and upkeep.** Studies of campus and estate vehicle security divide into two camps. One favours automated barriers with RFID readers. The other relies on guards and paper logbooks. Where they work well, automated barriers are generally reported to shorten queues, but the same studies describe heavy up-front costs, civil works for sensors and barriers, and a continuing need to issue and replace tags. For institutions with changing tenants or limited maintenance budgets, these costs come back every year in a way that a logbook never does.',
+      '**Audit completeness.** Logbooks are cheap but weak as evidence. Entries are handwritten, rarely cross-checked and hard to search after an incident. RFID systems produce clean records, but only for vehicles that carry a tag. Unregistered and visiting vehicles fall back to manual handling, so the digital record has gaps in exactly the place where risk is highest.',
+      '**A middle path.** A smaller set of studies and pilots looks at signed QR passes verified on devices the institution already owns. The argument is that this keeps most of the record-keeping benefit of automated systems at a fraction of the hardware cost, with a manual override for exceptions. The evidence here is thinner, mostly pilots and case reports, so I treat it as promising and not settled.',
+      '**Gap.** The literature I reviewed says little about what happens when the people operating the gate do not use smartphones in their daily work, or when staff resist being tracked. Both came up in field feedback for the Smart Gate project and shape the research questions that follow.',
     ],
+    codeBlock: {
+      label: 'Synthesis matrix',
+      language: 'text',
+      code: `Paper logbook
+  Upfront cost:  Very low
+  Queue impact:  Slow and manual
+  Audit record:  Partial, hard to search
+  Weak point:    Skipped or illegible entries
+
+RFID boom barrier
+  Upfront cost:  High
+  Queue impact:  Fast for tagged vehicles
+  Audit record:  Strong for tagged vehicles only
+  Weak point:    Visitors, tag upkeep, outages
+
+Signed QR pass
+  Upfront cost:  Low to medium
+  Queue impact:  Moderate
+  Audit record:  Strong when every scan is logged
+  Weak point:    Needs a reliable scanner and a manual fallback`,
+    },
     relatedCaseStudySlug: 'nitda-smart-vehicle-access',
   },
   {
-    id: 'sample-windows-readme',
+    id: 'sample-implementation-brief',
+    number: '03',
+    title: 'Smart Gate: A Phased Implementation Brief for a Government Vehicle Gate',
+    category: 'Business',
+    filterGroup: 'Proposals & Project Writing',
+    readTime: '3 min read',
+    selfInitiated: false,
+    intendedAudience: 'Government ICT leadership, security heads and procurement reviewers',
+    writingObjective: 'Turn stakeholder feedback into a phased plan an institution can approve',
+    contextNote:
+      'Excerpt adapted from the Smart Gate proposal for NITDA. Stakeholder feedback is paraphrased and unattributed. The brief leads with the decision, then the evidence, then the plan.',
+    excerpt: [
+      '**Executive summary.** NITDA controls who enters its premises, but it has no reliable way to connect a vehicle that came in with a vehicle that left. Smart Gate closes that gap with registered QR passes, a scan at entry and exit, and an audit record that security and administrators can both trust. This brief sets out how to introduce it in three phases without disrupting the people who use the gate every day.',
+      '**What the field work changed.** The first design assumed guards would scan passes on their own phones. Conversations with security leadership and staff showed that this does not match how the gate works. Guards do not use phones on duty, and leadership asked for a dedicated scanner that staff can simply present a pass to. The plan below is built on that correction. Security activity now sits on a single station screen, and each officer clocks in at the start of a shift so that every scan is tied to a named person.',
+      '**Requirements that came from staff.** Staff asked for some assurance about the condition of their vehicle while parked, because damage disputes currently end in blame on security. Visitor passes were taken out of scope, since visiting vehicles are not recorded today. Some staff do not want their movements tracked, so the system limits who can see logs and states plainly what is recorded. Staff who cannot present a pass, for example someone on a call, can be admitted through manual entry, which is logged in the same way as a scan.',
+      '**Roadmap.** Phase 1, baseline and design: confirm the survey findings, walk each gate with the security team, and agree the scanner specification and the rules for who can read logs. Phase 2, controlled pilot: run Smart Gate at one entry point with a dedicated scanner and a manual fallback, and review the results with security and a staff group. Phase 3, rollout and review: extend to all gates, add the vehicle condition snapshot if the pilot shows it is needed, and compare the audit data against the baseline.',
+      '**How success is judged.** The pilot answers three questions. Does every vehicle that enters have a recorded exit? Does the gate move at least as fast as it does today? How often is the manual fallback used, and why? If the answers are not good enough, the pilot changes the plan before the rollout does.',
+    ],
+    codeBlock: {
+      label: 'Risk register (excerpt)',
+      language: 'text',
+      code: `Risk: Guards do not adopt the system
+  Likelihood: Medium    Impact: High
+  Response:   Dedicated scanner, one station screen, a short clock-in at
+              shift start, and on-site training during the pilot
+
+Risk: Staff resist movement tracking
+  Likelihood: Medium    Impact: Medium
+  Response:   Role-based log access, a plain-language notice of what is
+              recorded, and a policy review with a staff group
+
+Risk: Staff cannot present a pass (no phone, on a call)
+  Likelihood: High      Impact: Low
+  Response:   Manual entry by the officer, logged as a manual admission
+
+Risk: Disputes over vehicle damage
+  Likelihood: Medium    Impact: Medium
+  Response:   Optional check-in snapshot, evaluated during the pilot
+
+Risk: Scanner or network outage
+  Likelihood: Low       Impact: High
+  Response:   Scanning that keeps working offline and syncs when the
+              connection returns`,
+    },
+    relatedCaseStudySlug: 'nitda-smart-vehicle-access',
+  },
+  {
+    id: 'sample-api-quickstart',
     number: '04',
+    title: 'FastAPI Idempotency & Payout Guard Guide',
+    category: 'Technical Documentation',
+    filterGroup: 'Technical Documentation',
+    readTime: '2 min read',
+    selfInitiated: false,
+    intendedAudience: 'Backend contributors integrating payment-verification endpoints',
+    writingObjective: 'Prevent duplicate financial ledger writes during network retries',
+    contextNote:
+      'Excerpt adapted from developer documentation for submitting contribution confirmations safely. It states the rule, shows the request, then covers the failure cases a developer will actually hit.',
+    excerpt: [
+      '**Overview.** Every state-changing endpoint under /api/v1/contributions requires an Idempotency-Key header. The key lets a client retry a request after a timeout or a dropped connection without creating a second ledger entry.',
+      '**Key format.** Generate the key on the client and make it deterministic for the action you are performing, for example cycle3-member14-attempt1. Use at most 64 characters. Reuse the same key when you retry the same request. Use a new key only when you intend a new contribution.',
+      '**What the server does.** When a request arrives with a key the server has already seen for the same authenticated user and group, it returns the original HTTP status and response body and writes nothing new. If the same key arrives with a different request body, the server rejects it with 422 and the code idempotency_key_reuse, because that almost always means a client bug.',
+      '**If a request is still processing.** A retry that arrives while the first request is in flight returns 409 with the code request_in_progress. Wait briefly and retry with the same key.',
+      '**Reversals.** Balances are never changed with SQL UPDATE arithmetic on a user column. A reversal adds a new counter-entry linked to the original transaction UUID, so an auditor can rebuild any balance by reading the entries in order.',
+      '**Common mistake.** Generating a new random key on every retry defeats the guard. If your client builds keys from a random UUID, store it with the pending action and send the stored value on every retry.',
+    ],
+    codeBlock: {
+      label: 'POST /api/v1/contributions · Request and expected behaviour',
+      language: 'bash',
+      code: `curl -X POST https://api.example.org/v1/contributions \\
+  -H "Authorization: Bearer <token>" \\
+  -H "Idempotency-Key: cycle3-member14-attempt1" \\
+  -H "Content-Type: application/json" \\
+  -d '{"group_id": "grp_891a", "amount_kobo": 2500000}'
+
+# First call:                    201 Created, one ledger entry written
+# Retry with the same key:       201 Created, same body, nothing new written
+# Same key, different amount:    422 idempotency_key_reuse`,
+    },
+    relatedCaseStudySlug: 'cotally',
+  },
+  {
+    id: 'sample-api-error-reference',
+    number: '05',
+    title: 'Error Reference: What the Client Should Do After Every Failure',
+    category: 'Technical Documentation',
+    filterGroup: 'Technical Documentation',
+    readTime: '2 min read',
+    selfInitiated: false,
+    intendedAudience: 'Developers building a client against the contributions API',
+    writingObjective: 'Tell the developer exactly what to do next after each error',
+    contextNote:
+      'Error reference adapted from the same documentation set. Every row says what happened and what the client should do about it, not only what the status code means.',
+    excerpt: [
+      'All errors share one shape: an HTTP status, a stable code, a message for developers, and a request_id to quote when you contact support. Match on the code, never on the message text. Messages can be reworded. Codes will not be.',
+      'Retry only when the table says to. Errors in the 4xx range mean the request itself has to change, except 409 and 429, which are about timing. Retrying a 4xx unchanged will fail again.',
+      'Do not show the raw message to a member. Messages are written for developers. Map each code to your own wording in the interface.',
+    ],
+    codeBlock: {
+      label: 'Error payload and codes',
+      language: 'text',
+      code: `{
+  "error": {
+    "code": "idempotency_key_reuse",
+    "message": "This key was already used with a different request body.",
+    "request_id": "req_7f3a91"
+  }
+}
+
+400  missing_idempotency_key   Add the header and resend.
+401  invalid_token             Refresh the token, then resend.
+403  not_group_member          Stop. This user cannot act on this group.
+404  group_not_found           Check group_id. Do not retry.
+409  request_in_progress       Wait 2 seconds, retry with the SAME key.
+422  idempotency_key_reuse     Use a new key only for a genuinely new request.
+422  invalid_amount            amount_kobo must be a positive integer.
+429  rate_limited              Wait for the Retry-After seconds, then retry.
+500  internal_error            Retry once with the same key, then contact
+                               support with the request_id.`,
+    },
+    relatedCaseStudySlug: 'cotally',
+  },
+  {
+    id: 'sample-windows-readme',
+    number: '06',
     title: 'Cross-Platform Environment Setup & Troubleshooting Matrix',
     category: 'Technical Documentation',
     filterGroup: 'Technical Documentation',
@@ -515,16 +651,88 @@ export const WRITING_SAMPLES: WritingSample[] = [
     intendedAudience: 'Junior developers onboarding on Windows PowerShell and macOS',
     writingObjective: 'Eliminate silent virtual-environment activation and port failures',
     contextNote:
-      'Excerpt written for ScriptSense contributors running mixed Windows/Unix local stacks.',
+      'Excerpt written for ScriptSense contributors running mixed Windows and Unix machines. Every command was run on both platforms before it went into the guide.',
     excerpt: [
-      'On Windows PowerShell, running activate scripts may raise an ExecutionPolicy error if local script execution is restricted. Rather than weakening machine-wide security policies, scope execution bypass to the current terminal session or invoke the virtual environment interpreter directly via .venv\\Scripts\\python.exe.',
-      'Always copy .env.example to .env before running database migrations so FastAPI resolves the SQLite fallback cleanly when PostgreSQL is offline.',
+      '**Before you start.** You need Python 3, Git and a terminal: PowerShell on Windows, Terminal on macOS. PostgreSQL is optional. If it is not running, the app falls back to SQLite so you can keep working.',
+      '**Create and activate the environment.** On macOS, run source .venv/bin/activate. On Windows PowerShell, run .venv\\Scripts\\Activate.ps1. If PowerShell refuses with an ExecutionPolicy error, do not loosen the policy for the whole machine. Allow scripts for the current terminal session only, or skip activation and call .venv\\Scripts\\python.exe directly.',
+      '**Set up your environment file first.** Copy .env.example to .env before you run any migration. With the file in place, the app falls back to SQLite cleanly when PostgreSQL is offline.',
+      'Start the server with python -m uvicorn app.main:app --reload. Using python -m runs the server from the environment you just activated, which avoids the common case where an older global install answers instead.',
+      '**When something fails.** The matrix below lists the failures new contributors hit most often, in the order they usually appear.',
     ],
+    codeBlock: {
+      label: 'Troubleshooting matrix',
+      language: 'text',
+      code: `Symptom:  "running scripts is disabled on this system"
+Cause:    PowerShell ExecutionPolicy
+Fix:      Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+          (affects this terminal window only)
+
+Symptom:  "uvicorn is not recognized"
+Cause:    The virtual environment is not active
+Fix:      Activate it, or run: python -m uvicorn ...
+
+Symptom:  "Address already in use" on port 8000
+Cause:    An earlier server is still running
+Fix:      Windows: netstat -ano | findstr :8000, then taskkill /PID <pid> /F
+          macOS:   lsof -i :8000, then kill <pid>
+          Or start on another port with --port 8001
+
+Symptom:  Cannot connect to the database
+Cause:    PostgreSQL is off and .env is missing
+Fix:      Copy .env.example to .env to use the SQLite fallback
+
+Symptom:  ModuleNotFoundError
+Cause:    Packages were installed outside the environment
+Fix:      Activate the environment, then run pip install -r requirements.txt`,
+    },
     relatedCaseStudySlug: 'scriptsense',
   },
   {
+    id: 'sample-business-tech',
+    number: '07',
+    title: 'Why Informal Savings Groups Need Auditable Ledgers, Not Mobile Wallets',
+    category: 'Business',
+    filterGroup: 'Editorial & Content',
+    readTime: '2 min read',
+    selfInitiated: true,
+    intendedAudience: 'Fintech product managers and informal-economy founders',
+    writingObjective: 'Explain the regulatory and trust advantages of non-custodial recordkeeping',
+    contextNote:
+      'Product strategy explainer drawn from building CoTally. It opens with the common assumption, tests it against how Ajo groups actually work, and ends with the trade-off.',
+    excerpt: [
+      'Ask a fintech founder how to digitise an Ajo group and the first answer is usually a wallet: collect everyone’s contribution into one account, then pay out each cycle. It sounds clean. It also changes what the product is.',
+      'The moment an app holds the pool, it is holding other people’s money. In Nigeria that typically brings licensing and compliance obligations that a small team cannot carry, and it makes the app the thing members must trust with their savings. Members also have to move their money off the transfer channels they already use. Many will not.',
+      'Look at what an Ajo group actually needs. Contributions already move by bank transfer between people who know each other. What breaks is the record. Who paid this cycle? Who is next? Was the payout sent? When the answers live in a notebook or a WhatsApp thread, disputes start from memory, not from malice, and the coordinator carries all of the blame.',
+      'An append-only ledger answers those questions without touching the money. Each contribution is a timestamped entry linked to its evidence. Corrections are new entries, never edits, so the history stays intact. Coordinators get receipts, members get a view of the whole cycle, and nobody has to trust a number that could be quietly changed.',
+      'The trade-off is being honest about what the product does not do. A ledger does not move money and cannot stop a member from defaulting. It makes defaults visible early and makes payouts provable. For groups that run on reputation, that is often the missing piece. The lesson from building CoTally was to ask what actually fails before deciding what to build.',
+    ],
+    relatedCaseStudySlug: 'cotally',
+  },
+  {
+    id: 'sample-essay-shared-ride',
+    number: '08',
+    title: 'The Unwritten Social Contract of a Shared Ride',
+    category: 'Editorial',
+    filterGroup: 'Editorial & Content',
+    readTime: '2 min read',
+    selfInitiated: true,
+    intendedAudience: 'Editors and readers of culture and civic-technology writing',
+    writingObjective: 'Turn a daily observation into an argument about trust and design',
+    contextNote:
+      'Essay excerpt in the voice of my independent writing. It starts with a scene, makes one argument, and ends with a consequence for people who build products.',
+    excerpt: [
+      'Nobody hands you the rules of a shared ride. You learn them by watching. Money moves forward, from hand to hand, until it reaches the driver, and change travels back the same way. Nobody counts it twice. A stranger holds your fare for a few seconds and you do not think about it.',
+      'Then there is the language of stopping. “Next junction” means the next one. A tap on the roof means now. Someone near the door steps out so the person in the corner can leave, then gets back in without comment. The driver watches the road and the mirror at the same time, keeping a map of who is going where and who has paid.',
+      'None of this is written anywhere, and all of it works. It works because everyone shares one interest: getting to work with the least friction. People negotiate space, pace and trust in seconds, in a vehicle that was never built for any of it.',
+      'This is what I keep returning to when I think about ride-sharing apps. The usual pitch assumes the system is missing, that without a platform there is only chaos. A morning on any busy Abuja corridor shows the opposite. A system exists. It is informal, it has its own etiquette, and it already solves the problems apps promise to solve: who pays, who gets off, and how long anyone waits.',
+      'Good civic technology starts by reading that system before replacing it. What does the passenger who passes the fare forward get from the arrangement? What does the driver lose if the fare goes through a phone? What happens to the person who has no smartphone? A product that cannot answer those questions will feel foreign even when it works.',
+      'The shared ride is not an inefficiency to remove. It is a social contract that happens to include a vehicle. Design around it and people will use what you build. Ignore it and they will keep doing what they were already doing.',
+    ],
+    relatedCaseStudySlug: 'nervy-noise-essays',
+  },
+  {
     id: 'sample-ux-diagnostic',
-    number: '05',
+    number: '09',
     title: 'Product Microcopy System: Calm Feedback in Assessment Flows',
     category: 'UX Writing',
     filterGroup: 'UX Writing',
@@ -533,30 +741,59 @@ export const WRITING_SAMPLES: WritingSample[] = [
     intendedAudience: 'Product designers and frontend developers building learning tools',
     writingObjective: 'Turn punitive error messages into clear next actions',
     contextNote:
-      'UX microcopy patterns authored during the EduTrace interface design sprint.',
+      'UX microcopy patterns authored during the EduTrace interface design sprint, with the rules I applied and a screen-by-screen set of before and after examples.',
     excerpt: [
-      'Before: "Incorrect! You failed 3 out of 5 questions on Linear Equations." This framing triggers score anxiety and leaves the learner guessing where to study next.',
-      'After: "You handled isolating x well, though fraction denominators tripped up two steps. Let’s do a quick 3-minute refresh on common denominators first." Copy names what works, pinpoints the root rule, and offers one low-friction step.',
+      '**Principle.** Every message in a learning product has three jobs: say what happened, say why it matters, and offer one small next step. Most error text does only the first, and in a tone that sounds like a verdict.',
+      '**Before:** “Incorrect! You failed 3 out of 5 questions on Linear Equations.” This framing triggers score anxiety and leaves the learner guessing where to study next.',
+      '**After:** “You handled isolating x well, though fraction denominators tripped up two steps. Let’s do a quick 3-minute refresh on common denominators first.” The copy names what worked, points to the root rule, and offers one low-friction step.',
+      '**Rules applied across the flow.** Describe the work, not the learner. Name the specific concept. Offer one next step, not a menu. Save exclamation marks for real achievements. Write for a learner on a small screen with a patchy connection, so the first sentence has to carry the meaning.',
     ],
+    codeBlock: {
+      label: 'Screen-by-screen copy',
+      language: 'text',
+      code: `Empty state (no quizzes yet)
+  Before:  No data.
+  After:   Nothing here yet. Take your first quiz and we’ll show you
+           where to start.
+
+Form error (blank answer)
+  Before:  Invalid input.
+  After:   Add an answer before you continue. A rough one is fine.
+
+Weak topic result
+  Before:  Weak area detected: Fractions.
+  After:   Fractions are slowing you down in algebra. Start with a
+           3-minute refresher.
+
+Success (topic mastered)
+  Before:  Task completed.
+  After:   Equations: done. You can move on to the next topic.
+
+Connection lost
+  Before:  Error 503.
+  After:   We lost your connection. Your answers are saved. Try again
+           when you’re back online.`,
+    },
     relatedCaseStudySlug: 'edutrace',
   },
   {
-    id: 'sample-business-tech',
-    number: '06',
-    title: 'Why Informal Savings Groups Need Auditable Ledgers, Not Mobile Wallets',
-    category: 'Business',
-    filterGroup: 'Editorial & Content',
-    readTime: '3 min read',
+    id: 'sample-structural-edit',
+    number: '10',
+    title: 'Structural Edit: Putting the Decision First',
+    category: 'UX Writing',
+    filterGroup: 'UX Writing',
+    readTime: '2 min read',
     selfInitiated: true,
-    intendedAudience: 'Fintech product managers and informal-economy founders',
-    writingObjective: 'Explain regulatory & trust advantages of non-custodial recordkeeping',
+    intendedAudience: 'Founders and product teams who send updates, proposals and requests',
+    writingObjective: 'Move the decision to the top and cut what the reader does not need',
     contextNote:
-      'Product strategy explainer highlighting insights gained while building CoTally.',
+      'Before and after of a project update, with the notes I would send back to the writer. The names and details are invented for the exercise.',
     excerpt: [
-      'Most fintech founders assume digitising traditional Ajo groups starts with holding pooled deposits in a central wallet. In practice, custodial balances immediately trigger heavy licensing barriers while forcing group members to abandon trusted peer payment channels.',
-      'An append-only verification ledger keeps money moving across the bank transfers participants already trust, while giving coordinators timestamped receipts, cycle transparency, and indisputable payout tracking.',
+      '**Before:** “So last quarter we did a lot of work on the onboarding flow and there were some issues with signup that came up after the redesign, which we think were mostly because of the new verification step, although it could also be the email provider, and anyway the team has been looking at it and we think we might need to either roll back the verification step or maybe delay the launch of the referral feature, which depends on signups, and we would like to know what you think before the end of the month.”',
+      '**After:** “Decision needed by the end of the month: roll back the new verification step, or delay the referral launch. Why: signups dropped after the onboarding redesign. The verification step is the most likely cause and the email provider is the second. Options: (1) Roll back verification and keep the referral date, at the cost of weaker account checks. (2) Keep verification and delay referrals until signups recover, because referrals depend on signups. Next step: tell us which option you prefer. Either way, we will confirm the cause with a one-week test.”',
+      '**What I changed.** I moved the decision and the deadline to the first line, because that is why the reader opened the message. I separated the cause from the options and labelled the cause as a likelihood, not a fact. I spelled out the dependency between referrals and signups, which the original buried in a clause. I cut the history of what the team did last quarter. It can sit in an appendix if anyone asks.',
     ],
-    relatedCaseStudySlug: 'cotally',
+    relatedCaseStudySlug: 'sableboxx-creatives',
   },
 ];
 
@@ -573,7 +810,7 @@ export const EDITORIAL_ESSAYS: EditorialEssay[] = [
       'most software demos look impressive because nothing goes wrong inside a fifteen-second screen recording. real users live in messy rooms with flaky mobile networks, forgotten passwords, and two jobs demanding their attention.',
       'whenever software respects those constraints, it stops asking for applause and simply earns reliance. clear defaults, honest error states, and predictable paths matter more than novelty.',
     ],
-    externalUrl: 'https://abdrahmansuleiman.substack.com',
+    externalUrl: 'https://substack.com/@abdulrahmansuleiman',
   },
   {
     id: 'essay-sunday-football',
@@ -587,7 +824,7 @@ export const EDITORIAL_ESSAYS: EditorialEssay[] = [
       'in a packed viewing centre, ninety minutes feels less like entertainment and more like a weekly civic ritual. nobody checks highlights; everyone watches the awkward sideways passes that make the late winner mean something.',
       'we live inside feeds optimised for instant conclusions, yet sports keep reminding us that tension requires duration.',
     ],
-    externalUrl: 'https://abdrahmansuleiman.substack.com',
+    externalUrl: 'https://substack.com/@abdulrahmansuleiman',
   },
   {
     id: 'essay-abuja-commute',
@@ -598,10 +835,11 @@ export const EDITORIAL_ESSAYS: EditorialEssay[] = [
     summary:
       'what daily morning corridors reveal about trust, negotiation, and city design.',
     excerpt: [
-      'before any algorithm enters the picture, commuters along busy corridors already run an intricate coordination system out of landmarks, hand signals, and unspoken etiquette.',
-      'understanding that social contract is where good civic technology begins.',
+      'nobody hands you the rules of a shared ride. you learn them by watching. money moves forward, from hand to hand, until it reaches the driver, and change travels back the same way. nobody counts it twice. a stranger holds your fare for a few seconds and you do not think about it.',
+      'then there is the language of stopping. “next junction” means the next one. a tap on the roof means now. someone near the door steps out so the person in the corner can leave, then gets back in without comment.',
+      'good civic technology starts by reading that social contract before replacing it. the shared ride is not an inefficiency to remove. design around it and people will use what you build.',
     ],
-    externalUrl: 'https://abdrahmansuleiman.substack.com',
+    externalUrl: 'https://substack.com/@abdulrahmansuleiman',
   },
   {
     id: 'essay-clear-prose',
@@ -614,7 +852,7 @@ export const EDITORIAL_ESSAYS: EditorialEssay[] = [
     excerpt: [
       'jargon is often a shield for unexamined thinking. when you force yourself to trace an argument in everyday verbs, the weak joints in your logic stand out immediately.',
     ],
-    externalUrl: 'https://abdrahmansuleiman.substack.com',
+    externalUrl: 'https://substack.com/@abdulrahmansuleiman',
   },
   {
     id: 'essay-cinema-pacing',
@@ -627,7 +865,7 @@ export const EDITORIAL_ESSAYS: EditorialEssay[] = [
     excerpt: [
       'great dialogue trusts silence to carry half the weight of a scene. the audience finishes the sentence internally, which is why the moment stays with them days later.',
     ],
-    externalUrl: 'https://abdrahmansuleiman.substack.com',
+    externalUrl: 'https://substack.com/@abdulrahmansuleiman',
   },
 ];
 
@@ -734,7 +972,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Baseline operational workflow breakdowns',
     ],
     enquiryValue: 'Proposal or business writing',
-    sampleId: 'sample-literature-review',
+    sampleId: 'sample-implementation-brief',
     caseStudySlug: 'nitda-smart-vehicle-access',
   },
   {
@@ -799,7 +1037,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Structured feature drafts ready for copy edit',
     ],
     enquiryValue: 'Editorial contribution',
-    sampleId: 'sample-business-tech',
+    sampleId: 'sample-essay-shared-ride',
     caseStudySlug: 'nervy-noise-essays',
   },
   {
@@ -915,8 +1153,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Command & factual verification',
       'Consistent style adherence',
     ],
-    evidenceRoute: 'work/sableboxx-creatives',
-    evidenceLabel: 'See editorial delivery',
+    evidenceRoute: 'samples#sample-structural-edit',
+    evidenceLabel: 'See structural edit sample',
   },
   {
     id: 'research-data',

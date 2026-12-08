@@ -84,7 +84,7 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
                 {project.oneLiner}
               </p>
 
-              {(project.liveUrl || project.repoUrl) && (
+              {(project.liveUrl || project.repoUrl || project.repoPrivate) && (
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {project.liveUrl && (
                     <a
@@ -100,7 +100,7 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
                       />
                     </a>
                   )}
-                  {project.repoUrl && (
+                  {project.repoUrl ? (
                     <a
                       href={project.repoUrl}
                       target="_blank"
@@ -110,6 +110,17 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
                       <span>View source on GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
+                  ) : (
+                    project.repoPrivate && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('/contact')}
+                        className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-5 py-2 text-xs font-semibold text-slate-copy dark:text-dark-text/80 hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
+                      >
+                        <span>Private repo · Request walkthrough</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )
                   )}
                 </div>
               )}
@@ -164,11 +175,9 @@ export default function DevCaseStudyView({slug, onNavigate}: DevCaseStudyViewPro
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : (
-                  !project.liveUrl && (
-                    <p className="text-sm text-slate-copy dark:text-dark-text/70">
-                      Private / available on request
-                    </p>
-                  )
+                  <span className="text-sm text-slate-copy dark:text-dark-text/70">
+                    Private repo (on request)
+                  </span>
                 )}
               </div>
             </div>

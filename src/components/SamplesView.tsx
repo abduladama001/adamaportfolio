@@ -51,6 +51,20 @@ function getSampleIcon(category: WritingSample['category']) {
   }
 }
 
+function renderInlineBold(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={index} className="font-semibold text-ink dark:text-dark-text">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
 export default function SamplesView({onNavigate}: SamplesViewProps) {
   const [group, setGroup] = useState<string>('All');
   const [query, setQuery] = useState('');
@@ -62,7 +76,10 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
       !q ||
       sample.title.toLowerCase().includes(q) ||
       sample.category.toLowerCase().includes(q) ||
-      sample.contextNote.toLowerCase().includes(q);
+      sample.contextNote.toLowerCase().includes(q) ||
+      sample.intendedAudience.toLowerCase().includes(q) ||
+      sample.writingObjective.toLowerCase().includes(q) ||
+      sample.excerpt.some((p) => p.toLowerCase().includes(q));
     return matchesGroup && matchesQuery;
   });
 
@@ -261,7 +278,7 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
                           }`}
                         >
                           {sample.excerpt.map((para, pIdx) => (
-                            <p key={pIdx}>{para}</p>
+                            <p key={pIdx}>{renderInlineBold(para)}</p>
                           ))}
                         </div>
 

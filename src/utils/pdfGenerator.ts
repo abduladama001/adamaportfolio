@@ -89,7 +89,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   doc.setFontSize(9);
   doc.setTextColor(71, 85, 105);
   const contactHeaderLine = isWriting
-    ? `${SITE_INFO.email}  ·  ${SITE_INFO.location}  ·  Substack: abdrahmansuleiman.substack.com`
+    ? `${SITE_INFO.email}  ·  ${SITE_INFO.location}  ·  Substack: substack.com/@abdulrahmansuleiman`
     : `${SITE_INFO.devEmail}  ·  ${SITE_INFO.location}  ·  GitHub: github.com/abduladama001`;
   doc.text(contactHeaderLine, margin, y);
   y += 4;
@@ -221,6 +221,17 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   );
 }
 
+function splitBoldLeadIn(text: string): {heading?: string; body: string} {
+  const match = text.match(/^\*\*([^*]+?)\*\*\s*([\s\S]*)$/);
+  if (match) {
+    return {
+      heading: match[1].replace(/[.:]+$/, '').toUpperCase(),
+      body: match[2].replace(/\*\*([^*]+)\*\*/g, '$1').trim(),
+    };
+  }
+  return {body: text.replace(/\*\*([^*]+)\*\*/g, '$1')};
+}
+
 export function downloadProposalSamplePdf() {
   const proposal = WRITING_SAMPLES.find((s) => s.id === 'sample-cs-research-proposal');
   const litReview = WRITING_SAMPLES.find((s) => s.id === 'sample-literature-review');
@@ -274,8 +285,13 @@ export function downloadProposalSamplePdf() {
 
   addBlock('AUDIENCE & WRITING OBJECTIVE', `${proposal.intendedAudience}. ${proposal.writingObjective}`);
   proposal.excerpt.forEach((p, idx) => {
-    addBlock(idx === 0 ? 'PROBLEM STATEMENT EXCERPT' : 'RESEARCH OBJECTIVES EXCERPT', p);
+    const parsed = splitBoldLeadIn(p);
+    addBlock(parsed.heading ?? `SECTION ${idx + 1}`, parsed.body);
   });
+
+  if (proposal.codeBlock) {
+    addBlock(proposal.codeBlock.label.toUpperCase(), proposal.codeBlock.code);
+  }
 
   if (proposal.citations?.length) {
     addBlock('KEY REFERENCES', proposal.citations.join('\n'));
@@ -288,14 +304,25 @@ export function downloadProposalSamplePdf() {
     y += 8;
     addBlock('COMPANION EXCERPT: LITERATURE SYNTHESIS STRUCTURE', litReview.title);
     litReview.excerpt.forEach((p) => {
-      const lines = doc.splitTextToSize(p, maxWidth);
-      y = ensureSpace(doc, y, lines.length * 5);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      doc.setTextColor(30, 41, 59);
-      doc.text(lines, margin, y);
-      y += lines.length * 4.9 + 4;
+      const parsed = splitBoldLeadIn(p);
+      if (parsed.heading) {
+        addBlock(parsed.heading, parsed.body);
+      } else {
+        const lines = doc.splitTextToSize(parsed.body, maxWidth);
+        y = ensureSpace(doc, y, lines.length * 5);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(30, 41, 59);
+        doc.text(lines, margin, y);
+        y += lines.length * 4.9 + 4;
+      }
     });
+    if (litReview.codeBlock) {
+      addBlock(litReview.codeBlock.label.toUpperCase(), litReview.codeBlock.code);
+    }
+    if (litReview.citations?.length) {
+      addBlock('SYNTHESIS REFERENCES', litReview.citations.join('\n'));
+    }
   }
 
   doc.save('Abdulrahman_Adama_Masters_Proposal_Sample.pdf');

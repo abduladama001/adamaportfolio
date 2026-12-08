@@ -317,7 +317,7 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         )}
-                        {project.repoUrl && (
+                        {project.repoUrl ? (
                           <a
                             href={project.repoUrl}
                             target="_blank"
@@ -327,8 +327,14 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                             <span>Repo</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
+                        ) : (
+                          project.repoPrivate && (
+                            <span className="text-slate-copy/70 dark:text-dark-text/55">
+                              Private repo
+                            </span>
+                          )
                         )}
-                        {!project.liveUrl && !project.repoUrl && (
+                        {!project.liveUrl && !project.repoUrl && !project.repoPrivate && (
                           <span className="text-slate-copy dark:text-dark-text/65 truncate">
                             {project.stack.slice(0, 3).join(' · ')}
                           </span>
@@ -416,7 +422,7 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         )}
-                        {project.repoUrl && (
+                        {project.repoUrl ? (
                           <a
                             href={project.repoUrl}
                             target="_blank"
@@ -426,8 +432,14 @@ export default function DevHomeView({onNavigate, onSwitchMode}: DevHomeViewProps
                             <span>Repo</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
+                        ) : (
+                          project.repoPrivate && (
+                            <span className="text-slate-copy/70 dark:text-dark-text/55">
+                              Private repo
+                            </span>
+                          )
                         )}
-                        {!project.liveUrl && !project.repoUrl && (
+                        {!project.liveUrl && !project.repoUrl && !project.repoPrivate && (
                           <span className="text-slate-copy dark:text-dark-text/65 truncate">
                             {project.metricBadge}
                           </span>

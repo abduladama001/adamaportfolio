@@ -197,7 +197,7 @@ export default function DevWorkView({onNavigate}: DevWorkViewProps) {
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         )}
-                        {project.repoUrl && (
+                        {project.repoUrl ? (
                           <a
                             href={project.repoUrl}
                             target="_blank"
@@ -207,8 +207,14 @@ export default function DevWorkView({onNavigate}: DevWorkViewProps) {
                             <span>Repository</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
+                        ) : (
+                          project.repoPrivate && (
+                            <span className="text-slate-copy/70 dark:text-dark-text/55">
+                              Private repo · On request
+                            </span>
+                          )
                         )}
-                        {!project.liveUrl && !project.repoUrl && (
+                        {!project.liveUrl && !project.repoUrl && !project.repoPrivate && (
                           <span className="text-slate-copy/70 dark:text-dark-text/55">
                             {project.role}
                           </span>

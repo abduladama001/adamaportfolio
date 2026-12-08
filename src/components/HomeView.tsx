@@ -395,7 +395,7 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
       {/* 4. Collaborator Testimonial Carousel */}
       <TestimonialCarousel onNavigate={onNavigate} />
 
-      {/* 5. Nervy Noise Dark Contrast Band with Essay Cards */}
+      {/* 5. Independent Writing Dark Contrast Band with Essay Cards */}
       <section className="bg-dark-bg text-dark-text py-16 sm:py-24">
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
           <Reveal>
@@ -403,15 +403,15 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold lowercase text-copper-dark">
                   <Feather className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>nervy noise · independent writing</span>
+                  <span>substack · independent writing</span>
                 </div>
                 <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-[1.05] tracking-tight text-white">
                   I also write for the love of it.
                 </h2>
                 <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-dark-text/80">
                   Away from technical specs and academic proposals, I publish essays on Substack
-                  under Nervy Noise about Nigerian society, culture, football, film, and the small
-                  things people rarely say out loud.
+                  about Nigerian society, culture, football, film, and the small things people
+                  rarely say out loud.
                 </p>
               </div>
               <div className="lg:col-span-5 flex lg:justify-end">
@@ -419,7 +419,7 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
                   <EditorialImage
                     src={SITE_INFO.deskImage}
                     alt="Handwritten notebooks and essay drafts on a desk"
-                    fallbackTitle="Nervy Noise"
+                    fallbackTitle="Substack Essays"
                     fallbackSubtitle="Independent essays on Substack"
                     className="h-full w-full object-cover"
                   />
@@ -540,7 +540,7 @@ export default function HomeView({onNavigate, onSelectEssay}: HomeViewProps) {
                 onClick={() => onNavigate('/writing')}
                 className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-dark-surface px-6 py-2.5 text-sm font-semibold lowercase text-white hover:border-teal-dark hover:bg-teal-dark hover:text-dark-bg transition-all"
               >
-                <span>browse all nervy noise essays</span>
+                <span>browse all independent essays</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"

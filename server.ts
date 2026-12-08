@@ -93,7 +93,7 @@ async function persistInquiry(entry: StoredInquiry): Promise<void> {
 
 async function dispatchEmailIfConfigured(entry: StoredInquiry): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const recipient = (process.env.CONTACT_RECIPIENT_EMAIL || 'nervynoise2026@gmail.com').trim();
+  const recipient = (process.env.CONTACT_RECIPIENT_EMAIL || 'shabduladama@gmail.com').trim();
   const sender = (process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>').trim();
   if (!apiKey || !isValidEmail(recipient)) {
     return false;

@@ -81,7 +81,7 @@ export default function GatewayView({
                       <span>Writing · Research · Editorial</span>
                     </span>
                     <span className="font-mono text-slate-copy dark:text-dark-text/70">
-                      6 case studies · 6 samples
+                      6 case studies · 10 samples
                     </span>
                   </div>
 
@@ -114,7 +114,7 @@ export default function GatewayView({
                         className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
-                      <span>Technology explainers & long-form essays on Nervy Noise</span>
+                      <span>Technology explainers & long-form essays on Substack</span>
                     </li>
                   </ul>
                 </div>
