@@ -1,5 +1,6 @@
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Briefcase,
@@ -11,6 +12,7 @@ import {
   Layout,
   Newspaper,
   Search,
+  X,
 } from 'lucide-react';
 import {SITE_INFO, WRITING_SAMPLES, WritingSample} from '../data/portfolioData';
 import {downloadProposalSamplePdf} from '../utils/pdfGenerator';
@@ -20,6 +22,7 @@ import {Reveal} from './Reveal';
 
 interface SamplesViewProps {
   onNavigate: (path: string) => void;
+  activeAnchor?: string;
 }
 
 const SAMPLE_GROUPS = [
@@ -51,6 +54,17 @@ function getSampleIcon(category: WritingSample['category']) {
   }
 }
 
+function getSampleOrigin(sample: WritingSample): string {
+  if (sample.selfInitiated) return 'Portfolio Demonstration';
+  if (
+    sample.filterGroup === 'Academic Writing' ||
+    sample.filterGroup === 'Proposals & Project Writing'
+  ) {
+    return 'Research Sample';
+  }
+  return 'Project Documentation';
+}
+
 function renderInlineBold(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, index) => {
@@ -65,9 +79,270 @@ function renderInlineBold(text: string) {
   });
 }
 
-export default function SamplesView({onNavigate}: SamplesViewProps) {
+interface SampleReaderModalProps {
+  sample: WritingSample | null;
+  samplesList: WritingSample[];
+  onSelectSample: (sample: WritingSample) => void;
+  onClose: () => void;
+  onNavigate: (path: string) => void;
+}
+
+function SampleReaderModal({
+  sample,
+  samplesList,
+  onSelectSample,
+  onClose,
+  onNavigate,
+}: SampleReaderModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!sample) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 0);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKey);
+      if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [sample, onClose]);
+
+  useEffect(() => {
+    if (sample && dialogRef.current) {
+      dialogRef.current.scrollTop = 0;
+    }
+  }, [sample?.id]);
+
+  if (!sample) return null;
+
+  const Icon = getSampleIcon(sample.category);
+  const currentIdx = samplesList.findIndex((item) => item.id === sample.id);
+  const prevSample = currentIdx > 0 ? samplesList[currentIdx - 1] : null;
+  const nextSample =
+    currentIdx >= 0 && currentIdx < samplesList.length - 1 ? samplesList[currentIdx + 1] : null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sample-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111315]/85 p-4 sm:p-6 backdrop-blur-xs"
+    >
+      <div
+        ref={dialogRef}
+        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-paper dark:bg-dark-surface p-6 sm:p-10 text-ink dark:text-dark-text shadow-2xl"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-rule dark:border-dark-border pb-5">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-copy dark:text-dark-text/70">
+            <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{sample.category}</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{sample.number}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{sample.readTime}</span>
+            <span aria-hidden="true">·</span>
+            <span>{getSampleOrigin(sample)}</span>
+          </div>
+
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close writing sample"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-rule dark:border-dark-border bg-white dark:bg-dark-bg text-ink dark:text-dark-text hover:border-[#7a5810] hover:bg-[#7a5810] hover:text-[#f6f5f1] dark:hover:border-[#d6a840] dark:hover:bg-[#d6a840] dark:hover:text-[#111315] transition-colors"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="pt-6">
+          <h2
+            id="sample-modal-title"
+            className="font-display text-2xl sm:text-4xl font-bold leading-[1.08] tracking-tight text-ink dark:text-dark-text"
+          >
+            {sample.title}
+          </h2>
+
+          <p className="mt-3 text-base leading-relaxed text-slate-copy dark:text-dark-text/80">
+            {sample.contextNote}
+          </p>
+
+          {/* Hairline-divided Audience & Goal context */}
+          <div className="mt-5 grid grid-cols-1 gap-4 border-y border-rule dark:border-dark-border py-4 text-sm sm:grid-cols-2">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                Audience
+              </p>
+              <p className="mt-1 text-slate-copy dark:text-dark-text/80">
+                {sample.intendedAudience}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                Goal
+              </p>
+              <p className="mt-1 text-slate-copy dark:text-dark-text/80">
+                {sample.writingObjective}
+              </p>
+            </div>
+          </div>
+
+          <div
+            className={`mt-6 space-y-4 leading-[1.82] text-ink/90 dark:text-dark-text/90 ${
+              sample.filterGroup === 'Editorial & Content'
+                ? 'font-serif text-lg sm:text-[19px]'
+                : 'text-base sm:text-[17px]'
+            }`}
+          >
+            {sample.excerpt.map((para, pIdx) => (
+              <p key={pIdx}>{renderInlineBold(para)}</p>
+            ))}
+          </div>
+
+          {sample.codeBlock && (
+            <CodeBlock
+              label={sample.codeBlock.label}
+              language={sample.codeBlock.language}
+              code={sample.codeBlock.code}
+            />
+          )}
+
+          {sample.citations && sample.citations.length > 0 && (
+            <div className="mt-6 border-t border-rule dark:border-dark-border pt-5">
+              <div className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>References</span>
+              </div>
+              <ul className="mt-2.5 space-y-1.5 font-mono text-xs leading-relaxed text-slate-copy dark:text-dark-text/75">
+                {sample.citations.map((cite, cIdx) => (
+                  <li key={cIdx}>{cite}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {(sample.id === 'sample-cs-research-proposal' || sample.relatedCaseStudySlug) && (
+            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-rule dark:border-dark-border pt-6">
+              {sample.id === 'sample-cs-research-proposal' && (
+                <button
+                  type="button"
+                  onClick={() => downloadProposalSamplePdf()}
+                  className="inline-flex min-h-[42px] items-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
+                >
+                  <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Download PDF sample</span>
+                </button>
+              )}
+              {sample.relatedCaseStudySlug && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigate(`/work/${sample.relatedCaseStudySlug}`);
+                  }}
+                  className="inline-flex min-h-[42px] items-center gap-2 border border-rule dark:border-dark-border bg-white dark:bg-dark-bg px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
+                >
+                  <span>Read related case study</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-rule dark:border-dark-border pt-5">
+            <div className="flex items-center gap-3">
+              {prevSample && (
+                <button
+                  type="button"
+                  onClick={() => onSelectSample(prevSample)}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 border border-rule dark:border-dark-border bg-white dark:bg-dark-bg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-copy dark:text-dark-text/80 hover:border-teal dark:hover:border-teal-dark hover:text-teal dark:hover:text-teal-dark transition-colors whitespace-nowrap"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Previous ({prevSample.number})</span>
+                </button>
+              )}
+              {nextSample && (
+                <button
+                  type="button"
+                  onClick={() => onSelectSample(nextSample)}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 border border-rule dark:border-dark-border bg-white dark:bg-dark-bg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-copy dark:text-dark-text/80 hover:border-teal dark:hover:border-teal-dark hover:text-teal dark:hover:text-teal-dark transition-colors whitespace-nowrap"
+                >
+                  <span>Next ({nextSample.number})</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex min-h-[40px] items-center border border-rule dark:border-dark-border bg-white dark:bg-dark-bg px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-copy dark:text-dark-text/80 hover:border-ink dark:hover:border-dark-text hover:text-ink dark:hover:text-dark-text transition-colors whitespace-nowrap"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function SamplesView({onNavigate, activeAnchor}: SamplesViewProps) {
   const [group, setGroup] = useState<string>('All');
   const [query, setQuery] = useState('');
+  const [activeSample, setActiveSample] = useState<WritingSample | null>(null);
+
+  useEffect(() => {
+    if (!activeAnchor) return;
+    const matched = WRITING_SAMPLES.find((s) => s.id === activeAnchor);
+    if (matched) {
+      setGroup('All');
+      setQuery('');
+      setActiveSample(matched);
+    }
+  }, [activeAnchor]);
 
   const filtered = WRITING_SAMPLES.filter((sample) => {
     const matchesGroup = group === 'All' || sample.filterGroup === group;
@@ -85,25 +360,26 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
 
   return (
     <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text">
-      <section className="mx-auto w-full max-w-[1200px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 border-b border-rule dark:border-dark-border">
+      <section className="mx-auto w-full max-w-[1240px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 border-b border-rule dark:border-dark-border">
         <Reveal>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                Writing Samples
+          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+                01 / Writing Samples
               </p>
-              <h1 className="mt-4 font-display text-5xl sm:text-6xl font-bold leading-[1.02] tracking-tight">
+              <h1 className="mt-4 max-w-2xl font-display text-5xl sm:text-6xl font-bold leading-[0.98] tracking-[-0.045em]">
                 Short pieces you can read in two minutes.
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-copy dark:text-dark-text/80">
-                Excerpts across API references, Master’s research proposals, literature reviews, UX
-                microcopy, business analysis, and essays.
+                Select any sample summary below to read the full excerpt, code reference, or
+                editorial edit across documentation, proposals, academic synthesis, UX copy, and
+                essays.
               </p>
               <div className="mt-6">
                 <button
                   type="button"
                   onClick={() => downloadProposalSamplePdf()}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-6 py-2.5 text-xs font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-sm shadow-teal/20 hover:-translate-y-0.5 transition-all"
+                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
                 >
                   <FileDown className="h-4 w-4" aria-hidden="true" />
                   <span>Download Master’s proposal sample (PDF)</span>
@@ -111,7 +387,7 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-rule dark:border-dark-border aspect-[4/3] bg-paper-deep dark:bg-dark-surface shadow-md">
+              <div className="overflow-hidden border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] aspect-[4/3] lg:h-full bg-paper-deep dark:bg-dark-surface">
                 <EditorialImage
                   src={SITE_INFO.researchImage}
                   alt="Printed research chapters, handwritten notes, and study documents arranged on a desk"
@@ -135,9 +411,9 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
                   type="button"
                   onClick={() => setGroup(g)}
                   aria-pressed={active}
-                  className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold border transition-all whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider border transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg border-teal dark:border-teal-dark shadow-sm shadow-teal/20'
+                      ? 'bg-[#7a5810] dark:bg-[#d6a840] text-[#f6f5f1] dark:text-[#111315] border-[#7a5810] dark:border-[#d6a840]'
                       : 'border-rule dark:border-dark-border bg-white dark:bg-dark-surface text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark'
                   }`}
                 >
@@ -158,151 +434,91 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter samples..."
               aria-label="Filter samples by keyword"
-              className="h-10 w-full rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface pl-10 pr-4 text-sm text-ink dark:text-dark-text placeholder:text-slate-copy/70 dark:placeholder:text-dark-text/50"
+              className="h-10 w-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface pl-10 pr-4 font-mono text-xs text-ink dark:text-dark-text placeholder:text-slate-copy/70 dark:placeholder:text-dark-text/50"
             />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 sm:py-14">
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-10 sm:px-8 sm:py-14">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
-            <p className="font-display text-2xl font-semibold">No samples match your search.</p>
+          <div className="border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
+            <p className="font-display text-2xl font-bold">No samples match your search.</p>
             <button
               type="button"
               onClick={() => {
                 setGroup('All');
                 setQuery('');
               }}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-full bg-teal dark:bg-teal-dark px-6 py-2 text-xs font-semibold text-white dark:text-dark-bg"
+              className="mt-4 inline-flex min-h-[40px] items-center bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {filtered.map((sample: WritingSample, idx) => {
               const Icon = getSampleIcon(sample.category);
               return (
-                <Reveal key={sample.id} delay={(idx % 2) * 0.05}>
+                <Reveal key={sample.id} delay={(idx % 2) * 0.04} className="h-full">
                   <article
                     id={sample.id}
-                    className="scroll-mt-24 rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-9 shadow-xs hover:border-teal/35 dark:hover:border-teal-dark/45 transition-colors"
+                    className="group scroll-mt-24 flex h-full flex-col justify-between border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-6 sm:p-7 hover:border-teal/60 dark:hover:border-teal-dark/60 transition-colors"
                   >
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                      {/* Left Context Column */}
-                      <div className="lg:col-span-4 space-y-5">
-                        <div className="flex items-center justify-between">
-                          <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal/10 text-teal dark:bg-teal-dark/15 dark:text-teal-dark">
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </div>
-                          <span className="font-mono text-xs text-slate-copy/70 dark:text-dark-text/55 tabular-nums">
-                            {sample.number} · {sample.readTime}
-                          </span>
-                        </div>
-
-                        <div>
-                          <p className="text-xs font-semibold text-teal dark:text-teal-dark">
-                            {sample.category}
-                          </p>
-                          <p className="mt-1 font-mono text-[11px] text-slate-copy dark:text-dark-text/65">
-                            Origin:{' '}
-                            {sample.selfInitiated
-                              ? 'Portfolio Demonstration'
-                              : sample.filterGroup === 'Academic Writing' ||
-                                  sample.filterGroup === 'Proposals & Project Writing'
-                                ? 'Research Sample'
-                                : 'Project Documentation'}
-                          </p>
-                        </div>
-
-                        <div className="border-t border-rule dark:border-dark-border pt-4 space-y-3 text-sm">
-                          <div>
-                            <p className="text-xs font-semibold text-ink dark:text-dark-text">
-                              Audience
-                            </p>
-                            <p className="mt-0.5 text-slate-copy dark:text-dark-text/75">
-                              {sample.intendedAudience}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-xs font-semibold text-ink dark:text-dark-text">
-                              Goal
-                            </p>
-                            <p className="mt-0.5 text-slate-copy dark:text-dark-text/75">
-                              {sample.writingObjective}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                          {sample.id === 'sample-cs-research-proposal' && (
-                            <button
-                              type="button"
-                              onClick={() => downloadProposalSamplePdf()}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-teal/10 dark:bg-teal-dark/15 px-4 py-2 text-xs font-semibold text-teal dark:text-teal-dark hover:bg-teal hover:text-white dark:hover:bg-teal-dark dark:hover:text-dark-bg transition-colors"
-                            >
-                              <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Download PDF sample</span>
-                            </button>
-                          )}
-
-                          {sample.relatedCaseStudySlug && (
-                            <button
-                              type="button"
-                              onClick={() => onNavigate(`/work/${sample.relatedCaseStudySlug}`)}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-2 text-xs font-semibold text-teal dark:text-teal-dark hover:bg-teal hover:text-white dark:hover:bg-teal-dark dark:hover:text-dark-bg transition-colors"
-                            >
-                              <span>Read related case study</span>
-                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
-                          )}
-                        </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSample(sample)}
+                      className="flex flex-1 flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                    >
+                      <div className="flex w-full items-center justify-between gap-3 font-mono text-xs text-slate-copy dark:text-dark-text/70">
+                        <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                          <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{sample.category}</span>
+                        </span>
+                        <span className="tabular-nums text-slate-copy/75 dark:text-dark-text/55">
+                          {sample.number} · {sample.readTime}
+                        </span>
                       </div>
 
-                      {/* Right Prose Column */}
-                      <div className="lg:col-span-8 max-w-prose">
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight">
-                          {sample.title}
-                        </h2>
+                      <h2 className="mt-3 font-display text-xl sm:text-2xl font-bold leading-snug tracking-tight text-ink dark:text-dark-text group-hover:text-teal dark:group-hover:text-teal-dark transition-colors">
+                        {sample.title}
+                      </h2>
 
-                        <p className="mt-3 text-base leading-relaxed text-slate-copy dark:text-dark-text/80">
-                          {sample.contextNote}
-                        </p>
+                      <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-copy dark:text-dark-text/80">
+                        {sample.contextNote}
+                      </p>
 
-                        <div
-                          className={`mt-6 space-y-4 leading-[1.82] text-ink/90 dark:text-dark-text/90 ${
-                            sample.filterGroup === 'Editorial & Content'
-                              ? 'font-serif text-lg sm:text-[19px]'
-                              : 'text-base sm:text-[17px]'
-                          }`}
+                      <p className="mt-4 text-xs leading-relaxed text-slate-copy/85 dark:text-dark-text/65">
+                        <span className="font-mono uppercase tracking-wider font-semibold text-ink/80 dark:text-dark-text/80">
+                          Audience:
+                        </span>{' '}
+                        {sample.intendedAudience}
+                      </p>
+                    </button>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule/80 dark:border-dark-border pt-4">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-slate-copy/80 dark:text-dark-text/60">
+                        {getSampleOrigin(sample)}
+                      </span>
+
+                      <div className="flex items-center gap-3">
+                        {sample.relatedCaseStudySlug && (
+                          <button
+                            type="button"
+                            onClick={() => onNavigate(`/work/${sample.relatedCaseStudySlug}`)}
+                            className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-copy dark:text-dark-text/70 hover:text-teal dark:hover:text-teal-dark transition-colors whitespace-nowrap"
+                          >
+                            Case study
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setActiveSample(sample)}
+                          className="inline-flex items-center gap-1.5 border border-rule dark:border-dark-border bg-paper-deep/60 dark:bg-dark-bg px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink dark:text-dark-text group-hover:border-[#7a5810] group-hover:bg-[#7a5810] group-hover:text-[#f6f5f1] dark:group-hover:border-[#d6a840] dark:group-hover:bg-[#d6a840] dark:group-hover:text-[#111315] transition-colors whitespace-nowrap"
                         >
-                          {sample.excerpt.map((para, pIdx) => (
-                            <p key={pIdx}>{renderInlineBold(para)}</p>
-                          ))}
-                        </div>
-
-                        {sample.codeBlock && (
-                          <CodeBlock
-                            label={sample.codeBlock.label}
-                            language={sample.codeBlock.language}
-                            code={sample.codeBlock.code}
-                          />
-                        )}
-
-                        {sample.citations && sample.citations.length > 0 && (
-                          <div className="mt-6 rounded-xl border border-rule/80 dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg/60 p-4">
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-teal dark:text-teal-dark">
-                              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>References</span>
-                            </div>
-                            <ul className="mt-2 space-y-1 text-xs leading-relaxed text-slate-copy dark:text-dark-text/75">
-                              {sample.citations.map((cite, cIdx) => (
-                                <li key={cIdx}>{cite}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
+                          <span>Read sample</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -312,6 +528,14 @@ export default function SamplesView({onNavigate}: SamplesViewProps) {
           </div>
         )}
       </section>
+
+      <SampleReaderModal
+        sample={activeSample}
+        samplesList={filtered.length > 0 ? filtered : WRITING_SAMPLES}
+        onSelectSample={setActiveSample}
+        onClose={() => setActiveSample(null)}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }

@@ -34,7 +34,7 @@ interface ParsedRoute {
   explicitMode?: PortfolioMode;
 }
 
-const THEME_STORAGE_KEY = 'abdul_adama_theme';
+const THEME_STORAGE_KEY = 'abdul_brand_v2_theme';
 
 function parseHashRoute(rawHash: string): ParsedRoute {
   const cleaned = rawHash.replace(/^#/, '') || '/';
@@ -88,10 +88,10 @@ function parseHashRoute(rawHash: string): ParsedRoute {
 }
 
 function getInitialTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 export default function App() {
@@ -121,35 +121,35 @@ export default function App() {
       metaTheme.name = 'theme-color';
       document.head.appendChild(metaTheme);
     }
-    metaTheme.content = theme === 'dark' ? '#090d16' : '#f8fafc';
+    metaTheme.content = theme === 'dark' ? '#111315' : '#eae7df';
   }, [theme]);
 
   useEffect(() => {
     const titles: Record<RouteId, string> = {
-      gateway: 'Abdul Adama. Writing & Software Engineering Portfolios',
-      home: 'Abdul Adama. Technical Writer, Research Writer & Content Specialist',
-      work: 'Work & Case Studies. Abdul Adama.',
+      gateway: 'ABDUL. · Technical Writer, Researcher & Developer',
+      home: 'ABDUL. · Technical Writer, Research Writer & Content Specialist',
+      work: 'Work & Case Studies · ABDUL.',
       'case-study': (() => {
         const match = CASE_STUDIES.find((c) => c.slug === parsed.slug);
-        return match ? `${match.title}. Case Study. Abdul Adama.` : 'Case Study. Abdul Adama.';
+        return match ? `${match.title} · Case Study · ABDUL.` : 'Case Study · ABDUL.';
       })(),
-      samples: 'Writing Samples. Abdul Adama.',
-      writing: 'Writing & Publications. Abdul Adama.',
-      services: 'Services. Abdul Adama.',
-      skills: 'Skills Inventory. Abdul Adama.',
-      about: 'About. Abdul Adama.',
-      resume: 'Resume. Abdul Adama.',
-      contact: 'Contact. Abdul Adama.',
-      'dev-home': 'Abdul Adama. Junior Full-Stack Developer',
-      'dev-work': 'Engineering Projects. Abdul Adama.',
+      samples: 'Writing Samples · ABDUL.',
+      writing: 'Writing & Publications · ABDUL.',
+      services: 'Services · ABDUL.',
+      skills: 'Skills Inventory · ABDUL.',
+      about: 'About · ABDUL.',
+      resume: 'Resume · ABDUL.',
+      contact: 'Contact · ABDUL.',
+      'dev-home': 'ABDUL. · Junior Full-Stack Developer',
+      'dev-work': 'Engineering Projects · ABDUL.',
       'dev-case-study': (() => {
         const match = DEV_PROJECTS.find((c) => c.slug === parsed.slug);
         return match
-          ? `${match.title}. Engineering Case Study. Abdul Adama.`
-          : 'Engineering Case Study. Abdul Adama.';
+          ? `${match.title} · Engineering Case Study · ABDUL.`
+          : 'Engineering Case Study · ABDUL.';
       })(),
-      'dev-clients': 'Client Web Builds. Abdul Adama.',
-      'not-found': 'Not Found. Abdul Adama.',
+      'dev-clients': 'Client Web Builds · ABDUL.',
+      'not-found': 'Not Found · ABDUL.',
     };
     document.title = titles[parsed.routeId];
   }, [parsed]);
@@ -272,7 +272,7 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-paper dark:bg-dark-bg text-ink dark:text-dark-text transition-colors">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 rounded-full bg-teal px-4 py-2 text-xs font-semibold text-white shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-[#7a5810] dark:bg-[#d6a840] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] shadow-lg"
       >
         Skip to main content
       </a>
@@ -300,7 +300,9 @@ export default function App() {
         {parsed.routeId === 'case-study' && (
           <CaseStudyView slug={parsed.slug || ''} onNavigate={navigate} />
         )}
-        {parsed.routeId === 'samples' && <SamplesView onNavigate={navigate} />}
+        {parsed.routeId === 'samples' && (
+          <SamplesView onNavigate={navigate} activeAnchor={parsed.anchor} />
+        )}
         {parsed.routeId === 'writing' && <WritingView onSelectEssay={setActiveEssay} />}
         {parsed.routeId === 'services' && (
           <ServicesView

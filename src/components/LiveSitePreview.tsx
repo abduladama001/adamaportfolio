@@ -61,10 +61,10 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface shadow-xs">
+    <div className="overflow-hidden border border-rule dark:border-dark-border bg-white dark:bg-dark-surface">
       {/* Top Browser Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule dark:border-dark-border px-4 py-3 bg-paper-deep/50 dark:bg-dark-bg/70">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-3.5 py-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule dark:border-dark-border px-4 py-3 bg-paper-deep dark:bg-dark-bg">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-3.5 py-1.5">
           <Globe className="h-3.5 w-3.5 shrink-0 text-teal dark:text-teal-dark" aria-hidden="true" />
           <span className="truncate font-mono text-xs text-ink dark:text-dark-text">
             {hostLabel}
@@ -73,7 +73,7 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
 
         {/* Desktop / Phone Viewport Switch */}
         <div
-          className="inline-flex items-center rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-0.5"
+          className="inline-flex items-center border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-0.5"
           role="group"
           aria-label={`Switch preview viewport for ${name}`}
         >
@@ -81,9 +81,9 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
             type="button"
             onClick={() => setDevice('desktop')}
             aria-pressed={device === 'desktop'}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors whitespace-nowrap ${
               device === 'desktop'
-                ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg'
+                ? 'bg-[#7a5810] text-[#f6f5f1] dark:bg-[#d6a840] dark:text-[#111315] font-semibold'
                 : 'text-slate-copy dark:text-dark-text/75 hover:text-ink dark:hover:text-dark-text'
             }`}
           >
@@ -94,9 +94,9 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
             type="button"
             onClick={() => setDevice('phone')}
             aria-pressed={device === 'phone'}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors whitespace-nowrap ${
               device === 'phone'
-                ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg'
+                ? 'bg-[#7a5810] text-[#f6f5f1] dark:bg-[#d6a840] dark:text-[#111315] font-semibold'
                 : 'text-slate-copy dark:text-dark-text/75 hover:text-ink dark:hover:text-dark-text'
             }`}
           >
@@ -107,10 +107,10 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
       </div>
 
       {/* Stage Area */}
-      <div className="relative flex h-[290px] sm:h-[340px] items-center justify-center bg-paper-deep/45 dark:bg-dark-bg/80 p-3 sm:p-4">
+      <div className="relative flex h-[290px] sm:h-[340px] items-center justify-center bg-paper-deep/60 dark:bg-dark-bg p-3 sm:p-4">
         <div
-          className={`relative h-full overflow-hidden bg-white dark:bg-dark-surface border border-rule dark:border-dark-border transition-all duration-500 ${
-            device === 'phone' ? 'w-[240px] sm:w-[270px] rounded-2xl shadow-lg' : 'w-full rounded-xl'
+          className={`relative h-full overflow-hidden bg-white dark:bg-dark-surface border border-rule dark:border-dark-border transition-all duration-300 ${
+            device === 'phone' ? 'w-[240px] sm:w-[270px]' : 'w-full'
           }`}
         >
           {previewOpen && safeUrl ? (
@@ -131,7 +131,7 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
                 className="h-full w-full border-0 bg-white"
               />
               {loading && !loaded && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-paper/90 dark:bg-dark-bg/90 text-xs font-medium text-slate-copy dark:text-dark-text/75">
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-paper/90 dark:bg-dark-bg/90 font-mono text-xs text-slate-copy dark:text-dark-text/75">
                   Loading {hostLabel}...
                 </div>
               )}
@@ -150,7 +150,7 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
               href={safeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-4 py-1.5 text-xs font-semibold text-white dark:text-dark-bg dark:hover:text-white transition-all whitespace-nowrap"
+              className="group inline-flex min-h-[38px] items-center gap-1.5 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
             >
               <span>Open live site</span>
               <ArrowUpRight
@@ -163,7 +163,7 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
           <button
             type="button"
             onClick={handleTogglePreview}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 text-xs font-semibold text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
           >
             {previewOpen ? (
               <>
@@ -173,7 +173,7 @@ export default function LiveSitePreview({id, name, url, hostLabel}: LiveSitePrev
             ) : (
               <>
                 <Eye className="h-3.5 w-3.5 text-teal dark:text-teal-dark" aria-hidden="true" />
-                <span>Preview it here</span>
+                <span>Preview here</span>
               </>
             )}
           </button>

@@ -1,5 +1,6 @@
 import amaliyaShot from '../assets/screenshots/amaliya.png';
 import cotallyShot from '../assets/screenshots/cotally.png';
+import edutraceShot from '../assets/screenshots/edutrace.png';
 import masatreatShot from '../assets/screenshots/masatreat.png';
 import smartGateShot from '../assets/screenshots/smart-gate.png';
 import vibelyShot from '../assets/screenshots/vibely.png';
@@ -27,6 +28,10 @@ const LIVE_SCREENSHOTS: Record<string, {src: string; domain: string}> = {
     src: smartGateShot,
     domain: 'nitda.smartgate.peermate.site',
   },
+  edutrace: {
+    src: edutraceShot,
+    domain: 'edutraceapp.vercel.app',
+  },
   waste360: {
     src: waste360Shot,
     domain: 'waste360.ng',
@@ -42,17 +47,17 @@ export default function ProjectArtwork({slug, className = ''}: ProjectArtworkPro
 
   return (
     <div
-      className={`relative flex h-full w-full flex-col overflow-hidden bg-paper-deep/75 dark:bg-dark-bg ${className}`}
+      className={`relative flex h-full w-full flex-col overflow-hidden bg-paper-deep dark:bg-dark-bg ${className}`}
       aria-hidden="true"
     >
-      {/* Clean minimalist window chrome */}
-      <div className="flex items-center justify-between border-b border-rule/80 dark:border-dark-border px-4 py-2.5 bg-white/60 dark:bg-dark-surface/70 shrink-0">
+      {/* Clean minimalist Swiss window bar */}
+      <div className="flex items-center justify-between border-b border-rule dark:border-dark-border px-4 py-2 bg-paper-deep dark:bg-dark-surface shrink-0">
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-rule dark:bg-dark-border" />
-          <span className="h-2 w-2 rounded-full bg-rule dark:bg-dark-border" />
-          <span className="h-2 w-2 rounded-full bg-rule dark:bg-dark-border" />
+          <span className="h-2 w-2 bg-rule dark:bg-dark-border" />
+          <span className="h-2 w-2 bg-[#7a5810] dark:bg-[#d6a840]" />
+          <span className="h-2 w-2 bg-rule dark:bg-dark-border" />
         </div>
-        <span className="font-mono text-[10px] tracking-tight text-slate-copy/70 dark:text-dark-text/50">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-copy dark:text-dark-text/65">
           {screenshot ? screenshot.domain : slug}
         </span>
       </div>
@@ -440,54 +445,6 @@ export default function ProjectArtwork({slug, className = ''}: ProjectArtworkPro
               rx="6"
               className="fill-teal dark:fill-teal-dark"
             />
-          </svg>
-        )}
-
-        {slug === 'edutrace' && (
-          <svg viewBox="0 0 320 172" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-            {[
-              [160, 30, 100, 74],
-              [160, 30, 220, 74],
-              [100, 74, 70, 124],
-              [100, 74, 130, 124],
-              [220, 74, 190, 124],
-              [220, 74, 250, 124],
-            ].map(([x1, y1, x2, y2], idx) => (
-              <line
-                key={idx}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                className="stroke-rule dark:stroke-dark-border"
-                strokeWidth="2"
-              />
-            ))}
-            <path
-              d="M250 124L220 74L160 30"
-              fill="none"
-              className="stroke-copper dark:stroke-copper-dark"
-              strokeWidth="2.5"
-              strokeDasharray="4 4"
-            />
-            <circle cx="160" cy="30" r="12" className="fill-teal dark:fill-teal-dark" />
-            {[
-              [100, 74],
-              [220, 74],
-              [70, 124],
-              [130, 124],
-              [190, 124],
-            ].map(([cx, cy], idx) => (
-              <circle
-                key={idx}
-                cx={cx}
-                cy={cy}
-                r="10"
-                className="fill-white dark:fill-dark-surface stroke-rule dark:stroke-dark-border"
-                strokeWidth="2"
-              />
-            ))}
-            <circle cx="250" cy="124" r="10" className="fill-copper dark:fill-copper-dark" />
           </svg>
         )}
 

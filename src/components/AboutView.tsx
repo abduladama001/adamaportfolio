@@ -1,4 +1,4 @@
-import {ArrowRight, Briefcase, FileText, Globe, GraduationCap, Sparkles} from 'lucide-react';
+import {ArrowRight, Briefcase, FileText, Globe, GraduationCap, PenTool} from 'lucide-react';
 import {
   CURRENT_DESK_NOTE,
   EDUCATION_RECORD,
@@ -15,36 +15,36 @@ interface AboutViewProps {
 export default function AboutView({onNavigate}: AboutViewProps) {
   return (
     <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text">
-      <section className="mx-auto w-full max-w-[1200px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
+      <section className="mx-auto w-full max-w-[1240px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-            About
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+            01 / About
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl sm:text-6xl font-bold leading-[1.02] tracking-tight">
+          <h1 className="mt-4 max-w-4xl font-display text-5xl sm:text-6xl font-bold leading-[0.98] tracking-[-0.045em]">
             A technical mind. An editorial perspective. A curiosity about how things work.
           </h1>
         </Reveal>
       </section>
 
-      <section className="mx-auto w-full max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20">
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 sm:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-4 space-y-6">
             <Reveal>
-              <div className="overflow-hidden rounded-2xl border border-rule dark:border-dark-border aspect-[3/4] bg-paper-deep dark:bg-dark-surface shadow-lg">
+              <div className="overflow-hidden border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] aspect-[3/4] bg-paper-deep dark:bg-dark-surface">
                 <EditorialImage
-                  src={SITE_INFO.heroImage}
-                  alt="Portrait of Abdulrahman Suleiman Adama at a wooden desk"
+                  src={SITE_INFO.portraitImage}
+                  alt="Portrait of Abdulrahman Suleiman Adama"
                   fallbackTitle={SITE_INFO.fullName}
                   fallbackSubtitle={SITE_INFO.primaryIdentity}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-5 shadow-xs space-y-5">
+            <Reveal delay={0.06}>
+              <div className="border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-5 sm:p-6 space-y-5">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />
                     <span>Education</span>
                   </div>
@@ -52,13 +52,13 @@ export default function AboutView({onNavigate}: AboutViewProps) {
                   <p className="text-sm text-slate-copy dark:text-dark-text/75">
                     {EDUCATION_RECORD.honours}
                   </p>
-                  <p className="mt-1 text-sm text-slate-copy dark:text-dark-text/75">
+                  <p className="mt-1 font-mono text-xs text-slate-copy dark:text-dark-text/75">
                     {EDUCATION_RECORD.institution} · {EDUCATION_RECORD.period}
                   </p>
                 </div>
 
                 <div className="border-t border-rule dark:border-dark-border pt-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                     <Globe className="h-4 w-4" aria-hidden="true" />
                     <span>Languages</span>
                   </div>
@@ -68,14 +68,14 @@ export default function AboutView({onNavigate}: AboutViewProps) {
                 </div>
 
                 <div className="border-t border-rule dark:border-dark-border pt-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                    <Sparkles className="h-4 w-4 text-copper dark:text-copper-dark" aria-hidden="true" />
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                    <PenTool className="h-4 w-4" aria-hidden="true" />
                     <span>{CURRENT_DESK_NOTE.heading}</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
                     {CURRENT_DESK_NOTE.focus}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-copy/75 dark:text-dark-text/65">
+                  <p className="mt-2 font-mono text-xs leading-relaxed text-slate-copy/75 dark:text-dark-text/65">
                     {CURRENT_DESK_NOTE.reading}
                   </p>
                 </div>
@@ -103,8 +103,8 @@ export default function AboutView({onNavigate}: AboutViewProps) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <blockquote className="my-8 border-y border-rule dark:border-dark-border py-7 font-serif italic text-2xl sm:text-3xl font-medium leading-snug text-ink dark:text-dark-text">
+            <Reveal delay={0.06}>
+              <blockquote className="my-8 border-y border-rule dark:border-dark-border border-l-4 border-l-[#7a5810] dark:border-l-[#d6a840] bg-white dark:bg-dark-surface px-6 py-7 font-serif italic text-2xl sm:text-3xl font-medium leading-snug text-ink dark:text-dark-text">
                 “Whether I’m documenting an API, reviewing a research proposal or writing an essay,
                 I approach the work with the same commitment to clarity and substance.”
               </blockquote>
@@ -120,21 +120,21 @@ export default function AboutView({onNavigate}: AboutViewProps) {
 
             <div className="pt-8 border-t border-rule dark:border-dark-border">
               <Reveal>
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
-                  <span>Career timeline</span>
+                  <span>02 / Career timeline</span>
                 </div>
-                <h2 className="mt-2 font-display text-3xl font-bold">
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">
                   Experience and placements
                 </h2>
               </Reveal>
 
               <div className="mt-6 border-t border-rule dark:border-dark-border divide-y divide-rule dark:divide-dark-border">
                 {EXPERIENCE_ENTRIES.map((exp, idx) => (
-                  <Reveal key={exp.id} delay={idx * 0.06}>
+                  <Reveal key={exp.id} delay={idx * 0.05}>
                     <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6">
                       <div className="sm:col-span-4">
-                        <p className="font-mono text-xs font-semibold text-teal dark:text-teal-dark">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                           {exp.period}
                         </p>
                         <p className="mt-1 text-sm font-medium text-ink dark:text-dark-text">
@@ -142,7 +142,7 @@ export default function AboutView({onNavigate}: AboutViewProps) {
                         </p>
                       </div>
                       <div className="sm:col-span-8">
-                        <h3 className="font-display text-xl sm:text-2xl font-semibold">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
                           {exp.role}
                         </h3>
                         <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/75">
@@ -160,7 +160,7 @@ export default function AboutView({onNavigate}: AboutViewProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/resume')}
-                  className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-7 py-3 text-sm font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-md shadow-teal/20 hover:-translate-y-0.5 transition-all"
+                  className="group inline-flex min-h-[46px] items-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>View & download resume</span>
@@ -169,7 +169,7 @@ export default function AboutView({onNavigate}: AboutViewProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/contact')}
-                  className="group inline-flex min-h-[46px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-6 py-3 text-sm font-semibold hover:border-teal dark:hover:border-teal-dark hover:-translate-y-0.5 transition-all"
+                  className="group inline-flex min-h-[46px] items-center gap-2 border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
                 >
                   <span>Get in touch</span>
                   <ArrowRight

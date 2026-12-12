@@ -55,38 +55,37 @@ export default function Footer({
     ? DEV_FOOTER_LINKS
     : WRITING_FOOTER_LINKS;
 
-  const tagline = isGateway
-    ? `${SITE_INFO.primaryIdentity} & Junior Full-Stack Developer. ${SITE_INFO.supportingLine}`
-    : mode === 'developer'
-    ? `${SITE_INFO.developerIdentity}. ${SITE_INFO.supportingLine}`
-    : `${SITE_INFO.primaryIdentity}. ${SITE_INFO.supportingLine}`;
-
   return (
-    <footer className="border-t border-rule dark:border-dark-border bg-paper-deep/70 dark:bg-dark-surface text-ink dark:text-dark-text transition-colors">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8">
+    <footer className="border-t border-rule dark:border-dark-border bg-paper-deep dark:bg-dark-surface text-ink dark:text-dark-text transition-colors">
+      <div className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <a
-              href="#/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/');
-              }}
-              className="font-display text-2xl font-bold tracking-tight text-ink dark:text-dark-text"
-            >
-              {SITE_INFO.wordmark}
-              <span className="text-teal dark:text-teal-dark">.</span>
-            </a>
-            <p className="mt-2 max-w-sm text-sm text-slate-copy dark:text-dark-text/75">
-              {tagline}
+            <div className="flex items-center gap-3">
+              <a
+                href="#/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/');
+                }}
+                className="font-display text-2xl font-bold tracking-[-0.05em] text-ink dark:text-dark-text"
+              >
+                {SITE_INFO.wordmark}
+                <span className="text-teal dark:text-teal-dark">.</span>
+              </a>
+              <span className="inline-grid h-7 w-7 place-items-center bg-[#111315] font-display text-xs font-bold tracking-[-0.06em] text-[#eae7df] border border-rule dark:border-dark-border">
+                AS<span className="text-[#d6a840]">.</span>
+              </span>
+            </div>
+            <p className="mt-2.5 max-w-md text-sm text-slate-copy dark:text-dark-text/80">
+              {SITE_INFO.supportingLine}
             </p>
-            <p className="mt-1 font-mono text-xs text-slate-copy dark:text-dark-text/60">
-              {SITE_INFO.location}
+            <p className="mt-1.5 font-mono text-xs uppercase tracking-wider text-slate-copy dark:text-dark-text/65">
+              {SITE_INFO.handle} · {SITE_INFO.location}
             </p>
           </div>
 
           <div className="flex flex-col gap-6 sm:items-end">
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-wider">
               {links.map((link) => (
                 <a
                   key={link.path}
@@ -120,22 +119,22 @@ export default function Footer({
               </a>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               {!isGateway && (
                 <>
                   <button
                     type="button"
                     onClick={() => onNavigate('/')}
-                    className="inline-flex min-h-[38px] items-center rounded-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs text-slate-copy dark:text-dark-text/75 hover:border-teal dark:hover:border-teal-dark hover:text-ink dark:hover:text-dark-text transition-all"
+                    className="inline-flex min-h-[38px] items-center border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-slate-copy dark:text-dark-text/75 hover:border-teal dark:hover:border-teal-dark hover:text-ink dark:hover:text-dark-text transition-colors"
                   >
-                    Portfolio Chooser
+                    Chooser
                   </button>
                   <button
                     type="button"
                     onClick={() => onSwitchMode(mode === 'developer' ? 'writing' : 'developer')}
-                    className="inline-flex min-h-[38px] items-center rounded-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs text-teal dark:text-teal-dark hover:border-teal dark:hover:border-teal-dark hover:-translate-y-0.5 transition-all"
+                    className="inline-flex min-h-[38px] items-center border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-teal dark:text-teal-dark hover:border-teal dark:hover:border-teal-dark transition-colors"
                   >
-                    {mode === 'developer' ? 'Switch to Writing side' : 'Switch to Developer side'}
+                    {mode === 'developer' ? 'Switch to Writing' : 'Switch to Dev'}
                   </button>
                 </>
               )}
@@ -143,18 +142,18 @@ export default function Footer({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark hover:-translate-y-0.5 transition-all"
+                aria-label={`Switch to ${theme === 'dark' ? 'Paper light' : 'Ink dark'} mode`}
+                className="inline-flex min-h-[38px] items-center gap-2 border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
               >
                 {theme === 'dark' ? (
                   <>
-                    <Sun className="h-3.5 w-3.5 text-copper-dark" aria-hidden="true" />
-                    <span>Light mode</span>
+                    <Sun className="h-3.5 w-3.5 text-[#d6a840]" aria-hidden="true" />
+                    <span>Paper mode</span>
                   </>
                 ) : (
                   <>
-                    <Moon className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-                    <span>Dark mode</span>
+                    <Moon className="h-3.5 w-3.5 text-[#7a5810]" aria-hidden="true" />
+                    <span>Ink mode</span>
                   </>
                 )}
               </button>

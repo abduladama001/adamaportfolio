@@ -126,23 +126,23 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
   return (
     <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text">
       {/* Header & Controls */}
-      <section className="no-print mx-auto w-full max-w-[1200px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
+      <section className="no-print mx-auto w-full max-w-[1240px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-            Resume / CV
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+            01 / Resume · CV
           </p>
-          <h1 className="mt-4 font-display text-5xl sm:text-6xl font-bold leading-[1.02] tracking-tight">
+          <h1 className="mt-4 font-display text-5xl sm:text-6xl font-bold leading-[0.98] tracking-[-0.045em]">
             Structured experience and credentials.
           </h1>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-copy dark:text-dark-text/80">
-            Switch between my Writing Resume and Developer Resume, print cleanly to PDF, or
-            download a Markdown copy.
+            Switch between my Writing Resume and Developer Resume, download a formatted PDF, print,
+            or save Markdown.
           </p>
         </Reveal>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div
-            className="inline-flex rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-1 shadow-xs"
+            className="inline-flex border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-1"
             role="tablist"
             aria-label="Resume version"
           >
@@ -151,9 +151,9 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
               role="tab"
               aria-selected={isWriting}
               onClick={() => setMode('writing')}
-              className={`rounded-full px-5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
+              className={`px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
                 isWriting
-                  ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg shadow-sm'
+                  ? 'bg-[#7a5810] dark:bg-[#d6a840] text-[#f6f5f1] dark:text-[#111315]'
                   : 'text-ink dark:text-dark-text hover:text-teal dark:hover:text-teal-dark'
               }`}
             >
@@ -164,9 +164,9 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
               role="tab"
               aria-selected={!isWriting}
               onClick={() => setMode('developer')}
-              className={`rounded-full px-5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
+              className={`px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap ${
                 !isWriting
-                  ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg shadow-sm'
+                  ? 'bg-[#7a5810] dark:bg-[#d6a840] text-[#f6f5f1] dark:text-[#111315]'
                   : 'text-ink dark:text-dark-text hover:text-teal dark:hover:text-teal-dark'
               }`}
             >
@@ -178,7 +178,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             <button
               type="button"
               onClick={() => downloadResumePdf(mode)}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-6 py-2 text-xs font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-sm shadow-teal/20 hover:-translate-y-0.5 transition-all whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
             >
               <FileDown className="h-4 w-4" aria-hidden="true" />
               <span>Download .pdf</span>
@@ -187,7 +187,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-5 py-2 text-xs font-semibold text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark hover:-translate-y-0.5 transition-all whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center gap-2 border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
             >
               <Printer className="h-4 w-4 text-teal dark:text-teal-dark" aria-hidden="true" />
               <span>Print / Save PDF</span>
@@ -196,7 +196,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             <button
               type="button"
               onClick={handleDownloadMarkdown}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-5 py-2 text-xs font-semibold text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark hover:-translate-y-0.5 transition-all whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center gap-2 border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
             >
               <Download className="h-4 w-4 text-teal dark:text-teal-dark" aria-hidden="true" />
               <span>Download .md</span>
@@ -208,16 +208,21 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
       {/* Printable HTML Resume Sheet */}
       <section className="mx-auto w-full max-w-[1000px] px-5 py-10 sm:px-8 sm:py-14">
         <Reveal>
-          <div className="print-sheet rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-7 sm:p-12 space-y-10 shadow-sm">
+          <div className="print-sheet border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-7 sm:p-12 space-y-10">
             {/* Resume Masthead */}
             <div className="border-b border-rule dark:border-dark-border pb-6">
-              <h2 className="font-display text-4xl font-bold tracking-tight">
-                {SITE_INFO.fullName}
-              </h2>
-              <p className="mt-2 font-mono text-sm font-semibold text-teal dark:text-teal-dark">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+                  {SITE_INFO.fullName}
+                </h2>
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                  {SITE_INFO.handle}
+                </span>
+              </div>
+              <p className="mt-2 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                 {headline}
               </p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-slate-copy dark:text-dark-text/70">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-slate-copy dark:text-dark-text/70">
                 <span>{activeEmail}</span>
                 <span aria-hidden="true">·</span>
                 <span>{SITE_INFO.location}</span>
@@ -231,6 +236,16 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
                   <span>github.com/abduladama001</span>
                   <ArrowUpRight className="h-3 w-3 no-print" aria-hidden="true" />
                 </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={SITE_INFO.substackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-teal dark:text-teal-dark hover:underline"
+                >
+                  <span>substack.com/@abdulrahmansuleiman</span>
+                  <ArrowUpRight className="h-3 w-3 no-print" aria-hidden="true" />
+                </a>
               </div>
               <p className="mt-4 text-base leading-relaxed text-slate-copy dark:text-dark-text/85">
                 {summary}
@@ -240,13 +255,13 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             {/* Experience */}
             <div>
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                Experience
+                01 / Experience
               </h3>
               <div className="mt-4 space-y-6">
                 {relevantExperience.map((exp) => (
                   <div key={exp.id}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 className="font-display text-xl sm:text-2xl font-semibold">
+                      <h4 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
                         {exp.role}, {exp.organisation}
                       </h4>
                       <span className="font-mono text-xs text-slate-copy dark:text-dark-text/65">
@@ -266,12 +281,12 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             {/* Skills */}
             <div className="border-t border-rule dark:border-dark-border pt-6">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                Skills
+                02 / Skills
               </h3>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {relevantSkills.map((group) => (
                   <div key={group.id}>
-                    <h4 className="font-semibold text-sm">{group.title}</h4>
+                    <h4 className="font-display font-bold text-sm">{group.title}</h4>
                     <p className="mt-1 text-sm text-slate-copy dark:text-dark-text/75">
                       {group.items.join(' · ')}
                     </p>
@@ -283,7 +298,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             {/* Relevant Projects */}
             <div className="border-t border-rule dark:border-dark-border pt-6">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                Selected Projects
+                03 / Selected Projects
               </h3>
               <div className="mt-4 space-y-3.5">
                 {relevantProjects.map((project) => (
@@ -306,7 +321,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
                     <button
                       type="button"
                       onClick={() => onNavigate(project.route)}
-                      className="no-print inline-flex items-center gap-1 font-mono text-xs font-semibold text-teal dark:text-teal-dark hover:underline shrink-0"
+                      className="no-print inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark hover:underline shrink-0"
                     >
                       <span>Inspect</span>
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -319,7 +334,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
             {/* Education */}
             <div className="border-t border-rule dark:border-dark-border pt-6">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                Education & Languages
+                04 / Education & Languages
               </h3>
               <p className="mt-3 text-base font-semibold">
                 {EDUCATION_RECORD.degree} ({EDUCATION_RECORD.honours})
@@ -327,7 +342,7 @@ export default function ResumeView({onNavigate, defaultMode = 'writing'}: Resume
               <p className="text-sm text-slate-copy dark:text-dark-text/75">
                 {EDUCATION_RECORD.institution} · {EDUCATION_RECORD.period}
               </p>
-              <p className="mt-2 text-sm text-slate-copy dark:text-dark-text/75">
+              <p className="mt-2 font-mono text-xs text-slate-copy dark:text-dark-text/75">
                 Languages: {EDUCATION_RECORD.languages.join(' · ')}
               </p>
             </div>

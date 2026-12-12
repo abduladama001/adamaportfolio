@@ -34,29 +34,29 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
 
   return (
     <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text">
-      <section className="mx-auto w-full max-w-[1200px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
+      <section className="mx-auto w-full max-w-[1240px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
         <Reveal>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold lowercase text-teal dark:text-teal-dark">
-                <Feather className="h-3.5 w-3.5 text-copper dark:text-copper-dark" aria-hidden="true" />
-                <span>substack · independent writing</span>
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+                <Feather className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>01 / Substack · Independent writing</span>
               </div>
-              <h1 className="mt-4 font-display text-5xl sm:text-6xl font-bold lowercase leading-[1.02] tracking-tight">
-                essays on culture, ideas, technology and how people live.
+              <h1 className="mt-4 font-display text-5xl sm:text-6xl font-bold leading-[0.98] tracking-[-0.045em]">
+                Essays on culture, ideas, technology and how people live.
               </h1>
-              <p className="mt-5 max-w-xl text-lg lowercase leading-relaxed text-slate-copy dark:text-dark-text/80">
-                written in my own voice. substack remains the home of the original essays, while
-                selected pieces live here as a reading archive.
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-copy dark:text-dark-text/80">
+                Written in my own voice. Substack remains the home of the original essays, while
+                selected pieces live here as a curated reading archive.
               </p>
               <div className="mt-7">
                 <a
                   href={SITE_INFO.substackUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-7 py-3 text-sm font-semibold lowercase text-white dark:text-dark-bg dark:hover:text-white shadow-md shadow-teal/20 hover:-translate-y-0.5 transition-all whitespace-nowrap"
+                  className="group inline-flex min-h-[46px] items-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
                 >
-                  <span>read on substack</span>
+                  <span>Read on Substack</span>
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
@@ -66,12 +66,12 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-rule dark:border-dark-border aspect-[4/3] bg-paper-deep dark:bg-dark-surface shadow-md">
+              <div className="overflow-hidden border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] aspect-[4/3] bg-paper-deep dark:bg-dark-surface">
                 <EditorialImage
                   src={SITE_INFO.deskImage}
                   alt="Handwritten notebooks and essay drafts on a studio desk"
-                  fallbackTitle="independent essays."
-                  fallbackSubtitle="essays & independent publishing"
+                  fallbackTitle="Independent Essays"
+                  fallbackSubtitle="Substack · Reading Archive"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -90,9 +90,9 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
                   type="button"
                   onClick={() => setCategory(cat)}
                   aria-pressed={active}
-                  className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold lowercase border transition-all whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider border transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg border-teal dark:border-teal-dark shadow-sm shadow-teal/20'
+                      ? 'bg-[#7a5810] dark:bg-[#d6a840] text-[#f6f5f1] dark:text-[#111315] border-[#7a5810] dark:border-[#d6a840]'
                       : 'border-rule dark:border-dark-border bg-white dark:bg-dark-surface text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark'
                   }`}
                 >
@@ -111,55 +111,53 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="search essays..."
+              placeholder="Search essays..."
               aria-label="Search independent essays"
-              className="h-10 w-full rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface pl-10 pr-4 text-sm text-ink dark:text-dark-text placeholder:text-slate-copy/70 dark:placeholder:text-dark-text/50"
+              className="h-10 w-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface pl-10 pr-4 font-mono text-xs text-ink dark:text-dark-text placeholder:text-slate-copy/70 dark:placeholder:text-dark-text/50"
             />
           </div>
         </div>
       </section>
 
       {/* Essay Archive with Featured Lead Essay when unfiltered */}
-      <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
-            <p className="font-serif text-2xl font-semibold lowercase">
-              no essays match that filter.
-            </p>
+          <div className="border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
+            <p className="font-display text-2xl font-bold">No essays match that filter.</p>
             <button
               type="button"
               onClick={() => {
                 setCategory('All');
                 setQuery('');
               }}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-full bg-teal dark:bg-teal-dark px-6 py-2 text-xs font-semibold text-white dark:text-dark-bg"
+              className="mt-4 inline-flex min-h-[40px] items-center bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors"
             >
-              reset filters
+              Reset filters
             </button>
           </div>
         ) : (
           <div className="space-y-8">
             {category === 'All' && !query.trim() && (
               <Reveal>
-                <article className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-7 sm:p-10 shadow-xs">
+                <article className="border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-7 sm:p-10">
                   <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                     <div className="lg:col-span-8">
-                      <div className="flex flex-wrap items-center gap-3 text-xs lowercase">
+                      <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase tracking-wider">
                         <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
                           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                          featured essay · {filtered[0].category}
+                          Featured essay · {filtered[0].category}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono text-slate-copy dark:text-dark-text/60">
+                        <span className="text-slate-copy dark:text-dark-text/60">
                           {filtered[0].publishedDate}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono text-slate-copy dark:text-dark-text/60 tabular-nums">
+                        <span className="text-slate-copy dark:text-dark-text/60 tabular-nums">
                           {filtered[0].readTime}
                         </span>
                       </div>
 
-                      <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold lowercase leading-[1.12] tracking-tight">
+                      <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-tight">
                         <button
                           type="button"
                           onClick={() => onSelectEssay(filtered[0])}
@@ -169,12 +167,12 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
                         </button>
                       </h2>
 
-                      <p className="mt-3 text-base lowercase leading-relaxed text-slate-copy dark:text-dark-text/80">
+                      <p className="mt-3 text-base leading-relaxed text-slate-copy dark:text-dark-text/80">
                         {filtered[0].summary}
                       </p>
 
                       {filtered[0].excerpt[0] && (
-                        <p className="mt-4 border-t border-rule/80 dark:border-dark-border pt-4 font-serif text-lg lowercase leading-relaxed text-ink/85 dark:text-dark-text/85">
+                        <p className="mt-4 border-t border-rule/80 dark:border-dark-border pt-4 font-serif text-lg leading-relaxed text-ink/85 dark:text-dark-text/85">
                           “{filtered[0].excerpt[0]}”
                         </p>
                       )}
@@ -184,19 +182,19 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
                       <button
                         type="button"
                         onClick={() => onSelectEssay(filtered[0])}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-6 py-2.5 text-sm font-semibold lowercase text-white dark:text-dark-bg dark:hover:text-white transition-colors"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors"
                       >
                         <BookOpen className="h-4 w-4" aria-hidden="true" />
-                        <span>read opening excerpt</span>
+                        <span>Read opening excerpt</span>
                       </button>
 
                       <a
                         href={filtered[0].externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-rule dark:border-dark-border px-6 py-2.5 text-xs font-semibold lowercase text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-rule dark:border-dark-border bg-paper-deep/60 dark:bg-dark-bg px-6 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
                       >
-                        <span>read full essay on substack</span>
+                        <span>Read full essay on Substack</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>
@@ -208,20 +206,20 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {(category === 'All' && !query.trim() ? filtered.slice(1) : filtered).map(
                 (essay, idx) => (
-                  <Reveal key={essay.id} delay={(idx % 3) * 0.06} className="h-full">
-                    <article className="group flex h-full flex-col justify-between rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-7 shadow-xs hover:-translate-y-1 hover:border-teal/45 dark:hover:border-teal-dark/50 hover:shadow-xl hover:shadow-teal/5 transition-all duration-300">
+                  <Reveal key={essay.id} delay={(idx % 3) * 0.05} className="h-full">
+                    <article className="group flex h-full flex-col justify-between border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-7 hover:border-teal/60 dark:hover:border-teal-dark/60 transition-colors">
                       <div>
-                        <div className="flex items-center justify-between text-xs lowercase">
+                        <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider">
                           <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
                             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                             {essay.category}
                           </span>
-                          <span className="font-mono text-slate-copy dark:text-dark-text/60 tabular-nums">
+                          <span className="text-slate-copy dark:text-dark-text/60 tabular-nums">
                             {essay.readTime}
                           </span>
                         </div>
 
-                        <h2 className="mt-3 font-serif text-2xl sm:text-[26px] font-semibold lowercase leading-snug">
+                        <h2 className="mt-3 font-display text-2xl font-bold leading-snug tracking-tight">
                           <button
                             type="button"
                             onClick={() => onSelectEssay(essay)}
@@ -231,28 +229,28 @@ export default function WritingView({onSelectEssay}: WritingViewProps) {
                           </button>
                         </h2>
 
-                        <p className="mt-2.5 text-sm lowercase leading-relaxed text-slate-copy dark:text-dark-text/80">
+                        <p className="mt-2.5 text-sm leading-relaxed text-slate-copy dark:text-dark-text/80">
                           {essay.summary}
                         </p>
                       </div>
 
-                      <div className="mt-6 flex items-center justify-between border-t border-rule/80 dark:border-dark-border pt-4 text-xs lowercase">
+                      <div className="mt-6 flex items-center justify-between border-t border-rule/80 dark:border-dark-border pt-4">
                         <button
                           type="button"
                           onClick={() => onSelectEssay(essay)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-2 font-semibold text-ink dark:text-dark-text group-hover:bg-teal group-hover:text-white dark:group-hover:bg-teal-dark dark:group-hover:text-dark-bg transition-colors"
+                          className="inline-flex items-center gap-1.5 border border-rule dark:border-dark-border bg-paper-deep/60 dark:bg-dark-bg px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink dark:text-dark-text group-hover:border-[#7a5810] group-hover:bg-[#7a5810] group-hover:text-[#f6f5f1] dark:group-hover:border-[#d6a840] dark:group-hover:bg-[#d6a840] dark:group-hover:text-[#111315] transition-colors"
                         >
                           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>read excerpt</span>
+                          <span>Read excerpt</span>
                         </button>
 
                         <a
                           href={essay.externalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-slate-copy dark:text-dark-text/75 hover:text-teal dark:hover:text-teal-dark transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-slate-copy dark:text-dark-text/75 hover:text-teal dark:hover:text-teal-dark transition-colors"
                         >
-                          <span>substack</span>
+                          <span>Substack</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       </div>

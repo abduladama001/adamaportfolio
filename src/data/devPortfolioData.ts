@@ -1,3 +1,8 @@
+import edutraceShot from '../assets/screenshots/edutrace.png';
+import edutraceDiagnoseShot from '../assets/screenshots/edutrace-diagnose.png';
+import edutraceLearnShot from '../assets/screenshots/edutrace-learn.png';
+import edutraceProgressShot from '../assets/screenshots/edutrace-progress.png';
+
 export interface DevProject {
   slug: string;
   number: string;
@@ -38,6 +43,11 @@ export interface DevProject {
     notYetItems: string[];
     firstTest: string;
   };
+  screenshots?: {
+    src: string;
+    title: string;
+    caption: string;
+  }[];
 }
 
 export interface ClientSite {
@@ -432,13 +442,14 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
     number: '07',
     title: 'EduTrace',
     group: 'Product & UI',
-    role: 'Product & UX Designer',
-    status: 'Planned',
-    stack: ['Figma', 'UI/UX Design', 'Information Architecture'],
-    metricBadge: '27 Figma screens · Diagnostic loop',
+    role: 'Product, UI/UX & Frontend Builder',
+    status: 'Working Prototype',
+    stack: ['React', 'TypeScript', 'Figma', 'Information Architecture'],
+    metricBadge: 'Live web app · 27 Figma screens',
     oneLiner:
       'Learning diagnostic platform for Nigerian students that traces wrong quiz answers back to the prerequisite concept causing the gap.',
     repoPrivate: true,
+    liveUrl: 'https://edutraceapp.vercel.app/',
     problem:
       'Students struggling in STEM subjects usually get told which question they missed, not which foundational rule two topics earlier caused the error.',
     decisions: [
@@ -459,9 +470,31 @@ def admit_attendee(ticket_code: str, inspector: StaffUser, db: Session):
       },
     ],
     results:
-      'Produced a cohesive 27-screen Figma flow spanning onboarding, diagnostic feedback breakdowns, guided study paths, and milestone reassessment.',
+      'Translated the 27-screen Figma system into a live interactive web app at edutraceapp.vercel.app spanning Student Dashboard, Structured Recovery Paths (with simulated offline lessons), Confidence-Paired Diagnostics, and Subject Mastery Analytics.',
     retrospective:
-      'Before building the backend engine, I would run moderated usability sessions with secondary and undergraduate students to confirm they trust and act on root-cause recommendations.',
+      'Next step is running moderated usability sessions with secondary and undergraduate WAEC/JAMB candidates to verify how students respond to root-cause diagnostic prompts and confidence meters.',
+    screenshots: [
+      {
+        src: edutraceShot,
+        title: 'Student Dashboard',
+        caption: 'Active root-cause recovery banner, WAEC countdown pace, subject readiness rings, and daily checklist.',
+      },
+      {
+        src: edutraceLearnShot,
+        title: 'Structured Recovery Path',
+        caption: 'Four-step prerequisite sequence linking basic multiples and common factors to factorisation, paired with offline lesson toggles.',
+      },
+      {
+        src: edutraceDiagnoseShot,
+        title: 'Confidence-Paired Diagnostic',
+        caption: 'Low-anxiety diagnostic launch pairing algebra baseline items with a confidence slider to separate guesses from root gaps.',
+      },
+      {
+        src: edutraceProgressShot,
+        title: 'Progress & Mastery View',
+        caption: 'Weekly concept mastery bar chart, gap-closure count, student report, class heatmap, and guardian digest views.',
+      },
+    ],
   },
 ];
 

@@ -57,12 +57,12 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
 
   return (
     <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text">
-      <section className="mx-auto w-full max-w-[1200px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 border-b border-rule dark:border-dark-border">
+      <section className="mx-auto w-full max-w-[1240px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 border-b border-rule dark:border-dark-border">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-            Work & Case Studies
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+            01 / Work & Case Studies
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl sm:text-6xl font-bold leading-[1.02] tracking-tight">
+          <h1 className="mt-4 max-w-3xl font-display text-5xl sm:text-6xl font-bold leading-[0.98] tracking-[-0.045em]">
             Real projects, clearly documented.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-copy dark:text-dark-text/80">
@@ -83,9 +83,9 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
                     type="button"
                     onClick={() => setCategory(cat)}
                     aria-pressed={active}
-                    className={`min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold border transition-all whitespace-nowrap shrink-0 ${
+                    className={`min-h-[38px] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider border transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg border-teal dark:border-teal-dark shadow-sm shadow-teal/20'
+                        ? 'bg-[#7a5810] dark:bg-[#d6a840] text-[#f6f5f1] dark:text-[#111315] border-[#7a5810] dark:border-[#d6a840]'
                         : 'border-rule dark:border-dark-border bg-white dark:bg-dark-surface text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark'
                     }`}
                   >
@@ -107,7 +107,7 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search projects..."
                   aria-label="Search projects by title"
-                  className="h-10 w-full rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface pl-10 pr-4 text-sm text-ink dark:text-dark-text placeholder:text-slate-copy/70 dark:placeholder:text-dark-text/50"
+                  className="h-10 w-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface pl-10 pr-4 font-mono text-xs text-ink dark:text-dark-text placeholder:text-slate-copy/70 dark:placeholder:text-dark-text/50"
                 />
               </div>
 
@@ -115,7 +115,7 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as 'relevant' | 'newest')}
                 aria-label="Sort projects"
-                className="h-10 rounded-full border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-4 text-xs font-medium text-ink dark:text-dark-text"
+                className="h-10 border border-rule dark:border-dark-border bg-white dark:bg-dark-surface px-4 font-mono text-xs font-medium text-ink dark:text-dark-text"
               >
                 <option value="relevant">Most relevant</option>
                 <option value="newest">Newest first</option>
@@ -128,7 +128,7 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
             role="group"
             aria-label="Filter by skill"
           >
-            <span className="text-xs font-medium text-slate-copy dark:text-dark-text/65 mr-1">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-copy dark:text-dark-text/65 mr-1">
               Skills:
             </span>
             {SKILL_FILTERS.map((sk) => {
@@ -139,10 +139,10 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
                   type="button"
                   onClick={() => setSkill(sk)}
                   aria-pressed={active}
-                  className={`rounded-full px-3 py-1 text-xs transition-colors whitespace-nowrap shrink-0 ${
+                  className={`border px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-teal/15 dark:bg-teal-dark/20 text-teal dark:text-teal-dark font-semibold'
-                      : 'text-slate-copy dark:text-dark-text/70 hover:text-ink dark:hover:text-dark-text'
+                      ? 'border-[#7a5810] dark:border-[#d6a840] bg-[#7a5810]/10 dark:bg-[#d6a840]/15 text-teal dark:text-teal-dark font-semibold'
+                      : 'border-transparent text-slate-copy dark:text-dark-text/70 hover:text-ink dark:hover:text-dark-text'
                   }`}
                 >
                   {sk}
@@ -154,7 +154,7 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="ml-2 inline-flex items-center gap-1 rounded-full bg-paper-deep dark:bg-dark-surface px-3 py-1 text-xs font-semibold text-teal dark:text-teal-dark hover:underline"
+                className="ml-2 inline-flex items-center gap-1 border border-rule dark:border-dark-border bg-paper-deep dark:bg-dark-surface px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-teal dark:text-teal-dark hover:underline"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Clear filters</span>
@@ -165,10 +165,10 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
       </section>
 
       {/* Case Study Cards Grid */}
-      <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
-            <p className="font-display text-2xl font-semibold">
+          <div className="border border-rule dark:border-dark-border bg-white dark:bg-dark-surface py-14 text-center">
+            <p className="font-display text-2xl font-bold">
               No case studies match these filters.
             </p>
             <p className="mt-2 text-sm text-slate-copy dark:text-dark-text/75">
@@ -177,21 +177,21 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
             <button
               type="button"
               onClick={clearAll}
-              className="mt-5 inline-flex min-h-[42px] items-center rounded-full bg-teal dark:bg-teal-dark px-6 py-2 text-xs font-semibold text-white dark:text-dark-bg hover:bg-teal-hover transition-colors"
+              className="mt-5 inline-flex min-h-[42px] items-center bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors"
             >
               Clear filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project, idx) => (
-              <Reveal key={project.slug} delay={(idx % 3) * 0.06} className="h-full">
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface shadow-xs hover:-translate-y-1 hover:border-teal/45 dark:hover:border-teal-dark/50 hover:shadow-xl hover:shadow-teal/5 transition-all duration-300">
+              <Reveal key={project.slug} delay={(idx % 3) * 0.05} className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface hover:border-teal/60 dark:hover:border-teal-dark/60 transition-colors">
                   <button
                     type="button"
                     onClick={() => onNavigate(`/work/${project.slug}`)}
                     aria-label={`Open ${project.title} case study`}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-paper-deep dark:bg-dark-bg text-left"
+                    className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule dark:border-dark-border bg-paper-deep dark:bg-dark-bg text-left"
                   >
                     <EditorialImage
                       src={project.image}
@@ -204,14 +204,14 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="flex items-center justify-between text-xs text-slate-copy dark:text-dark-text/70">
-                        <span className="font-semibold text-teal dark:text-teal-dark">
+                      <div className="flex items-center justify-between font-mono text-xs text-slate-copy dark:text-dark-text/70">
+                        <span className="font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                           {project.category}
                         </span>
-                        <span className="font-mono tabular-nums">{project.readTime}</span>
+                        <span className="tabular-nums">{project.readTime}</span>
                       </div>
 
-                      <h2 className="mt-2 font-display text-2xl font-semibold leading-tight">
+                      <h2 className="mt-2.5 font-display text-2xl font-bold leading-tight tracking-tight">
                         <button
                           type="button"
                           onClick={() => onNavigate(`/work/${project.slug}`)}
@@ -221,7 +221,7 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
                         </button>
                       </h2>
 
-                      <p className="mt-1 text-xs font-medium text-slate-copy dark:text-dark-text/65">
+                      <p className="mt-1 font-mono text-[11px] text-slate-copy dark:text-dark-text/65">
                         {project.role} · {project.timeframe}
                       </p>
 
@@ -231,13 +231,13 @@ export default function WorkIndexView({onNavigate}: WorkIndexViewProps) {
                     </div>
 
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-rule/80 dark:border-dark-border pt-4">
-                      <span className="text-xs text-slate-copy dark:text-dark-text/65 truncate">
+                      <span className="font-mono text-[11px] text-slate-copy dark:text-dark-text/65 truncate">
                         {project.skills.slice(0, 2).join(' · ')}
                       </span>
                       <button
                         type="button"
                         onClick={() => onNavigate(`/work/${project.slug}`)}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper-deep dark:bg-dark-bg px-4 py-1.5 text-xs font-semibold text-ink dark:text-dark-text group-hover:bg-teal group-hover:text-white dark:group-hover:bg-teal-dark dark:group-hover:text-dark-bg transition-colors whitespace-nowrap"
+                        className="inline-flex shrink-0 items-center gap-1.5 border border-rule dark:border-dark-border bg-paper-deep/60 dark:bg-dark-bg px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink dark:text-dark-text group-hover:border-[#7a5810] group-hover:bg-[#7a5810] group-hover:text-[#f6f5f1] dark:group-hover:border-[#d6a840] dark:group-hover:bg-[#d6a840] dark:group-hover:text-[#111315] transition-colors whitespace-nowrap"
                       >
                         <span>Read case study</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

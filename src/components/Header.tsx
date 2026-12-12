@@ -12,8 +12,8 @@ interface HeaderProps {
 }
 
 const GATEWAY_NAV: {id: RouteId; path: string; label: string}[] = [
-  {id: 'home', path: '/writer', label: 'Writing Side'},
-  {id: 'dev-home', path: '/dev', label: 'Developer Side'},
+  {id: 'home', path: '/writer', label: 'Writing'},
+  {id: 'dev-home', path: '/dev', label: 'Developer'},
   {id: 'resume', path: '/resume', label: 'Resume'},
   {id: 'about', path: '/about', label: 'About'},
 ];
@@ -99,9 +99,9 @@ export default function Header({
   const isDevActive = !isGateway && mode === 'developer';
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-rule dark:border-dark-border bg-paper/92 dark:bg-dark-bg/92 text-ink dark:text-dark-text backdrop-blur-md transition-colors">
-      <div className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-between gap-3 lg:gap-6 px-4 sm:px-8">
-        {/* Zone 1: Brand wordmark returns to dual-portfolio gateway (#/) */}
+    <header className="sticky top-0 z-40 h-16 border-b border-rule dark:border-dark-border bg-paper/95 dark:bg-dark-bg/95 text-ink dark:text-dark-text backdrop-blur-sm transition-colors">
+      <div className="mx-auto flex h-full w-full max-w-[1240px] items-center justify-between gap-4 lg:gap-8 px-5 sm:px-8">
+        {/* Zone 1: ABDUL. Wordmark */}
         <a
           href="#/"
           onClick={(e) => {
@@ -109,16 +109,14 @@ export default function Header({
             handleLink('/');
           }}
           title="Return to Portfolio Chooser"
-          className="font-display text-lg sm:text-xl lg:text-2xl font-bold tracking-tight whitespace-nowrap shrink-0 text-ink dark:text-dark-text transition-opacity hover:opacity-85"
+          className="font-display text-lg sm:text-xl font-bold tracking-[-0.04em] whitespace-nowrap shrink-0 text-ink dark:text-dark-text transition-opacity hover:opacity-85"
         >
           {SITE_INFO.wordmark}
-          <span className={isDevActive ? 'text-copper dark:text-copper-dark' : 'text-teal dark:text-teal-dark'}>
-            .
-          </span>
+          <span className="text-teal dark:text-teal-dark">.</span>
         </a>
 
-        {/* Zone 2: Mode-aware navigation links */}
-        <nav className="hidden md:flex items-center gap-3 lg:gap-5" aria-label="Primary navigation">
+        {/* Zone 2: Swiss monospace navigation links */}
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = isNavItemActive(item.id);
             return (
@@ -130,11 +128,9 @@ export default function Header({
                   handleLink(item.path);
                 }}
                 aria-current={active ? 'page' : undefined}
-                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative py-1.5 font-mono text-xs uppercase tracking-[0.06em] whitespace-nowrap shrink-0 transition-colors ${
                   active
-                    ? isDevActive
-                      ? 'text-copper dark:text-copper-dark'
-                      : 'text-teal dark:text-teal-dark'
+                    ? 'text-teal dark:text-teal-dark font-semibold'
                     : 'text-slate-copy dark:text-dark-text/75 hover:text-ink dark:hover:text-dark-text'
                 }`}
               >
@@ -142,9 +138,7 @@ export default function Header({
                 {active && (
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full ${
-                      isDevActive ? 'bg-copper dark:bg-copper-dark' : 'bg-teal dark:bg-teal-dark'
-                    }`}
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-teal dark:bg-teal-dark"
                   />
                 )}
               </a>
@@ -152,57 +146,57 @@ export default function Header({
           })}
         </nav>
 
-        {/* Zone 3: Bold Writing | Dev Mode Switcher + Light/Dark + Contact CTA */}
+        {/* Zone 3: Track switcher + Ink/Paper toggle + Contact CTA */}
         <div className="flex items-center gap-2 shrink-0">
           <div
             role="group"
             aria-label="Switch between Writing and Developer portfolios"
-            className="inline-flex h-9 sm:h-10 items-center rounded-full border border-rule dark:border-dark-border bg-paper-deep/90 dark:bg-dark-surface p-0.5 sm:p-1 shadow-xs shrink-0"
+            className="inline-flex h-9 items-center border border-rule dark:border-dark-border bg-paper-deep dark:bg-dark-surface p-0.5 shrink-0"
           >
             <button
               type="button"
               onClick={() => handleModeSelect('writing')}
               aria-pressed={isWritingActive}
-              className={`inline-flex h-full items-center gap-1.5 rounded-full px-2.5 sm:px-3.5 text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`inline-flex h-full items-center gap-1.5 px-2.5 sm:px-3 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
                 isWritingActive
-                  ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg shadow-sm'
+                  ? 'bg-[#7a5810] text-[#f6f5f1] dark:bg-[#d6a840] dark:text-[#111315] font-semibold'
                   : 'text-ink/80 dark:text-dark-text/80 hover:text-teal dark:hover:text-teal-dark'
               }`}
             >
-              <PenTool className="hidden sm:inline h-3.5 w-3.5" aria-hidden="true" />
+              <PenTool className="hidden sm:inline h-3 w-3" aria-hidden="true" />
               <span>Writing</span>
             </button>
             <button
               type="button"
               onClick={() => handleModeSelect('developer')}
               aria-pressed={isDevActive}
-              className={`inline-flex h-full items-center gap-1.5 rounded-full px-2.5 sm:px-3.5 text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`inline-flex h-full items-center gap-1.5 px-2.5 sm:px-3 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
                 isDevActive
-                  ? 'bg-copper dark:bg-copper-dark text-white dark:text-dark-bg shadow-sm'
-                  : 'text-ink/80 dark:text-dark-text/80 hover:text-copper dark:hover:text-copper-dark'
+                  ? 'bg-[#7a5810] text-[#f6f5f1] dark:bg-[#d6a840] dark:text-[#111315] font-semibold'
+                  : 'text-ink/80 dark:text-dark-text/80 hover:text-teal dark:hover:text-teal-dark'
               }`}
             >
-              <Terminal className="hidden sm:inline h-3.5 w-3.5" aria-hidden="true" />
-              <span>Developer</span>
+              <Terminal className="hidden sm:inline h-3 w-3" aria-hidden="true" />
+              <span>Dev</span>
             </button>
           </div>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 xl:w-auto items-center justify-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-white/85 dark:bg-dark-surface/90 xl:px-3 text-xs font-medium text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-all whitespace-nowrap shrink-0"
+            aria-label={`Switch to ${theme === 'dark' ? 'Paper light' : 'Ink dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'Paper light' : 'Ink dark'} mode`}
+            className="inline-flex h-9 w-9 xl:w-auto items-center justify-center gap-1.5 border border-rule dark:border-dark-border bg-white dark:bg-dark-surface xl:px-3 font-mono text-[11px] uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap shrink-0"
           >
             {theme === 'dark' ? (
               <>
-                <Sun className="h-3.5 w-3.5 text-copper-dark" aria-hidden="true" />
-                <span className="hidden xl:inline">Light</span>
+                <Sun className="h-3.5 w-3.5 text-[#d6a840]" aria-hidden="true" />
+                <span className="hidden xl:inline">Paper</span>
               </>
             ) : (
               <>
-                <Moon className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-                <span className="hidden xl:inline">Dark</span>
+                <Moon className="h-3.5 w-3.5 text-[#7a5810]" aria-hidden="true" />
+                <span className="hidden xl:inline">Ink</span>
               </>
             )}
           </button>
@@ -213,10 +207,10 @@ export default function Header({
               e.preventDefault();
               handleLink('/contact');
             }}
-            className={`group hidden md:inline-flex items-center justify-center gap-1.5 rounded-full px-4 lg:px-5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+            className={`group hidden md:inline-flex h-9 items-center justify-center gap-1.5 px-4 font-mono text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors ${
               currentRoute === 'contact'
-                ? 'bg-teal dark:bg-teal-dark text-white dark:text-dark-bg shadow-md shadow-teal/25'
-                : 'bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal text-white dark:text-dark-bg dark:hover:text-white shadow-sm shadow-teal/20 hover:shadow-md hover:shadow-teal/30 hover:-translate-y-0.5'
+                ? 'bg-[#5e430b] text-[#f6f5f1] dark:bg-[#e2ba5c] dark:text-[#111315]'
+                : 'bg-[#7a5810] hover:bg-[#5e430b] text-[#f6f5f1] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] dark:text-[#111315]'
             }`}
           >
             <span>Contact</span>
@@ -231,7 +225,7 @@ export default function Header({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule dark:border-dark-border text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
+            className="md:hidden inline-flex h-9 w-9 items-center justify-center border border-rule dark:border-dark-border text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -252,8 +246,8 @@ export default function Header({
                     e.preventDefault();
                     handleLink(item.path);
                   }}
-                  className={`flex min-h-[44px] items-center justify-between border-b border-rule dark:border-dark-border py-2 text-base font-medium ${
-                    active ? 'text-teal dark:text-teal-dark' : ''
+                  className={`flex min-h-[44px] items-center justify-between border-b border-rule dark:border-dark-border py-2 font-mono text-sm uppercase tracking-wider ${
+                    active ? 'text-teal dark:text-teal-dark font-semibold' : ''
                   }`}
                 >
                   <span>{item.label}</span>
@@ -271,7 +265,7 @@ export default function Header({
                     e.preventDefault();
                     handleLink(sec.path);
                   }}
-                  className="py-2 text-sm text-slate-copy dark:text-dark-text/75 hover:text-ink dark:hover:text-dark-text"
+                  className="py-2 font-mono text-xs uppercase tracking-wider text-slate-copy dark:text-dark-text/75 hover:text-ink dark:hover:text-dark-text"
                 >
                   {sec.label}
                 </a>
@@ -285,7 +279,7 @@ export default function Header({
                   e.preventDefault();
                   handleLink('/contact');
                 }}
-                className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-teal dark:bg-teal-dark px-5 py-3 text-sm font-semibold text-white dark:text-dark-bg hover:bg-teal-hover transition-colors"
+                className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#7a5810] dark:bg-[#d6a840] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315]"
               >
                 <span>Contact</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -294,18 +288,18 @@ export default function Header({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rule dark:border-dark-border px-4 py-2 text-xs font-mono text-ink dark:text-dark-text"
+                aria-label={`Switch to ${theme === 'dark' ? 'Paper light' : 'Ink dark'} mode`}
+                className="inline-flex min-h-[44px] items-center gap-2 border border-rule dark:border-dark-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink dark:text-dark-text"
               >
                 {theme === 'dark' ? (
                   <>
-                    <Sun className="h-4 w-4 text-copper-dark" aria-hidden="true" />
-                    <span>Light</span>
+                    <Sun className="h-4 w-4 text-[#d6a840]" aria-hidden="true" />
+                    <span>Paper</span>
                   </>
                 ) : (
                   <>
-                    <Moon className="h-4 w-4 text-teal" aria-hidden="true" />
-                    <span>Dark</span>
+                    <Moon className="h-4 w-4 text-[#7a5810]" aria-hidden="true" />
+                    <span>Ink</span>
                   </>
                 )}
               </button>

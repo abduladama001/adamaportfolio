@@ -1,7 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
+  Check,
   FileText,
   Github,
   Mail,
@@ -23,46 +23,87 @@ export default function GatewayView({
   onNavigate,
 }: GatewayViewProps) {
   return (
-    <div className="relative bg-paper dark:bg-dark-bg text-ink dark:text-dark-text min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden">
-      {/* Ambient subtle accents matching inner views */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal/10 blur-3xl dark:bg-teal/15"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-copper/10 blur-3xl dark:bg-copper-dark/10"
-      />
-
-      <section className="relative mx-auto w-full max-w-[1200px] px-5 py-10 sm:px-8 sm:py-14">
-        <Reveal yOffset={12}>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="font-mono text-xs font-semibold tracking-wide text-teal dark:text-teal-dark">
-                {SITE_INFO.fullName} · AFIT Kaduna, B.Sc. Computer Science (2025)
+    <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text min-h-[calc(100vh-4rem)] flex flex-col justify-center">
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16">
+        {/* Brand Manual Hero Split */}
+        <Reveal yOffset={10}>
+          <div className="grid grid-cols-1 gap-10 border-b border-rule dark:border-dark-border pb-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+                {SITE_INFO.primaryIdentity} · AFIT Kaduna (2025)
               </p>
-              <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[1.05] tracking-tight">
-                I understand how software works, and how to explain it clearly.
+              <h1 className="mt-4 font-display text-5xl sm:text-7xl lg:text-[84px] font-bold leading-[0.94] tracking-[-0.055em]">
+                Think clearly.
+                <br />
+                Build <span className="text-teal dark:text-teal-dark">deliberately.</span>
               </h1>
+              <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-copy dark:text-dark-text/80">
+                {SITE_INFO.supportingLine} A backend-focused Computer Science graduate shipping
+                PostgreSQL/FastAPI systems, React interfaces, and technical documentation from the
+                code out.
+              </p>
             </div>
-            <p className="max-w-md text-sm sm:text-base leading-relaxed text-slate-copy dark:text-dark-text/80">
-              I work across two disciplines: Python, FastAPI, PostgreSQL, and React engineering, and
-              technical & research writing built from the code out. Choose a track below, or switch
-              anytime from the top bar.
-            </p>
+
+            <div className="lg:col-span-5 border-t border-rule dark:border-dark-border pt-6 lg:border-t-0 lg:border-l lg:pt-2 lg:pl-8">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <div className="h-20 w-16 sm:h-24 sm:w-20 shrink-0 overflow-hidden border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-paper-deep dark:bg-dark-surface">
+                    <EditorialImage
+                      src={SITE_INFO.portraitImage}
+                      alt="Portrait of Abdulrahman Suleiman Adama"
+                      fallbackTitle={SITE_INFO.monogram}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <p className="font-display text-xl sm:text-2xl font-semibold leading-[1.15] tracking-[-0.03em]">
+                    A technical mind, presented with an editorial voice.
+                  </p>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="grid h-12 w-12 shrink-0 place-items-center bg-[#17191a] border border-rule dark:border-dark-border font-display text-lg font-bold tracking-[-0.08em] text-[#eae7df]"
+                >
+                  <span>
+                    {SITE_INFO.monogram}
+                    <span className="text-[#d6a840]">.</span>
+                  </span>
+                </div>
+              </div>
+
+              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 font-mono text-xs">
+                <dt className="uppercase tracking-wider text-slate-copy dark:text-dark-text/60">
+                  Name
+                </dt>
+                <dd className="font-medium text-ink dark:text-dark-text">
+                  {SITE_INFO.fullName} · {SITE_INFO.handle}
+                </dd>
+                <dt className="uppercase tracking-wider text-slate-copy dark:text-dark-text/60">
+                  Focus
+                </dt>
+                <dd className="font-medium text-ink dark:text-dark-text">
+                  Systems, Interfaces, Technical Writing
+                </dd>
+                <dt className="uppercase tracking-wider text-slate-copy dark:text-dark-text/60">
+                  Status
+                </dt>
+                <dd className="font-medium text-teal dark:text-teal-dark">
+                  {SITE_INFO.availability}
+                </dd>
+              </dl>
+            </div>
           </div>
         </Reveal>
 
-        {/* Two Bold Equal-Height Portfolio Track Cards */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-          {/* Track 1: Writing & Research */}
-          <Reveal delay={0.06} className="h-full">
-            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface shadow-sm hover:-translate-y-1.5 hover:border-teal/60 dark:hover:border-teal-dark/60 hover:shadow-2xl hover:shadow-teal/10 transition-all duration-300">
+        {/* Two Equal-Height Swiss Editorial Portfolio Panels */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+          {/* Track 1: Writing, Research & Documentation */}
+          <Reveal delay={0.05} className="h-full">
+            <article className="group flex h-full flex-col border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface transition-colors hover:border-teal dark:hover:border-teal-dark">
               <button
                 type="button"
                 onClick={() => onSelectPortfolio('writing', '/writer')}
                 aria-label="Open Writing, Research and Documentation portfolio"
-                className="relative h-44 sm:h-48 w-full overflow-hidden border-b border-rule/80 dark:border-dark-border bg-paper-deep dark:bg-dark-bg text-left"
+                className="relative h-48 w-full overflow-hidden border-b border-rule dark:border-dark-border bg-paper-deep dark:bg-dark-bg text-left"
               >
                 <EditorialImage
                   src={SITE_INFO.heroImage}
@@ -75,17 +116,17 @@ export default function GatewayView({
 
               <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
                       <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Writing · Research · Editorial</span>
+                      <span>01 / Writing · Research · Docs</span>
                     </span>
-                    <span className="font-mono text-slate-copy dark:text-dark-text/70">
+                    <span className="text-slate-copy dark:text-dark-text/70">
                       6 case studies · 10 samples
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                  <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-[-0.035em]">
                     Technical, Research & Content Writing
                   </h2>
 
@@ -96,21 +137,21 @@ export default function GatewayView({
 
                   <ul className="mt-5 space-y-2.5 text-sm text-ink/90 dark:text-dark-text/85">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2
+                      <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
-                      <span>API references, READMEs & Windows developer setup guides</span>
+                      <span>API references, READMEs & environment troubleshooting guides</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2
+                      <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
                       <span>Master’s research proposals, literature syntheses & UX microcopy</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2
+                      <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
@@ -119,13 +160,13 @@ export default function GatewayView({
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-rule/80 dark:border-dark-border pt-5">
+                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-rule dark:border-dark-border pt-5">
                   <button
                     type="button"
                     onClick={() => onSelectPortfolio('writing', '/writer')}
-                    className="group/btn flex-1 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-6 py-3 text-sm font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-md shadow-teal/20 transition-all whitespace-nowrap"
+                    className="group/btn flex-1 inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
                   >
-                    <span>Open Writing Portfolio</span>
+                    <span>Open Writing Side</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
                       aria-hidden="true"
@@ -135,7 +176,7 @@ export default function GatewayView({
                   <button
                     type="button"
                     onClick={() => onSelectPortfolio('writing', '/writer/resume')}
-                    className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg px-4 py-3 text-xs font-semibold text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-[46px] items-center gap-1.5 border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
                   >
                     <FileText className="h-3.5 w-3.5 text-teal dark:text-teal-dark" aria-hidden="true" />
                     <span>Writing CV</span>
@@ -146,13 +187,13 @@ export default function GatewayView({
           </Reveal>
 
           {/* Track 2: Software Engineering & Full-Stack Dev */}
-          <Reveal delay={0.12} className="h-full">
-            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface shadow-sm hover:-translate-y-1.5 hover:border-copper/60 dark:hover:border-copper-dark/60 hover:shadow-2xl hover:shadow-copper/10 transition-all duration-300">
+          <Reveal delay={0.1} className="h-full">
+            <article className="group flex h-full flex-col border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface transition-colors hover:border-teal dark:hover:border-teal-dark">
               <button
                 type="button"
                 onClick={() => onSelectPortfolio('developer', '/dev')}
                 aria-label="Open Software Engineering and Full-Stack Developer portfolio"
-                className="relative h-44 sm:h-48 w-full overflow-hidden border-b border-rule/80 dark:border-dark-border text-left"
+                className="relative h-48 w-full overflow-hidden border-b border-rule dark:border-dark-border text-left"
               >
                 <ProjectArtwork
                   slug="cotally"
@@ -162,17 +203,17 @@ export default function GatewayView({
 
               <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-copper dark:text-copper-dark">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-teal dark:text-teal-dark">
                       <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Python · FastAPI · React · TypeScript</span>
+                      <span>02 / Python · FastAPI · React</span>
                     </span>
-                    <span className="font-mono text-slate-copy dark:text-dark-text/70">
+                    <span className="text-slate-copy dark:text-dark-text/70">
                       5 built · 6 live deployments
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                  <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-[-0.035em]">
                     Junior Backend & Full-Stack Engineering
                   </h2>
 
@@ -183,22 +224,22 @@ export default function GatewayView({
 
                   <ul className="mt-5 space-y-2.5 text-sm text-ink/90 dark:text-dark-text/85">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-copper dark:text-copper-dark"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
                       <span>97 endpoints & 86 automated tests built in CoTally (FastAPI)</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-copper dark:text-copper-dark"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
                       <span>Role-isolated portals for Amaliya HMS, Stockwell & Vibely Tickets</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-copper dark:text-copper-dark"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-teal dark:text-teal-dark"
                         aria-hidden="true"
                       />
                       <span>Live Vercel apps & previews of waste360.ng and masatreat.ng</span>
@@ -206,13 +247,13 @@ export default function GatewayView({
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-rule/80 dark:border-dark-border pt-5">
+                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-rule dark:border-dark-border pt-5">
                   <button
                     type="button"
                     onClick={() => onSelectPortfolio('developer', '/dev')}
-                    className="group/btn flex-1 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-copper hover:bg-[#C2410C] dark:bg-copper-dark dark:hover:bg-copper px-6 py-3 text-sm font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-md shadow-copper/20 transition-all whitespace-nowrap"
+                    className="group/btn flex-1 inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors whitespace-nowrap"
                   >
-                    <span>Open Developer Portfolio</span>
+                    <span>Open Developer Side</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
                       aria-hidden="true"
@@ -222,13 +263,10 @@ export default function GatewayView({
                   <button
                     type="button"
                     onClick={() => onSelectPortfolio('developer', '/dev/resume')}
-                    className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg px-4 py-3 text-xs font-semibold text-ink dark:text-dark-text hover:border-copper dark:hover:border-copper-dark transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-[46px] items-center gap-1.5 border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:text-dark-text hover:border-teal dark:hover:border-teal-dark transition-colors whitespace-nowrap"
                   >
-                    <FileText
-                      className="h-3.5 w-3.5 text-copper dark:text-copper-dark"
-                      aria-hidden="true"
-                    />
-                    <span>Developer CV</span>
+                    <FileText className="h-3.5 w-3.5 text-teal dark:text-teal-dark" aria-hidden="true" />
+                    <span>Dev CV</span>
                   </button>
                 </div>
               </div>
@@ -236,47 +274,56 @@ export default function GatewayView({
           </Reveal>
         </div>
 
-        {/* Clean Unboxed Shared Credentials Strip */}
-        <Reveal delay={0.18}>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule dark:border-dark-border pt-5 text-xs text-slate-copy dark:text-dark-text/70">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="font-mono font-semibold text-ink dark:text-dark-text">
-                Shared links:
-              </span>
+        {/* Shared Credentials Strip */}
+        <Reveal delay={0.14}>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule dark:border-dark-border pt-5 font-mono text-xs uppercase tracking-wider text-slate-copy dark:text-dark-text/70">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="font-semibold text-teal dark:text-teal-dark">Index:</span>
               <button
                 type="button"
                 onClick={() => onNavigate('/about')}
-                className="hover:text-teal dark:hover:text-teal-dark font-medium transition-colors"
+                className="hover:text-teal dark:hover:text-teal-dark transition-colors"
               >
-                About & Background
+                About
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/skills')}
-                className="hover:text-teal dark:hover:text-teal-dark font-medium transition-colors"
+                className="hover:text-teal dark:hover:text-teal-dark transition-colors"
               >
-                Skills Inventory
+                Skills
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center gap-1 hover:text-teal dark:hover:text-teal-dark font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-teal dark:hover:text-teal-dark transition-colors"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Direct contact</span>
+                <span>Contact</span>
               </button>
             </div>
 
-            <a
-              href={SITE_INFO.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono font-semibold text-ink dark:text-dark-text hover:text-teal dark:hover:text-teal-dark transition-colors"
-            >
-              <Github className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>github.com/abduladama001</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href={SITE_INFO.substackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-ink dark:text-dark-text hover:text-teal dark:hover:text-teal-dark transition-colors"
+              >
+                <span>Substack</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE_INFO.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-ink dark:text-dark-text hover:text-teal dark:hover:text-teal-dark transition-colors"
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </Reveal>
       </section>

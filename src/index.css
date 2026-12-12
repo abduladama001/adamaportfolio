@@ -2,26 +2,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #f8fafc;
-  --color-paper-deep: #eef2f8;
-  --color-ink: #0f172a;
-  --color-ink-soft: #1e293b;
-  --color-slate-copy: #475569;
-  --color-rule: #dbe3ef;
-  --color-teal: #0f766e;
-  --color-teal-hover: #0d5e58;
-  --color-teal-dark: #2dd4bf;
-  --color-copper: #ea580c;
-  --color-copper-dark: #fb923c;
-  --color-dark-bg: #090d16;
-  --color-dark-surface: #111827;
-  --color-dark-text: #f1f5f9;
-  --color-dark-border: #1e293b;
+  /* Paper (Light Mode) */
+  --color-paper: #eae7df;
+  --color-paper-deep: #dfdbd0;
+  --color-ink: #111315;
+  --color-ink-soft: #1b1e21;
+  --color-slate-copy: #4b4942;
+  --color-rule: #ccc7ba;
+
+  /* Brand Gold Accents (Deep Gold on Paper 5.3:1, Gold on Ink 8.5:1) */
+  --color-teal: #7a5810;
+  --color-teal-hover: #5e430b;
+  --color-teal-dark: #d6a840;
+  --color-copper: #7a5810;
+  --color-copper-dark: #d6a840;
+
+  /* Code-only Tokens */
+  --color-code-bg: #0b0d0e;
+  --color-code-lime: #c8e36a;
+  --color-code-red: #e8705f;
+
+  /* Ink (Default Dark Mode) */
+  --color-dark-bg: #111315;
+  --color-dark-surface: #191c1f;
+  --color-dark-surface-2: #202428;
+  --color-dark-text: #eae7df;
+  --color-dark-muted: #a3a7a9;
+  --color-dark-border: #34393c;
 }
 
 @layer base {
@@ -35,13 +47,14 @@
   }
 
   html.dark {
+    color-scheme: dark;
     background-color: var(--color-dark-bg);
     color: var(--color-dark-text);
   }
 
   body {
     margin: 0;
-    line-height: 1.65;
+    line-height: 1.6;
     overflow-x: hidden;
   }
 
@@ -51,12 +64,12 @@
   h4 {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.04em;
   }
 
   ::selection {
-    background-color: #0f766e;
-    color: #ffffff;
+    background-color: #d6a840;
+    color: #111315;
   }
 
   a:focus-visible,
@@ -64,7 +77,7 @@
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid #0f766e;
+    outline: 2px solid #7a5810;
     outline-offset: 2px;
   }
 
@@ -73,8 +86,18 @@
   html.dark input:focus-visible,
   html.dark textarea:focus-visible,
   html.dark select:focus-visible {
-    outline-color: #2dd4bf;
+    outline-color: #d6a840;
   }
+}
+
+/* Override light white cards into crisp warm ivory #f6f5f1 when in Paper mode */
+html:not(.dark) .bg-white {
+  background-color: #f6f5f1;
+}
+
+/* Muted dark text calibrated to #a3a7a9 (7.7:1 contrast on #111315 Ink) */
+html.dark .text-slate-copy {
+  color: #a3a7a9;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,7 +123,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111315 !important;
   }
 
   .print-sheet {
@@ -108,7 +131,7 @@
     box-shadow: none !important;
     padding: 0 !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111315 !important;
   }
 }
 

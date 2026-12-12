@@ -23,15 +23,17 @@ export default function EditorialImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col justify-between bg-gradient-to-br from-dark-surface via-dark-bg to-[#062e2b] p-6 text-dark-text ${className}`}
+        className={`flex flex-col justify-between bg-[#111315] border-t-2 border-t-[#d6a840] p-6 text-[#eae7df] ${className}`}
       >
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal/20 text-teal-dark">
+        <div className="inline-flex h-10 w-10 items-center justify-center border border-[#34393c] bg-[#191c1f] text-[#d6a840]">
           <BookOpen className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <p className="font-display text-2xl font-semibold leading-tight">{fallbackTitle}</p>
+          <p className="font-display text-2xl font-bold leading-tight">{fallbackTitle}</p>
           {fallbackSubtitle && (
-            <p className="mt-1 font-mono text-xs text-dark-text/70">{fallbackSubtitle}</p>
+            <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[#a3a7a9]">
+              {fallbackSubtitle}
+            </p>
           )}
         </div>
       </div>

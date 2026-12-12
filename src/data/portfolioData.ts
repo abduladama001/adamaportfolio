@@ -3,6 +3,10 @@ import caseNitdaImg from '../assets/images/case_nitda_planning_1796295277234.jpg
 import caseScriptSenseImg from '../assets/images/case_scriptsense_dev_1796295277833.jpg';
 import heroWriterImg from '../assets/images/hero_writer_editorial_1796276210804.jpg';
 import nervyNoiseImg from '../assets/images/nervy_noise_still_life_1796276210787.jpg';
+import edutraceShot from '../assets/screenshots/edutrace.png';
+import edutraceDiagnoseShot from '../assets/screenshots/edutrace-diagnose.png';
+import edutraceLearnShot from '../assets/screenshots/edutrace-learn.png';
+import edutraceProgressShot from '../assets/screenshots/edutrace-progress.png';
 import sampleMastersImg from '../assets/images/sample_masters_research_1796295277911.jpg';
 
 export type RouteId =
@@ -47,6 +51,12 @@ export interface CaseStudy {
   outcome: string;
   lessons: string;
   relatedSlugs: string[];
+  liveUrl?: string;
+  screenshots?: {
+    src: string;
+    title: string;
+    caption: string;
+  }[];
   codeSnippet?: {
     label: string;
     language: string;
@@ -168,19 +178,23 @@ export interface FaqItem {
 }
 
 export const SITE_INFO = {
-  wordmark: 'Abdul Adama',
+  wordmark: 'ABDUL',
+  monogram: 'AS',
+  handle: '@abdulrahmansuleiman',
   fullName: 'Abdulrahman Suleiman Adama',
-  primaryIdentity: 'Technology, Research & Editorial Writer',
-  developerIdentity: 'Junior Backend & Full-Stack Engineer (Python · FastAPI · PostgreSQL)',
-  supportingLine: 'Developer who writes. Writer who ships.',
+  primaryIdentity: 'Backend · Frontend · Technical Writing',
+  developerIdentity: 'Backend · Frontend · Technical Writing',
+  supportingLine: 'I build the system, design the screen, and write it down.',
+  taglineHeadline: 'Think clearly. Build deliberately.',
   location: 'Nigeria · Available remotely',
-  availability: 'Available for full-time, contract and freelance opportunities',
+  availability: 'Open to roles and freelance projects',
   email: 'shabduladama@gmail.com',
   devEmail: 'shabduladama@gmail.com',
   substackUrl: 'https://substack.com/@abdulrahmansuleiman',
   githubUrl: 'https://github.com/abduladama001',
   linkedinUrl: '',
   heroImage: heroWriterImg,
+  portraitImage: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_17.25.20_62b0f131.jpeg',
   deskImage: nervyNoiseImg,
   researchImage: sampleMastersImg,
 };
@@ -345,24 +359,47 @@ uvicorn app.main:app --reload --port 8000`,
     featured: true,
     skills: ['UX Writing', 'Product Design', 'Content', 'Information Architecture'],
     tools: ['Figma', 'Interface Copywriting', 'User Flow Mapping'],
-    image: sampleMastersImg,
-    imageAlt: 'Learning flow structure and study concept notebooks for EduTrace',
+    image: edutraceShot,
+    imageAlt: 'Live EduTrace student dashboard showing root-cause recovery path and subject readiness',
+    liveUrl: 'https://edutraceapp.vercel.app/',
+    screenshots: [
+      {
+        src: edutraceShot,
+        title: 'Student Dashboard',
+        caption: 'Plain-language status cards replacing intimidating red error totals with an actionable recovery banner.',
+      },
+      {
+        src: edutraceLearnShot,
+        title: 'Structured Recovery Path',
+        caption: 'Four-stage learning sequence and offline download microcopy built for low-bandwidth mobile sessions.',
+      },
+      {
+        src: edutraceDiagnoseShot,
+        title: 'Confidence-Paired Diagnostic',
+        caption: 'Pre-quiz reassurance framing ("This isn’t a graded exam") and step-by-step instructions.',
+      },
+      {
+        src: edutraceProgressShot,
+        title: 'Progress & Mastery View',
+        caption: 'Concise weekly summary copy and readiness tags ("On track", "Building", "Needs focus").',
+      },
+    ],
     overview:
       'EduTrace helps students diagnose wrong quiz answers by tracing errors backward through a STEM prerequisite dependency graph rather than just marking questions wrong.',
     problem:
       'Red quiz scores discourage learners and rarely clarify which earlier concept caused the mistake.',
     contribution:
-      'Authored the interface vocabulary, diagnostic explanation prompts, onboarding copy, and recovery milestone notifications across 27 screens.',
+      'Authored the interface vocabulary, diagnostic explanation prompts, onboarding copy, and recovery milestone notifications across the 27-screen Figma system and live prototype.',
     approach:
       'Replaced punitive error phrasing with calm diagnostic statements: naming the missing foundational rule first and offering an immediate five-minute practice action.',
     deliverables: [
-      '27-screen UX copy system in Figma',
+      '27-screen UX copy system & live web prototype (edutraceapp.vercel.app)',
       'Plain-language diagnostic prompt guidelines',
       '5-stage recovery loop information architecture',
-      'Microcopy states for progress, empty screens, and milestones',
+      'Microcopy states for progress, offline library, and milestones',
     ],
     outcome:
-      'Unified product UX and educational guidance into one coherent flow ready for student usability testing.',
+      'Unified product UX and educational guidance into one live interactive web prototype ready for student usability testing.',
     lessons:
       'In EdTech interfaces, tone is pedagogy: concise wording lowers anxiety and keeps students practising.',
     relatedSlugs: ['scriptsense', 'cotally'],

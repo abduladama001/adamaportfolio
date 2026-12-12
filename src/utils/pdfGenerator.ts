@@ -81,7 +81,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
-  doc.setTextColor(15, 118, 110); // Deep Jade Teal
+  doc.setTextColor(122, 88, 16); // Deep Jade Teal
   doc.text(headline, margin, y);
   y += 5.5;
 
@@ -94,7 +94,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   doc.text(contactHeaderLine, margin, y);
   y += 4;
 
-  doc.setDrawColor(219, 227, 239);
+  doc.setDrawColor(204, 199, 186);
   doc.setLineWidth(0.4);
   doc.line(margin, y, pageWidth - margin, y);
   y += 6;
@@ -110,7 +110,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   // Experience
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.setTextColor(15, 118, 110);
+  doc.setTextColor(122, 88, 16);
   doc.text('EXPERIENCE', margin, y);
   y += 5.5;
 
@@ -142,7 +142,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   y = ensureSpace(doc, y, 24);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.setTextColor(15, 118, 110);
+  doc.setTextColor(122, 88, 16);
   doc.text('CORE SKILLS', margin, y);
   y += 5.5;
 
@@ -175,7 +175,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   y = ensureSpace(doc, y, 24);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.setTextColor(15, 118, 110);
+  doc.setTextColor(122, 88, 16);
   doc.text('SELECTED PROJECTS', margin, y);
   y += 5.5;
 
@@ -195,7 +195,7 @@ export function downloadResumePdf(mode: PdfResumeMode) {
   y = ensureSpace(doc, y, 18);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.setTextColor(15, 118, 110);
+  doc.setTextColor(122, 88, 16);
   doc.text('EDUCATION & LANGUAGES', margin, y);
   y += 5.5;
 
@@ -245,7 +245,7 @@ export function downloadProposalSamplePdf() {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  doc.setTextColor(15, 118, 110);
+  doc.setTextColor(122, 88, 16);
   doc.text('PORTFOLIO WRITING SAMPLE  ·  MASTER’S RESEARCH & PROPOSAL WRITING', margin, y);
   y += 7;
 
@@ -262,7 +262,7 @@ export function downloadProposalSamplePdf() {
   doc.text(`Prepared by ${SITE_INFO.fullName}  |  ${SITE_INFO.email}`, margin, y);
   y += 5;
 
-  doc.setDrawColor(219, 227, 239);
+  doc.setDrawColor(204, 199, 186);
   doc.line(margin, y, pageWidth - margin, y);
   y += 7;
 
@@ -270,7 +270,7 @@ export function downloadProposalSamplePdf() {
     y = ensureSpace(doc, y, 18);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(15, 118, 110);
+    doc.setTextColor(122, 88, 16);
     doc.text(heading, margin, y);
     y += 5;
 
@@ -299,7 +299,7 @@ export function downloadProposalSamplePdf() {
 
   if (litReview) {
     y += 2;
-    doc.setDrawColor(219, 227, 239);
+    doc.setDrawColor(204, 199, 186);
     doc.line(margin, y, pageWidth - margin, y);
     y += 8;
     addBlock('COMPANION EXCERPT: LITERATURE SYNTHESIS STRUCTURE', litReview.title);

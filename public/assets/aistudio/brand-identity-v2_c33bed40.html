@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdul Brand System</title>
+<meta name="claude:search" content="A brand guide for a developer's TikTok, Instagram and X pages in a dark Swiss editorial style with a gold accent. It sets the wordmark, palette with contrast ratios, a type scale for 1080-pixel slides, TikTok safe zones, post anatomy, a template for every content series, the call-to-action system, profile assets and production rules. Like a studio brand book or style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE the person's own Swiss editorial brand book, corrected: precise, dark, one warm accent
+   IDEA a printed brand manual: numbered sections, rules, specimens at true proportion
+   PICTURE real post templates drawn to 1080px proportions, plus a TikTok safe-zone overlay
+   COLOUR ink #111315, slate, paper #EAE7DF, gold #D6A840 as the single accent, lime for code only
+   TYPE Space Grotesk display, Inter body, IBM Plex Mono labels and code
+   LAYOUT sticky nav; section head left, content right; templates two-up on laptop, one-up on phone */
+:root{color-scheme:dark;--bg:#111315;--panel:#191c1f;--panel2:#202428;--paper:#eae7df;--white:#f6f5f1;--muted:#a3a7a9;--line:#34393c;--gold:#d6a840;--deep:#7a5810;--lime:#c8e36a;--err:#e8705f;--code:#0b0d0e;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Inter",system-ui,sans-serif;--display:"Space Grotesk","Inter",sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--white);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 max(28px,4vw)}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:#111315f0;border-bottom:1px solid var(--line)}
+.nav{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:13px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.nav strong{font:700 16px var(--display);letter-spacing:-.03em;text-transform:none}.nav strong i{font-style:normal;color:var(--gold)}
+.navlinks{display:flex;gap:18px;color:var(--muted);overflow-x:auto;white-space:nowrap}.navlinks a:hover{color:var(--white)}
+.navlinks a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:820px){.nav>span{display:none}}
+</style>
+<header><div class="shell nav"><strong>ABDUL<i>.</i> Brand system</strong><nav class="navlinks"><a href="#identity">Identity</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#grid">Grid</a><a href="#templates">Templates</a><a href="#series">Series</a><a href="#cta">CTA</a><a href="#profile">Profile</a><a href="#rules">Rules</a></nav><span>v2 · Dec 2026</span></div></header>
+
+<style>
+.hero{padding:clamp(56px,8vw,92px) 0 clamp(48px,6vw,72px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:50px;align-items:end}
+.eyebrow,.no{font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+h1{font:700 clamp(48px,8vw,104px)/.92 var(--display);letter-spacing:-.06em;margin:20px 0 22px}
+h1 span{color:var(--gold)}.hero p{max-width:500px;color:var(--muted);font-size:17px}
+.hero-side{border-left:1px solid var(--line);padding:8px 0 8px 26px}.hero-side .st{font:600 clamp(22px,3vw,34px)/1.12 var(--display);letter-spacing:-.03em}
+.meta{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font:13px var(--mono);color:var(--muted)}.meta b{color:var(--white);font-weight:500}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}}
+</style>
+<main class="shell">
+<div class="hero"><div><div class="eyebrow">Personal developer brand · Swiss editorial · gold</div><h1>Think clearly.<br>Build <span>deliberately.</span></h1><p>A dark editorial identity for a backend developer who ships the whole product and writes it down. Version 2 replaces vermilion with gold, sizes everything for 1080px slides, respects TikTok's overlay and puts your portfolio on every post.</p></div>
+<div class="hero-side"><div class="st">A technical mind, presented with an editorial voice.</div><div class="meta"><span>Name</span><b>Abdul · @abdulrahmansuleiman</b><span>Accent</span><b>Gold, one per graphic</b><span>Mood</span><b>Precise, human, warm</b><span>Formats</span><b>4:5 carousels, 9:16 TikTok</b><span>Launch</span><b>Mon 4 Jan 2027</b></div></div></div>
+
+<style>
+section{padding:clamp(48px,6vw,76px) 0;border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;margin-bottom:32px}
+.sh h2{font:600 clamp(28px,4vw,46px)/1.02 var(--display);letter-spacing:-.045em}.sh p{color:var(--muted);max-width:640px;margin-top:12px;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:24px}
+.pl{font:13px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.pill{display:inline-block;border:1px solid var(--line);padding:6px 10px;font:13px var(--mono);color:var(--muted);margin:6px 6px 0 0}
+@media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr);gap:8px}.two,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.wm-box{background:var(--paper);color:#17191a;min-height:240px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.wm{font:700 clamp(56px,9vw,104px)/.82 var(--display);letter-spacing:-.07em}.wm i{font-style:normal;color:var(--deep)}
+.wm small{display:block;font:500 13px var(--mono);letter-spacing:.06em;margin-top:14px}
+.mk{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono);text-transform:uppercase}
+.sym{width:64px;height:64px;background:#17191a;color:var(--paper);display:grid;place-items:center;font:700 28px var(--display);letter-spacing:-.08em}.sym i{font-style:normal;color:var(--gold)}
+.lockups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.lk{background:var(--panel2);padding:16px;display:grid;place-items:center;min-height:96px;text-align:center}
+.lk .a{font:700 30px var(--display);letter-spacing:-.06em}.lk .a i{font-style:normal;color:var(--gold)}
+.lk .b{font:500 13px var(--mono);letter-spacing:.04em}
+.lk span{display:block;font:13px var(--mono);color:var(--muted);margin-top:6px}
+</style>
+<section id="identity"><div class="sh"><div class="no">01 / Core identity</div><div><h2>Your name is the brand.</h2><p>"ABDUL." with a gold full stop is the wordmark: short enough for an avatar, a footer and a TikTok watermark. The full handle appears in every footer so people can find you after a repost.</p></div></div>
+<div class="two"><div class="panel"><div class="pl">Primary wordmark</div><div class="wm-box"><div class="wm">ABDUL<i>.</i><small>BACKEND · FRONTEND · TECHNICAL WRITING</small></div><div class="mk"><span>Systems / interfaces / docs</span><div class="sym">AS<i>.</i></div></div></div>
+<div class="lockups"><div class="lk"><div><div class="a">ABDUL<i>.</i></div><span>Primary</span></div></div><div class="lk"><div><div class="a">AS<i>.</i></div><span>Monogram</span></div></div><div class="lk"><div><div class="b">@ABDULRAHMANSULEIMAN</div><span>Footer handle</span></div></div></div>
+<p class="note">Clear space around the wordmark equals the height of the full stop. On paper, the full stop is deep gold #7A5810, never bright gold.</p></div>
+<div class="panel"><div class="pl">Verbal identity</div><div style="font:700 clamp(28px,3.2vw,38px)/1 var(--display);letter-spacing:-.05em;margin:12px 0 18px">I build the system,<br>design the screen,<br><span style="color:var(--gold)">and write it down.</span></div><p style="color:var(--muted);max-width:420px">Positioning: a backend-focused developer who ships the whole product. You explain technical ideas plainly, show real builds and write the documents around them.</p>
+<div style="height:1px;background:var(--line);margin:18px 0"></div><div class="no">Voice</div><div><span class="pill">Clear</span><span class="pill">Curious</span><span class="pill">Direct</span><span class="pill">Warm</span><span class="pill">Technically grounded</span></div>
+<p class="note">Write like you explain to a smart friend. Short sentences, real examples, no hype words, no "simply" or "just".</p></div></div>
+</section>
+
+<style>
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw{min-height:120px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:13px/1.4 var(--mono);color:#111315}
+.sw.d{color:#f6f5f1;outline:1px solid var(--line)}.sw b{font-weight:600}.sw span{opacity:.85}
+.mix{display:flex;height:40px;margin-top:16px;border:1px solid var(--line)}.mix div{display:grid;place-items:center;font:13px var(--mono);color:#111315;white-space:nowrap;overflow:hidden}
+.pairs{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}.pairs td,.pairs th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.pairs th{font:500 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.pairs td.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.dot{display:inline-grid;place-items:center;width:44px;height:28px;font:600 14px var(--display);margin-right:10px;vertical-align:middle}
+.ok{color:var(--lime)}.no-go{color:var(--err)}
+@media(max-width:820px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="colour"><div class="sh"><div class="no">02 / Colour</div><div><h2>Ink, paper and one line of gold.</h2><p>Near-black carries most posts. Paper is for nuggets and writing posts. Gold marks the one thing that matters on each graphic. Lime and red live only inside code blocks, where they mean correct and wrong.</p></div></div>
+<div class="panel"><div class="pl">Palette</div><div class="palette">
+<div class="sw d" style="background:#111315"><b>Ink</b><span>#111315 · main canvas</span></div>
+<div class="sw d" style="background:#1b1e21"><b>Slate</b><span>#1B1E21 · inside slides, cards</span></div>
+<div class="sw" style="background:#eae7df"><b>Paper</b><span>#EAE7DF · nuggets, writing</span></div>
+<div class="sw" style="background:#d6a840"><b>Gold</b><span>#D6A840 · the accent</span></div>
+<div class="sw d" style="background:#7a5810"><b>Deep gold</b><span>#7A5810 · gold on paper</span></div>
+<div class="sw d" style="background:#0b0d0e"><b>Code</b><span>#0B0D0E · code blocks</span></div>
+<div class="sw" style="background:#c8e36a"><b>Code lime</b><span>#C8E36A · correct, keywords</span></div>
+<div class="sw" style="background:#e8705f"><b>Code red</b><span>#E8705F · the mistake</span></div></div>
+<div class="mix" aria-label="Colour proportions"><div style="width:60%;background:#2a2e31;color:#f6f5f1">Ink and slate 60%</div><div style="width:25%;background:#eae7df">Paper 25%</div><div style="width:10%;background:#d6a840">Gold 10%</div><div style="width:5%;background:#c8e36a" title="Code colours 5%">5%</div></div>
+<p class="note">Rough share of colour across a week of posts. Gold stays small: a word, a number, a rule, a button.</p></div>
+<div class="panel" style="margin-top:14px;overflow-x:auto"><div class="pl">Approved pairings · contrast ratio (4.5 is the minimum for text)</div>
+<table class="pairs"><thead><tr><th>Text on background</th><th>Use for</th><th style="text-align:right">Ratio</th></tr></thead><tbody>
+<tr><td><span class="dot" style="background:#111315;color:#eae7df;outline:1px solid var(--line)">Aa</span>Paper on ink</td><td>Headlines, body</td><td class="r ok">15.1 : 1</td></tr>
+<tr><td><span class="dot" style="background:#111315;color:#d6a840;outline:1px solid var(--line)">Aa</span>Gold on ink</td><td>Key words, kickers, index numbers</td><td class="r ok">8.5 : 1</td></tr>
+<tr><td><span class="dot" style="background:#111315;color:#a3a7a9;outline:1px solid var(--line)">Aa</span>Muted #A3A7A9 on ink</td><td>Labels, footers</td><td class="r ok">7.7 : 1</td></tr>
+<tr><td><span class="dot" style="background:#d6a840;color:#111315">Aa</span>Ink on gold</td><td>Opinion cards, CTA buttons</td><td class="r ok">8.5 : 1</td></tr>
+<tr><td><span class="dot" style="background:#eae7df;color:#7a5810">Aa</span>Deep gold on paper</td><td>Kickers on nuggets and writing posts</td><td class="r ok">5.3 : 1</td></tr>
+<tr><td><span class="dot" style="background:#0b0d0e;color:#e8705f">Aa</span>Code red on code</td><td>Wrong lines only</td><td class="r ok">6.4 : 1</td></tr>
+<tr><td><span class="dot" style="background:#eae7df;color:#d6a840">Aa</span>Gold on paper</td><td>Never for text</td><td class="r no-go">1.8 : 1</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.tsc{width:100%;border-collapse:collapse;font-size:15px}.tsc td,.tsc th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.tsc th{font:500 13px var(--mono);color:var(--muted);text-transform:uppercase}.tsc td.n{font-family:var(--mono);white-space:nowrap;color:var(--gold)}
+.spec{padding:16px 0;border-bottom:1px solid var(--line)}.spec:last-child{border:0}.spec .r{font:13px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+</style>
+<section id="type"><div class="sh"><div class="no">03 / Typography</div><div><h2>Sized for a phone, not a web page.</h2><p>Every size below is in pixels on a 1080px-wide slide. A 28px label shows at about 10px on a phone, so nothing goes smaller. Slides use two families: Space Grotesk for words, IBM Plex Mono for labels and code. Inter is for your portfolio and long captions.</p></div></div>
+<div class="two"><div class="panel"><div class="pl">Families</div>
+<div class="spec"><div class="r">Display · Space Grotesk 700</div><div style="font:700 44px/.95 var(--display);letter-spacing:-.05em;margin-top:8px">Make the system make sense.</div></div>
+<div class="spec"><div class="r">Labels and code · IBM Plex Mono 500</div><div style="font:500 15px/1.7 var(--mono);color:var(--lime);margin-top:8px">BACKEND BREAKDOWN / 011<br>SELECT COUNT(*) FROM users;</div></div>
+<div class="spec"><div class="r">Portfolio and captions · Inter 400</div><div style="font:16px/1.6 var(--sans);color:#c9ccca;margin-top:8px">Explain the problem before the solution. Short paragraphs, real examples.</div></div></div>
+<div class="panel" style="overflow-x:auto"><div class="pl">Type scale on a 1080 × 1350 slide</div>
+<table class="tsc"><thead><tr><th>Role</th><th>Face</th><th>Size</th></tr></thead><tbody>
+<tr><td>Cover hook</td><td>Grotesk 700, −5%</td><td class="n">96–120</td></tr>
+<tr><td>Slide headline</td><td>Grotesk 700, −4%</td><td class="n">72–88</td></tr>
+<tr><td>Big index number</td><td>Grotesk 700, −8%</td><td class="n">220–280</td></tr>
+<tr><td>Body</td><td>Grotesk 500</td><td class="n">36–42</td></tr>
+<tr><td>Code</td><td>Plex Mono 400</td><td class="n">30–34</td></tr>
+<tr><td>Kicker</td><td>Plex Mono 600, caps</td><td class="n">30</td></tr>
+<tr><td>Top bar, footer</td><td>Plex Mono 500, caps</td><td class="n">26–28</td></tr>
+</tbody></table><p class="note">Floor: 26px. Body up to 35 words a slide. Code up to 8 lines, 32 characters wide.</p></div></div>
+</section>
+
+<style>
+.gridwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.frame{position:relative;background:#0b0d0e;border:1px solid var(--line)}
+.frame svg{display:block;width:100%;height:auto}
+.toggle{display:flex;align-items:center;gap:10px;font:14px var(--mono);margin-top:14px;cursor:pointer;min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:var(--gold)}
+.legend{display:grid;gap:8px;margin-top:10px;font-size:15px;color:var(--muted)}.legend b{color:var(--white);font-weight:500}
+@media(max-width:820px){.gridwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="grid"><div class="sh"><div class="no">04 / Grid and safe zones</div><div><h2>Keep the footer out of TikTok's way.</h2><p>TikTok lays its caption, username and buttons over the bottom and right of every post. Instagram crops the grid preview to 3:4. Build each slide so nothing important sits in those areas.</p></div></div>
+<div class="gridwrap">
+<div class="panel"><div class="pl">Instagram and X · 1080 × 1350</div><div class="frame"><svg viewBox="0 0 1080 1350" role="img" aria-label="4:5 slide grid with 80px margins, 12 columns and thin side strips trimmed by the 3:4 grid preview">
+<rect width="1080" height="1350" fill="#111315"/>
+<g id="cols"></g>
+<rect x="80" y="80" width="920" height="1190" fill="none" stroke="#d6a840" stroke-width="3" stroke-dasharray="14 10"/>
+<rect x="0" y="0" width="34" height="1350" fill="#e8705f" opacity=".35"/><rect x="1046" y="0" width="34" height="1350" fill="#e8705f" opacity=".35"/>
+<text x="100" y="1318" fill="#a3a7a9" font-family="IBM Plex Mono, monospace" font-size="28">Grid preview (3:4) trims ~34px each side</text>
+<text x="110" y="200" fill="#d6a840" font-family="IBM Plex Mono, monospace" font-size="32">80px margin · 12 columns · 24px gutter</text>
+</svg></div>
+<div class="legend"><span><b>Margins:</b> 80px all round. Top bar at 80px, footer ends at 1270px.</span><span><b>Grid preview:</b> Instagram's 3:4 profile grid trims about 34px from each side; the 80px margin already keeps text clear of it.</span></div></div>
+<div class="panel"><div class="pl">TikTok · 1080 × 1920</div><div class="frame"><svg id="tt" viewBox="0 0 1080 1920" role="img" aria-label="9:16 TikTok slide with overlay zones at the top, bottom and right">
+<rect width="1080" height="1920" fill="#111315"/>
+<g font-family="Space Grotesk, sans-serif" fill="#eae7df">
+<text x="80" y="260" fill="#a3a7a9" font-family="IBM Plex Mono, monospace" font-size="28">BACKEND BREAKDOWN / 011     01—07</text>
+<line x1="80" y1="290" x2="940" y2="290" stroke="#a3a7a9" stroke-width="2"/>
+<text x="80" y="400" fill="#d6a840" font-family="IBM Plex Mono, monospace" font-size="30" font-weight="600">TRANSACTIONS</text>
+<text font-size="110" font-weight="700" letter-spacing="-5"><tspan x="80" y="560">Your API</tspan><tspan x="80" y="680">returned 200.</tspan><tspan x="80" y="800">The money</tspan><tspan x="80" y="920" fill="#d6a840">still</tspan><tspan x="80" y="1040" fill="#d6a840">disappeared.</tspan></text>
+<text x="80" y="1340" fill="#d6a840" font-size="300" font-weight="700" letter-spacing="-20">11</text>
+<line x1="80" y1="1420" x2="940" y2="1420" stroke="#a3a7a9" stroke-width="2"/>
+<text x="80" y="1465" fill="#a3a7a9" font-family="IBM Plex Mono, monospace" font-size="28">@ABDULRAHMANSULEIMAN</text>
+<text x="940" y="1465" text-anchor="end" fill="#d6a840" font-family="IBM Plex Mono, monospace" font-size="28">SWIPE →</text>
+</g>
+<g id="zones">
+<rect x="0" y="0" width="1080" height="160" fill="#e8705f" opacity=".28"/>
+<rect x="0" y="1500" width="1080" height="420" fill="#e8705f" opacity=".28"/>
+<rect x="940" y="160" width="140" height="1340" fill="#e8705f" opacity=".28"/>
+<g font-family="IBM Plex Mono, monospace" font-size="30" fill="#f6f5f1"><text x="40" y="100">Top bar, tabs · 160px</text><text x="40" y="1580">Caption, username, sound · 420px</text><text x="1010" y="830" transform="rotate(90 1010 830)" text-anchor="middle">Buttons · 140px</text></g>
+</g></svg></div>
+<label class="toggle"><input type="checkbox" id="zt" checked> Show TikTok overlay zones</label>
+<div class="legend"><span><b>Safe area:</b> x 80–940, y 160–1500. Zone sizes are approximate; check one test post before batch-exporting.</span><span><b>Build TikTok natively at 9:16.</b> A 4:5 slide letterboxed on TikTok puts its footer under the caption.</span></div></div>
+</div>
+</section>
+
+<style>
+.tpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cap{font:13px var(--mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.cap b{color:var(--gold);font-weight:500}
+.sl{container-type:inline-size;aspect-ratio:4/5;position:relative;overflow:hidden;background:#111315;color:#eae7df}
+.sl.slate{background:#1b1e21}.sl.paper{background:#eae7df;color:#17191a}.sl.gold{background:#d6a840;color:#111315}
+.in{position:absolute;inset:0;padding:7.4%;display:flex;flex-direction:column}
+.tb,.ft{display:flex;justify-content:space-between;gap:3cqw;font:500 2.5cqw/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#a3a7a9}
+.paper .tb,.paper .ft{color:#5e5b53}.gold .tb,.gold .ft{color:#111315}
+.tb{border-bottom:.2cqw solid currentColor;padding-bottom:1.8cqw}
+.ft{border-top:.2cqw solid currentColor;padding-top:1.8cqw;margin-top:auto}
+.ft .c{color:#d6a840}.paper .ft .c{color:#7a5810}.gold .ft .c{color:#111315;font-weight:600}
+.ki{font:600 2.8cqw var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#d6a840;margin-top:5cqw}
+.paper .ki{color:#7a5810}.gold .ki{color:#111315}
+.hk{font:700 9.6cqw/.98 var(--display);letter-spacing:-.05em;margin-top:2.4cqw}
+.hl{font:700 7.4cqw/1 var(--display);letter-spacing:-.04em;margin-top:2.4cqw}
+.hk em,.hl em{font-style:normal;color:#d6a840}.paper .hl em{color:#7a5810}
+.bd{font:500 3.5cqw/1.35 var(--display);margin-top:2.6cqw;opacity:.85;max-width:84%}
+.big{font:700 24cqw/.8 var(--display);letter-spacing:-.08em;color:#d6a840;margin-top:auto;margin-bottom:3cqw}
+.cd{background:#0b0d0e;color:#f6f5f1;font:400 3cqw/1.55 var(--mono);padding:3cqw 3.4cqw;margin-top:3cqw;white-space:pre;overflow:hidden;border-left:.9cqw solid #c8e36a}
+.cd.bad{border-left-color:#e8705f}.cd .k{color:#c8e36a}.cd .e{color:#e8705f}.cd .m{color:#a3a7a9}
+.tagline{display:inline-block;margin-top:2.4cqw;font:600 2.5cqw var(--mono);letter-spacing:.04em;text-transform:uppercase;border:.2cqw solid currentColor;padding:1cqw 1.6cqw;align-self:flex-start}
+.btn{align-self:flex-start;background:#d6a840;color:#111315;font:600 3.2cqw var(--mono);letter-spacing:.03em;text-transform:uppercase;padding:2.4cqw 3.6cqw;margin-top:4cqw}
+@media(max-width:820px){.tpl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="templates"><div class="sh"><div class="no">05 / Templates</div><div><h2>One anatomy, every post type.</h2><p>Each template keeps the same top bar (series and number, slide count), the same footer (your handle, then a swipe cue or a CTA) and the same 80px margins. Only the surface, kicker and headline change. All drawn to true 4:5 proportion; text sizes follow the scale above.</p></div></div>
+<div class="tpl">
+
+<div><div class="cap"><b>A</b> · Backend Breakdown · cover · ink</div><div class="sl"><div class="in"><div class="tb"><span>Backend Breakdown / 011</span><span>01—07</span></div><div class="ki">Transactions</div><div class="hk">Your API returned 200. The money <em>still disappeared.</em></div><div class="big">11</div><div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Swipe →</span></div></div></div></div>
+
+<div><div class="cap"><b>B</b> · Teaching slide with code · slate</div><div class="sl slate"><div class="in"><div class="tb"><span>Backend Breakdown / 011</span><span>03—07</span></div><div class="ki">The mistake</div><div class="hl">Two writes. <em>No transaction.</em></div>
+<div class="cd bad">debit(a, 500)
+credit(b, 500)   <span class="e"># crash = lost money</span></div>
+<div class="cd"><span class="k">with</span> db.begin():
+    debit(a, 500)
+    credit(b, 500)   <span class="m"># both or neither</span></div>
+<div class="ft"><span>@abdulrahmansuleiman</span><span>03</span></div></div></div></div>
+
+<div><div class="cap"><b>C</b> · Daily Nugget · paper · noon</div><div class="sl paper"><div class="in"><div class="tb"><span>Daily Nugget / 002</span><span>Tuesday · SQL</span></div><div class="ki">One small idea</div><div class="hl">COUNT(*) counts rows. COUNT(email) <em>skips NULLs.</em></div>
+<div class="cd">SELECT COUNT(*), COUNT(email)
+FROM users;   <span class="m">-- 120 | 97</span></div>
+<div class="big" style="color:#17191a;font-size:15cqw">NOTE<span style="color:#7a5810">.</span></div><div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Tip every day →</span></div></div></div></div>
+
+<div><div class="cap"><b>D</b> · Developer's Corner · gold full-bleed</div><div class="sl gold"><div class="in"><div class="tb"><span>Developer's Corner</span><span>Take / 008</span></div><div class="hk" style="margin-top:9cqw">ORMs don't make your queries efficient. You do.</div><div class="bd" style="opacity:1">Agree? Make your case in the comments.</div><div class="big" style="color:#111315;font-size:16cqw">DISCUSS.</div><div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Open thread</span></div></div></div></div>
+
+<div><div class="cap"><b>E</b> · Under the Hood · system diagram · ink</div><div class="sl"><div class="in"><div class="tb"><span>Under the Hood / 004</span><span>AjoFlow</span></div><div class="ki">Architecture</div><div class="hl">How one contribution <em>moves.</em></div>
+<svg viewBox="0 0 920 520" style="width:100%;margin-top:4cqw" aria-label="Diagram: app to API to database and queue">
+<g font-family="IBM Plex Mono, monospace" font-size="30" fill="#eae7df"><rect x="0" y="40" width="250" height="110" fill="#1b1e21" stroke="#a3a7a9" stroke-width="2"/><text x="125" y="105" text-anchor="middle">App</text>
+<rect x="335" y="40" width="250" height="110" fill="#1b1e21" stroke="#d6a840" stroke-width="4"/><text x="460" y="105" text-anchor="middle" fill="#d6a840">API</text>
+<rect x="670" y="40" width="250" height="110" fill="#1b1e21" stroke="#a3a7a9" stroke-width="2"/><text x="795" y="105" text-anchor="middle">Postgres</text>
+<rect x="335" y="330" width="250" height="110" fill="#1b1e21" stroke="#a3a7a9" stroke-width="2"/><text x="460" y="395" text-anchor="middle">Queue</text>
+<path d="M250 95h80M585 95h80M460 150v175" stroke="#d6a840" stroke-width="4" fill="none"/>
+<text x="480" y="250" font-size="26" fill="#a3a7a9">reminders</text></g></svg>
+<div class="ft"><span>@abdulrahmansuleiman</span><span>02</span></div></div></div></div>
+
+<div><div class="cap"><b>F</b> · One Problem, One Solution · split</div><div class="sl" style="background:linear-gradient(#111315 0 52%,#eae7df 52% 100%)"><div class="in"><div class="tb"><span>One Problem, One Solution / 015</span><span>01—04</span></div><div class="ki">Problem</div><div class="hl">Users can pay the same invoice <em>twice.</em></div>
+<div style="margin-top:auto;color:#17191a"><div class="ki" style="color:#7a5810;margin-top:0">Solution</div><div class="hl" style="color:#17191a">An idempotency key on every payment request.</div></div>
+<div class="ft" style="color:#5e5b53"><span>@abdulrahmansuleiman</span><span style="color:#7a5810">Code on portfolio ↗</span></div></div></div></div>
+
+<div><div class="cap"><b>G</b> · Docs Desk · Writing Wednesday · paper</div><div class="sl paper"><div class="in"><div class="tb"><span>Docs Desk / 007</span><span>Writing Wednesday</span></div><div class="ki">Error messages</div><div class="hl">Say what happened, then <em>what to do.</em></div>
+<div class="bd" style="text-decoration:line-through;text-decoration-thickness:.4cqw;color:#5e5b53;margin-top:5cqw">Something went wrong.</div>
+<div class="bd" style="font-weight:700;opacity:1;color:#17191a">We couldn't save your card. Check the expiry date and try again.</div>
+<div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Need docs written? DM me</span></div></div></div></div>
+
+<div><div class="cap"><b>H</b> · The Proposal Room · ruled paper</div><div class="sl paper" style="background:repeating-linear-gradient(#eae7df 0 6.6cqw,#d9d4c7 6.6cqw 6.8cqw)"><div class="in"><div class="tb" style="background:#eae7df"><span>The Proposal Room / 004</span><span>Writing Wednesday</span></div><div style="background:#eae7df;padding-bottom:2cqw"><div class="ki">Problem statements</div><div class="hl">The first paragraph <em>decides everything.</em></div></div>
+<ol style="margin:4cqw 0 0;padding-left:5cqw;font:500 3.5cqw/1.9 var(--display);background:#eae7df"><li>Who is affected, with a number</li><li>What it costs them today</li><li>Why now, and why you</li></ol>
+<div class="ft" style="background:#eae7df"><span>@abdulrahmansuleiman</span><span class="c">Writing a proposal? Link in bio</span></div></div></div></div>
+
+<div><div class="cap"><b>I</b> · UI Lab · extra post · slate</div><div class="sl slate"><div class="in"><div class="tb"><span>UI Lab / 002</span><span>Expense tracker</span></div><span class="tagline" style="color:#d6a840">UI build · mock data</span>
+<div style="flex:1;display:grid;place-items:center;margin:3cqw 0"><div style="width:42cqw;aspect-ratio:9/18;background:#f6f5f1;border:1.4cqw solid #0b0d0e;border-radius:5cqw;padding:3cqw;display:flex;flex-direction:column;gap:2cqw;color:#17191a;font:500 2.4cqw/1.3 var(--sans)">
+<div style="font:700 3.6cqw var(--display)">₦48,200</div><div style="color:#5e5b53">Spent this month</div>
+<div style="height:10cqw;display:flex;align-items:flex-end;gap:1.2cqw"><i style="flex:1;height:40%;background:#d9d4c7"></i><i style="flex:1;height:70%;background:#d9d4c7"></i><i style="flex:1;height:55%;background:#d9d4c7"></i><i style="flex:1;height:90%;background:#17191a"></i><i style="flex:1;height:30%;background:#d9d4c7"></i></div>
+<div style="display:flex;justify-content:space-between;border-top:.2cqw solid #d9d4c7;padding-top:1.4cqw"><span>Transport</span><b>₦6,500</b></div><div style="display:flex;justify-content:space-between"><span>Food</span><b>₦12,300</b></div>
+<div style="margin-top:auto;background:#17191a;color:#f6f5f1;text-align:center;padding:1.8cqw;border-radius:2cqw">+ Log expense</div></div></div>
+<div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Live demo in bio ↗</span></div></div></div></div>
+
+<div><div class="cap"><b>J</b> · AjoFlow series · flagship cover</div><div class="sl"><div class="in"><div class="tb"><span>AjoFlow / Part 05</span><span>01—08</span></div><div class="ki">Handling money safely</div><div class="hk">Every naira, <em>accounted for.</em></div><div class="big" style="font-size:30cqw">05<span style="color:#a3a7a9;font-size:12cqw">/10</span></div><div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Swipe →</span></div></div></div></div>
+
+<div><div class="cap"><b>K</b> · Build Log · ink with screenshot</div><div class="sl"><div class="in"><div class="tb"><span>Build Log / Day 012</span><span>Invoicing API</span></div><div class="hl" style="margin-top:5cqw">Today I fixed a bug I wrote <em>three days ago.</em></div>
+<div class="cd bad" style="margin-top:5cqw">FAILED test_partial_payment
+  expected 25000, got 24999.99</div>
+<div class="cd">PASSED test_partial_payment   <span class="k">✓</span></div>
+<div class="bd">Floats again. Moved every amount to kobo integers.</div>
+<div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Repo in bio ↗</span></div></div></div></div>
+
+<div><div class="cap"><b>L</b> · CTA · last slide of every carousel</div><div class="sl"><div class="in"><div class="tb"><span>Backend Breakdown / 011</span><span>07—07</span></div><div class="ki">That's the breakdown</div><div class="hk" style="margin-top:auto">Want the full code?</div><div class="bd">The whole project, tests included, is on my portfolio.</div><div class="btn">Portfolio ↗ link in bio</div><div class="bd" style="font-size:3cqw;margin-top:4cqw">Save this for later. New breakdown every morning at 9.</div><div class="ft"><span>@abdulrahmansuleiman</span><span class="c">Follow →</span></div></div></div></div>
+
+</div>
+<p class="note">Sample copy comes from your 180-day calendar. Amounts in the UI Lab mock are made up.</p>
+</section>
+
+<style>
+.ser{width:100%;border-collapse:collapse;font-size:15px}.ser th,.ser td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ser th{font:500 13px var(--mono);color:var(--muted);text-transform:uppercase}.ser td:first-child{font-weight:600;white-space:nowrap}
+.ser .lab{font:13px var(--mono);color:var(--gold);white-space:nowrap}
+.chip{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;outline:1px solid var(--line)}
+@media(max-width:700px){.ser thead{display:none}.ser tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.ser td{border:0;padding:3px 0;display:flex;gap:12px}.ser td::before{content:attr(data-l);color:var(--muted);min-width:6.5em;font-weight:400}}
+</style>
+<section id="series"><div class="sh"><div class="no">06 / Series system</div><div><h2>Every series has a label, a surface and a CTA.</h2><p>A follower should know which series a post belongs to from the thumbnail. The label sits top left in every post; the number counts up across the 180 days.</p></div></div>
+<div class="panel" style="overflow-x:auto"><table class="ser"><thead><tr><th>Series</th><th>Top-bar label</th><th>Surface</th><th>Visual cue</th><th>Footer CTA</th></tr></thead><tbody id="sertb"></tbody></table></div>
+</section>
+
+<style>
+.ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctac{background:var(--panel);padding:20px;border-top:2px solid var(--gold)}.ctac h3{font:600 18px var(--display);margin-bottom:8px}.ctac p{font-size:15px;color:var(--muted)}
+.ctac code{font:14px var(--mono);color:var(--white);display:block;margin-top:10px;background:var(--code);padding:10px;overflow-wrap:anywhere}
+@media(max-width:820px){.ctas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cta"><div class="sh"><div class="no">07 / Call to action</div><div><h2>Your portfolio is one swipe away, every time.</h2><p>Three layers on every post, so no one has to hunt for where to go next.</p></div></div>
+<div class="ctas">
+<div class="ctac"><h3>1 · Footer, every slide</h3><p>Handle on the left. On the cover a swipe cue; on later slides the slide number; on the last slide the series CTA in gold.</p><code>@ABDULRAHMANSULEIMAN · SWIPE →</code></div>
+<div class="ctac"><h3>2 · Last slide, every carousel</h3><p>Template L. One question, one sentence, one gold button. The button always says where to go and what's there.</p><code>PORTFOLIO ↗ LINK IN BIO</code></div>
+<div class="ctac"><h3>3 · Caption, last line</h3><p>Repeat it in words, since many people read the caption first. On X, put the portfolio URL in a reply to your own post.</p><code>Full project on my portfolio. Link in bio.</code></div>
+</div>
+<p class="note">Rotate the series lines from section 06 so the CTA matches the post: code for breakdowns, a live demo for UI Lab, a DM for writing services.</p>
+</section>
+
+<style>
+.prof{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.av{width:112px;height:112px;border-radius:50%;background:#111315;display:grid;place-items:center;font:700 46px var(--display);letter-spacing:-.08em;border:5px solid var(--gold);flex:none}.av i{font-style:normal;color:var(--gold)}
+.av.p{background:var(--paper);color:#17191a}
+.bios{display:grid;gap:10px;margin-top:20px}.bio{background:var(--panel2);padding:14px 16px}.bio .h{display:flex;justify-content:space-between;font:13px var(--mono);color:var(--muted);text-transform:uppercase}.bio p{margin-top:6px;font-size:15px}
+.banner{background:var(--paper);color:#17191a;padding:clamp(20px,3vw,32px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:170px;flex-wrap:wrap}
+.banner h3{font:700 clamp(32px,5.6vw,64px)/.86 var(--display);letter-spacing:-.06em}.banner h3 i{font-style:normal;color:var(--deep)}
+.banner small{font:13px/1.7 var(--mono);text-align:right;text-transform:uppercase}
+.hls{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}.hl-c{text-align:center;font:13px var(--mono);color:var(--muted)}
+.hl-c div{width:72px;height:72px;border-radius:50%;background:#111315;border:2px solid var(--gold);display:grid;place-items:center;font:600 15px var(--mono);color:var(--gold);margin-bottom:6px}
+</style>
+<section id="profile"><div class="sh"><div class="no">08 / Profile kit</div><div><h2>Same face on every platform.</h2><p>Avatar, bio, header and highlight covers, ready to set up before launch.</p></div></div>
+<div class="two"><div class="panel"><div class="pl">Avatar · 1080 × 1080, read at 110px</div><div class="prof"><div class="av">AS<i>.</i></div><div class="av p">AS<i style="color:#7a5810">.</i></div><div><h3 style="font:700 24px var(--display);letter-spacing:-.03em">Abdul</h3><p style="color:var(--muted);font-size:15px">Backend · Frontend · Technical writing</p><span class="pill">Open to roles and projects</span></div></div>
+<p class="note">Use the ink version everywhere. If you later add a photo, keep the gold ring.</p>
+<div class="pl" style="margin-top:22px">Instagram highlight covers</div><div class="hls"><div class="hl-c"><div>BB</div>Breakdowns</div><div class="hl-c"><div>UI</div>UI Lab</div><div class="hl-c"><div>N.</div>Nuggets</div><div class="hl-c"><div>DOC</div>Writing</div><div class="hl-c"><div>WRK</div>Work</div></div></div>
+<div class="panel"><div class="pl">Bios, within each platform's limit</div><div class="bios">
+<div class="bio"><div class="h"><span>TikTok</span><span>77 / 80</span></div><p>Backend dev who ships the whole product. Daily tech tips at noon. Portfolio ↓</p></div>
+<div class="bio"><div class="h"><span>Instagram</span><span>137 / 150</span></div><p>Backend developer building real systems and the UIs on top. Breakdowns every morning, nuggets at noon, writing on Wednesdays. Portfolio ↓</p></div>
+<div class="bio"><div class="h"><span>X</span><span>157 / 160</span></div><p>Backend developer. I build systems real businesses run on, design the interfaces and write the docs. Daily posts on APIs, databases and security. Portfolio ↓</p></div></div></div></div>
+<div style="margin-top:16px"><div class="pl">X header · 1500 × 500 · keep text right of the avatar overlap</div><div class="banner"><div><div class="no" style="color:#7a5810;margin-bottom:12px">Backend · Frontend · Technical writing</div><h3>THINK CLEARLY.<br>BUILD DELIBERATELY<i>.</i></h3></div><small>APIs / databases / security<br>UI Lab / daily nuggets<br>Portfolio ↓ link in bio</small></div></div>
+</section>
+
+<style>
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dos ul{padding-left:20px;color:#c9ccca;font-size:15px;line-height:1.9;margin:10px 0 0}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.specs b{display:block;font:600 22px var(--display);margin-top:6px}.specs p{font-size:14px;color:var(--muted);margin-top:4px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.rc{background:var(--panel);padding:20px;border-top:2px solid var(--gold)}.rc h3{font:600 18px var(--display);margin-bottom:8px}.rc p{font-size:15px;color:var(--muted)}
+.chg{columns:2;column-gap:28px;font-size:15px;color:#c9ccca;padding-left:20px;margin:0}.chg li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:820px){.dos,.rules,.specs{grid-template-columns:minmax(0,1fr)}.chg{columns:1}}
+</style>
+<section id="rules"><div class="sh"><div class="no">09 / Rules and production</div><div><h2>Consistency is the signature.</h2><p>Guardrails for every post, plus the exact export settings.</p></div></div>
+<div class="dos"><div class="panel"><div class="no">Do</div><ul><li>Keep the top bar, footer and 80px margins on every slide.</li><li>One headline and one gold element per slide.</li><li>Number every series post and every slide.</li><li>Use real screenshots and real code you've run.</li><li>Label UI-only builds "UI build · mock data".</li><li>End every carousel with the CTA slide.</li><li>Export a 9:16 version for TikTok, built in the safe area.</li></ul></div>
+<div class="panel"><div class="no" style="color:var(--muted)">Avoid</div><ul><li>Gold text on paper, and any second accent colour.</li><li>Lime or red outside code blocks.</li><li>Any text under 26px on a 1080px slide.</li><li>More than 35 words or 8 code lines on a slide.</li><li>Fake code, stock photos or decorative jargon.</li><li>Changing the wordmark, footer or label position.</li></ul></div></div>
+<div class="panel" style="margin-top:16px"><div class="pl">Production specifications</div><div class="specs">
+<div><div class="no">Carousel</div><b>1080 × 1350</b><p>Instagram, X. PNG, sRGB.</p></div>
+<div><div class="no">TikTok</div><b>1080 × 1920</b><p>Photo mode. Safe area x 80–940, y 160–1500.</p></div>
+<div><div class="no">Avatar</div><b>1080 × 1080</b><p>Ink version, gold ring.</p></div>
+<div><div class="no">File names</div><b style="font:500 15px var(--mono);overflow-wrap:anywhere">D012-0900-bb-s01.png</b><p>Day, slot, series, slide.</p></div></div></div>
+<div class="rules" style="margin-top:16px">
+<div class="rc"><h3>By 20 Dec · Foundations</h3><p>Lock the wordmark, avatar, palette and type scale. Set up profiles with the bios above.</p></div>
+<div class="rc"><h3>By 31 Dec · Templates</h3><p>Build templates A to L in Figma as components, at 4:5 and 9:16. Produce Week 1.</p></div>
+<div class="rc"><h3>4 Jan 2027 · Launch</h3><p>Publish Day 1 on all three platforms and check one TikTok post against the safe zones.</p></div></div>
+<div class="panel" style="margin-top:16px"><div class="pl">What changed from concept 01</div><ol class="chg">
+<li>Vermilion replaced by gold, matching the black and gold base, and so red keeps its meaning of "wrong" in code.</li>
+<li>A CTA on every post: footer handle, a fixed last slide, and a series-specific line.</li>
+<li>Sizes restated for a 1080px slide, with a 26px floor.</li>
+<li>TikTok safe zones and a native 9:16 build.</li>
+<li>Templates and labels for every series in the calendar, including Writing Wednesdays and AjoFlow.</li>
+<li>"YOUR NAME" replaced by the ABDUL. wordmark, AS. monogram and real bios.</li></ol></div>
+</section>
+</main>
+
+<style>footer{padding:30px 0 48px;color:var(--muted);font:13px var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}</style>
+<footer class="shell"><span>ABDUL. · Personal developer brand · Swiss editorial system v2</span><span>Portfolio ↓ link in bio</span></footer>
+
+<script>
+{
+const S=[
+ ["Backend Breakdown","BACKEND BREAKDOWN / 011","#111315","Ink","Gold kicker, huge index number","Full code on my portfolio"],
+ ["Under the Hood","UNDER THE HOOD / 004","#111315","Ink","System diagram, gold on the active part","See the project ↗"],
+ ["Build Log","BUILD LOG / DAY 012","#111315","Ink","Real screenshots, test output","Repo in bio ↗"],
+ ["Developer's Corner","DEVELOPER'S CORNER · TAKE / 008","#d6a840","Gold","Full-bleed statement, DISCUSS.","Open thread"],
+ ["CS Outside the Classroom","CS OUTSIDE THE CLASSROOM / 003","#1b1e21","Slate","Textbook term, then the real use","Save for revision"],
+ ["One Problem, One Solution","ONE PROBLEM, ONE SOLUTION / 015","#111315","Ink over paper","Split slide: problem top, fix bottom","Code on portfolio ↗"],
+ ["AjoFlow series","AJOFLOW / PART 05","#111315","Ink","Big 05/10 part number","Follow for part 6"],
+ ["Docs Desk","DOCS DESK / 007","#eae7df","Paper","Struck-through before, bold after","Need docs written? DM me"],
+ ["The Proposal Room","THE PROPOSAL ROOM / 004","#eae7df","Ruled paper","Numbered checklist on ruled lines","Writing a proposal? Link in bio"],
+ ["Daily Nugget","DAILY NUGGET / 002","#eae7df","Paper","One idea, NOTE. mark, weekday track","Tip every day at noon"],
+ ["UI Lab","UI LAB / 002","#1b1e21","Slate","Device mock, \"UI build · mock data\" tag","Live demo in bio ↗"]
+];
+document.getElementById("sertb").innerHTML=S.map(s=>`<tr><td data-l="Series">${s[0]}</td><td data-l="Label" class="lab">${s[1]}</td><td data-l="Surface"><span class="chip" style="background:${s[2]}"></span>${s[3]}</td><td data-l="Cue">${s[4]}</td><td data-l="CTA">${s[5]}</td></tr>`).join("");
+const cols=document.getElementById("cols");
+const cw=(920-11*24)/12;let g="";for(let i=0;i<12;i++){g+=`<rect x="${80+i*(cw+24)}" y="80" width="${cw}" height="1190" fill="#d6a840" opacity=".08"/>`}cols.innerHTML=g;
+const zt=document.getElementById("zt"),zones=document.getElementById("zones");
+zt.addEventListener("change",()=>{zones.style.display=zt.checked?"":"none"});
+}
+</script>
+</body>
+</html>

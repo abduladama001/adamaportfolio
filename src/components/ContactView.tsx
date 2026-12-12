@@ -3,12 +3,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCircle2,
+  Clock,
   Copy,
   Globe,
   Loader2,
   Mail,
-  Sparkles,
 } from 'lucide-react';
 import {CONTACT_ENQUIRY_TYPES, PortfolioMode, SITE_INFO} from '../data/portfolioData';
 import {Reveal} from './Reveal';
@@ -171,18 +170,18 @@ export default function ContactView({
 
   const socialLinks = [
     {label: 'GitHub (abduladama001)', url: SITE_INFO.githubUrl},
-    {label: 'Substack', url: SITE_INFO.substackUrl},
+    {label: 'Substack (@abdulrahmansuleiman)', url: SITE_INFO.substackUrl},
     ...(SITE_INFO.linkedinUrl ? [{label: 'LinkedIn', url: SITE_INFO.linkedinUrl}] : []),
   ];
 
   return (
     <div className="bg-paper dark:bg-dark-bg text-ink dark:text-dark-text">
-      <section className="mx-auto w-full max-w-[1200px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
+      <section className="mx-auto w-full max-w-[1240px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 border-b border-rule dark:border-dark-border">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-            Contact
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-teal dark:text-teal-dark">
+            01 / Contact
           </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl sm:text-6xl font-bold leading-[1.02] tracking-tight">
+          <h1 className="mt-4 max-w-3xl font-display text-5xl sm:text-6xl font-bold leading-[0.98] tracking-[-0.045em]">
             {isDeveloper ? 'Let’s build something reliable.' : 'Let’s build something clear.'}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-copy dark:text-dark-text/80">
@@ -193,24 +192,24 @@ export default function ContactView({
         </Reveal>
       </section>
 
-      <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
+      <section className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <aside className="lg:col-span-4 space-y-6">
             <Reveal>
-              <div className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 shadow-xs space-y-6">
+              <div className="border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-6 space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     <span>Direct email</span>
                   </div>
                   <a
                     href={`mailto:${primaryEmail}`}
-                    className="mt-2.5 block text-base font-semibold hover:text-teal dark:hover:text-teal-dark transition-colors break-all"
+                    className="mt-2.5 block font-mono text-sm sm:text-base font-semibold hover:text-teal dark:hover:text-teal-dark transition-colors break-all"
                   >
                     {primaryEmail}
                   </a>
                   {secondaryEmail && secondaryEmail !== primaryEmail && (
-                    <p className="mt-1 text-xs text-slate-copy dark:text-dark-text/65 break-all">
+                    <p className="mt-1 font-mono text-xs text-slate-copy dark:text-dark-text/65 break-all">
                       Alternate: {secondaryEmail}
                     </p>
                   )}
@@ -218,7 +217,7 @@ export default function ContactView({
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg px-4 py-1.5 text-xs font-semibold hover:border-teal dark:hover:border-teal-dark transition-colors"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 border border-rule dark:border-dark-border bg-paper-deep/60 dark:bg-dark-bg px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider hover:border-teal dark:hover:border-teal-dark transition-colors"
                     >
                       {copiedEmail ? (
                         <>
@@ -236,11 +235,11 @@ export default function ContactView({
                 </div>
 
                 <div className="border-t border-rule dark:border-dark-border pt-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
                     <Globe className="h-4 w-4" aria-hidden="true" />
                     <span>Code & Publications</span>
                   </div>
-                  <ul className="mt-3 space-y-2.5 text-sm font-medium">
+                  <ul className="mt-3 space-y-2.5 font-mono text-xs font-medium">
                     {socialLinks.map((link) => (
                       <li key={link.label}>
                         <a
@@ -262,8 +261,8 @@ export default function ContactView({
                 </div>
 
                 <div className="border-t border-rule dark:border-dark-border pt-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                    <Sparkles className="h-4 w-4 text-copper dark:text-copper-dark" aria-hidden="true" />
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                    <Clock className="h-4 w-4" aria-hidden="true" />
                     <span>Availability</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-slate-copy dark:text-dark-text/75">
@@ -275,12 +274,12 @@ export default function ContactView({
           </aside>
 
           <div className="lg:col-span-8">
-            <Reveal delay={0.08}>
+            <Reveal delay={0.06}>
               {receipt ? (
-                <div className="rounded-2xl border border-teal/40 dark:border-teal-dark/50 bg-white dark:bg-dark-surface p-8 space-y-5 shadow-sm">
+                <div className="border border-[#7a5810]/50 dark:border-[#d6a840]/60 border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-8 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-teal dark:text-teal-dark">
+                      <Check className="h-4 w-4" aria-hidden="true" />
                       <span>
                         {receipt.deliveryMode === 'email'
                           ? 'Enquiry sent directly'
@@ -292,7 +291,7 @@ export default function ContactView({
                     </span>
                   </div>
 
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold">
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
                     Thank you, {name}. Your brief has been received.
                   </h2>
 
@@ -302,14 +301,14 @@ export default function ContactView({
                       : `Your brief has been securely recorded under reference ${receipt.referenceId}. For immediate inbox notification, you can also send a direct email below.`}
                   </p>
 
-                  <pre className="overflow-x-auto rounded-xl border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg p-4 font-mono text-xs leading-relaxed">
+                  <pre className="overflow-x-auto border border-rule dark:border-dark-border bg-paper-deep/50 dark:bg-dark-bg p-4 font-mono text-xs leading-relaxed">
                     {buildSummaryText()}
                   </pre>
 
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <a
                       href={mailtoUrl}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-7 py-3 text-sm font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-md shadow-teal/20 hover:-translate-y-0.5 transition-all"
+                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] transition-colors"
                     >
                       <span>Open in email app</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -318,7 +317,7 @@ export default function ContactView({
                     <button
                       type="button"
                       onClick={handleCopySubmission}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-6 py-3 text-sm font-semibold hover:border-teal dark:hover:border-teal-dark transition-colors"
+                      className="inline-flex min-h-[46px] items-center gap-2 border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider hover:border-teal dark:hover:border-teal-dark transition-colors"
                     >
                       {copiedBrief ? (
                         <>
@@ -336,7 +335,7 @@ export default function ContactView({
                     <button
                       type="button"
                       onClick={() => setReceipt(null)}
-                      className="text-sm font-semibold text-slate-copy dark:text-dark-text/75 hover:underline"
+                      className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-copy dark:text-dark-text/75 hover:underline"
                     >
                       Send another message
                     </button>
@@ -346,12 +345,12 @@ export default function ContactView({
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="rounded-2xl border border-rule dark:border-dark-border bg-white dark:bg-dark-surface p-6 sm:p-9 space-y-6 shadow-xs"
+                  className="border border-rule dark:border-dark-border border-t-2 border-t-[#7a5810] dark:border-t-[#d6a840] bg-white dark:bg-dark-surface p-6 sm:p-9 space-y-6"
                 >
                   {errors.submit && (
                     <div
                       role="alert"
-                      className="rounded-xl border border-copper/40 bg-copper/8 px-4 py-3 text-sm font-medium text-copper dark:border-copper-dark/40 dark:bg-copper-dark/10 dark:text-copper-dark"
+                      className="border border-[#e8705f]/50 bg-[#e8705f]/10 px-4 py-3 text-sm font-medium text-[#b93826] dark:text-[#e8705f]"
                     >
                       {errors.submit}
                     </div>
@@ -359,7 +358,10 @@ export default function ContactView({
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-semibold">
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-mono text-xs font-semibold uppercase tracking-wider"
+                      >
                         Name *
                       </label>
                       <input
@@ -372,17 +374,20 @@ export default function ContactView({
                           if (errors.name) setErrors((prev) => ({...prev, name: undefined}));
                         }}
                         aria-invalid={Boolean(errors.name)}
-                        className="mt-2 h-11 w-full rounded-xl border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
+                        className="mt-2 h-11 w-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
                       />
                       {errors.name && (
-                        <p className="mt-1.5 text-xs font-medium text-teal dark:text-teal-dark">
+                        <p className="mt-1.5 font-mono text-xs font-medium text-[#b93826] dark:text-[#e8705f]">
                           {errors.name}
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-semibold">
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-mono text-xs font-semibold uppercase tracking-wider"
+                      >
                         Email *
                       </label>
                       <input
@@ -395,10 +400,10 @@ export default function ContactView({
                           if (errors.email) setErrors((prev) => ({...prev, email: undefined}));
                         }}
                         aria-invalid={Boolean(errors.email)}
-                        className="mt-2 h-11 w-full rounded-xl border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
+                        className="mt-2 h-11 w-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
                       />
                       {errors.email && (
-                        <p className="mt-1.5 text-xs font-medium text-teal dark:text-teal-dark">
+                        <p className="mt-1.5 font-mono text-xs font-medium text-[#b93826] dark:text-[#e8705f]">
                           {errors.email}
                         </p>
                       )}
@@ -407,7 +412,10 @@ export default function ContactView({
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-org" className="block text-xs font-semibold">
+                      <label
+                        htmlFor="contact-org"
+                        className="block font-mono text-xs font-semibold uppercase tracking-wider"
+                      >
                         Organisation (optional)
                       </label>
                       <input
@@ -415,19 +423,22 @@ export default function ContactView({
                         type="text"
                         value={organisation}
                         onChange={(e) => setOrganisation(e.target.value)}
-                        className="mt-2 h-11 w-full rounded-xl border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
+                        className="mt-2 h-11 w-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="contact-type" className="block text-xs font-semibold">
+                      <label
+                        htmlFor="contact-type"
+                        className="block font-mono text-xs font-semibold uppercase tracking-wider"
+                      >
                         Type of enquiry
                       </label>
                       <select
                         id="contact-type"
                         value={enquiryType}
                         onChange={(e) => setEnquiryType(e.target.value)}
-                        className="mt-2 h-11 w-full rounded-xl border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
+                        className="mt-2 h-11 w-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm"
                       >
                         {ALL_ENQUIRY_OPTIONS.map((type) => (
                           <option key={type} value={type}>
@@ -439,7 +450,10 @@ export default function ContactView({
                   </div>
 
                   <div>
-                    <label htmlFor="contact-deadline" className="block text-xs font-semibold">
+                    <label
+                      htmlFor="contact-deadline"
+                      className="block font-mono text-xs font-semibold uppercase tracking-wider"
+                    >
                       Expected deadline (optional)
                     </label>
                     <input
@@ -448,12 +462,15 @@ export default function ContactView({
                       value={deadline}
                       onChange={(e) => setDeadline(e.target.value)}
                       placeholder="e.g. 3 weeks, end of month, or ongoing role"
-                      className="mt-2 h-11 w-full rounded-xl border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm placeholder:text-slate-copy/60 dark:placeholder:text-dark-text/45"
+                      className="mt-2 h-11 w-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg px-3.5 text-sm placeholder:text-slate-copy/60 dark:placeholder:text-dark-text/45"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-description" className="block text-xs font-semibold">
+                    <label
+                      htmlFor="contact-description"
+                      className="block font-mono text-xs font-semibold uppercase tracking-wider"
+                    >
                       Project description *
                     </label>
                     <textarea
@@ -469,10 +486,10 @@ export default function ContactView({
                       }}
                       aria-invalid={Boolean(errors.description)}
                       placeholder="Tell me about the role, codebase or web build, documentation scope, or proposal..."
-                      className="mt-2 w-full rounded-xl border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg p-3.5 text-sm placeholder:text-slate-copy/60 dark:placeholder:text-dark-text/45"
+                      className="mt-2 w-full border border-rule dark:border-dark-border bg-paper dark:bg-dark-bg p-3.5 text-sm placeholder:text-slate-copy/60 dark:placeholder:text-dark-text/45"
                     />
                     {errors.description && (
-                      <p className="mt-1.5 text-xs font-medium text-teal dark:text-teal-dark">
+                      <p className="mt-1.5 font-mono text-xs font-medium text-[#b93826] dark:text-[#e8705f]">
                         {errors.description}
                       </p>
                     )}
@@ -482,7 +499,7 @@ export default function ContactView({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-teal hover:bg-teal-hover dark:bg-teal-dark dark:hover:bg-teal px-8 py-3 text-sm font-semibold text-white dark:text-dark-bg dark:hover:text-white shadow-md shadow-teal/20 hover:-translate-y-0.5 disabled:opacity-65 disabled:pointer-events-none transition-all"
+                      className="group inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#7a5810] hover:bg-[#5e430b] dark:bg-[#d6a840] dark:hover:bg-[#e2ba5c] px-8 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#f6f5f1] dark:text-[#111315] disabled:opacity-65 disabled:pointer-events-none transition-colors"
                     >
                       {submitting ? (
                         <>
@@ -500,7 +517,7 @@ export default function ContactView({
                       )}
                     </button>
 
-                    <span className="text-xs text-slate-copy/75 dark:text-dark-text/55">
+                    <span className="font-mono text-xs text-slate-copy/75 dark:text-dark-text/55">
                       Briefs saved directly · Replies within 24 hours
                     </span>
                   </div>
